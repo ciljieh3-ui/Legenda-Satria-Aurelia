@@ -14,6 +14,9 @@ const IDLE_TEXTURE = preload("res://assets/arven_idle.svg")
 const RUN_TEXTURE = preload("res://assets/arven_run.svg")
 const RUN_TEXTURE_ALT = preload("res://assets/arven_run_alt.svg")
 const RUN_TEXTURE_THIRD = preload("res://assets/arven_run_3.svg")
+const JUMP_TEXTURE = preload("res://assets/arven_jump.svg")
+const FALL_TEXTURE = preload("res://assets/arven_fall.svg")
+const LAND_TEXTURE = preload("res://assets/arven_land.svg")
 const ATTACK_TEXTURE = preload("res://assets/arven_attack.svg")
 
 var max_health := 100
@@ -143,21 +146,23 @@ func _update_visual(axis: float) -> void:
 		offset_y = -5.0
 		tilt = float(facing) * 0.10
 	elif landing_time > 0.0:
-		sprite.texture = RUN_TEXTURE
+		sprite.texture = LAND_TEXTURE
 		var impact := landing_time / 0.15
 		stretch = Vector2(1.0 + (1.0 - impact) * 0.11, 1.0 - (1.0 - impact) * 0.16)
 		offset_y += (1.0 - impact) * 2.0
 	elif not grounded:
-		sprite.texture = RUN_TEXTURE
 		if velocity.y < -35.0:
+			sprite.texture = JUMP_TEXTURE
 			stretch = Vector2(0.91, 1.12)
 			offset_y = -9.0
 			tilt = -0.035 * float(facing)
 		elif velocity.y > 70.0:
+			sprite.texture = FALL_TEXTURE
 			stretch = Vector2(1.10, 0.89)
 			offset_y = -6.0
 			tilt = 0.045 * float(facing)
 		else:
+			sprite.texture = JUMP_TEXTURE
 			stretch = Vector2(1.02, 0.98)
 			offset_y = -8.0
 	elif moving:
