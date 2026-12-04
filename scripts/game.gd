@@ -478,12 +478,10 @@ func _show_menu() -> void:
 func _begin_story() -> void:
 	menu.visible = false
 	results.visible = false
-	player.position = Vector2(90, 170)
-	player.max_health = 100 + ((progression.level - 1) * 5)
+	player.max_health = progression.get_max_health()
+	player.run_speed = progression.get_run_speed()
 	player.attack_damage = 18 + (progression.level - 1)
 	player.health = player.max_health
-	coins = 0
-	fragments_collected = 0
 	checkpoint = float(save_manager.data.get("checkpoint_x", 90.0))
 	player.position = Vector2(checkpoint, 170.0)
 	coins = int(save_manager.data.get("coins", 0))
@@ -639,7 +637,7 @@ func _physics_process(_delta: float) -> void:
 			item["taken"] = true
 			save_manager.collect_fragment(int(item["id"]))
 			coins += 1
-			fragments_collected = _count_collected_fragments()
+			fragments_collected += 1
 			progression.grant_experience(10)
 			_save_progression()
 			_refresh_hud()
