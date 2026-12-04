@@ -14,6 +14,9 @@ assert 'path="res://scripts/game.gd"' in scene
 assert 'preload("res://assets/aurelia_environment.svg")' in game
 assert 'draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)' in game
 assert '_draw_city()' in game
+assert "func _draw_gate(" not in game
+assert "func _draw_market_stall(" not in game
+assert "func _draw_roofed_building(" not in game
 assert 'camera_x * 0.66' in backdrop
 assert 'draw_set_transform(Vector2(-camera_x * 0.31, 0.0))' in backdrop
 assert 'draw_set_transform(Vector2(-camera_x * 0.14, 0.0))' in backdrop

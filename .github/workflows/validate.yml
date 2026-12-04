@@ -44,6 +44,21 @@ jobs:
           godot --headless --path . -s res://tests/progression_runtime.gd
       - name: Parse and import project with Godot
         run: godot --headless --editor --path . --quit
+      - name: Capture native 480x270 gameplay viewport
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes xvfb
+          mkdir -p build
+          xvfb-run --auto-servernum godot --path . --script res://tests/capture_native_viewport.gd
+          test -s build/native-gameplay-480x270.png
+      - name: Upload native gameplay capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-gameplay-480x270
+          path: build/native-gameplay-480x270.png
+          if-no-files-found: error
+          retention-days: 14
 
   android-apk:
     name: Export Android APK
