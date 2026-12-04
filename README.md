@@ -27,6 +27,7 @@
 - Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
 - Dua jamur pantul interaktif di jalur hutan, memakai frame jamur dari atlas source proyek untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
 - Koridor angin di jalur kanopi memberi dorongan samping yang berubah secara periodik saat Arven melompat, sehingga lintasan udara perlu dikendalikan.
+- Lift akar kanopi bergerak naik-turun di celah lintasan batu, membuka jalur vertikal yang harus dinaiki dengan mengatur waktu lompatan.
 
 ## Kontrol
 
