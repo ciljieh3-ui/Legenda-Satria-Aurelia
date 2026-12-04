@@ -122,11 +122,11 @@ assert "for index in range(8):" in game
 assert "fposmod(clock * (52.0 + float(index % 3) * 13.0)" in game
 assert "draw_colored_polygon(leaf" in game
 
-assert "var swaying_trees: Array[Node2D] = []" in forest
-assert "for index in range(swaying_trees.size()):" in forest
-assert 'tree.rotation = breeze * amplitude' in forest
-assert '"sway": true' in forest
-assert "pivot.add_child(sprite)" in forest
+assert "var swaying_plants: Array[Node2D] = []" in forest
+assert "for index in range(swaying_plants.size()):" in forest
+assert "plant.rotation = breeze * amplitude" in forest
+assert "func _build_understory() -> void:" in forest
+assert "swaying_plants.append(plant)" in forest
 
 assert "var canopy_wind_strength := 0.0" in game
 assert "canopy_wind_strength = sin(gust_phase) * 42.0" in game
