@@ -10,6 +10,8 @@ const GROUND_Y := 230.0
 
 var player: ArvenPlayer
 var enemies: Array[SlimeEnemy] = []
+var region_boss: SlimeEnemy
+var boss_defeated := false
 var camera: Camera2D
 var save_manager: Node
 var progression: CharacterProgression
@@ -40,6 +42,9 @@ func _ready() -> void:
 	progression.load_from(save_manager.data.get("progression", {}))
 	progression.leveled_up.connect(_on_level_up)
 	_build_world()
+	player.max_health = 100 + ((progression.level - 1) * 5)
+	player.attack_damage = 18 + (progression.level - 1)
+	player.health = player.max_health
 	_build_interface()
 	_show_menu()
 	queue_redraw()
@@ -96,6 +101,7 @@ func _build_world() -> void:
 
 	for index in range(7):
 		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
+	_spawn_enemy(2050.0, false, true)
 
 func _add_static_box(at: Vector2, dimensions: Vector2) -> void:
 	var body := StaticBody2D.new()
@@ -107,18 +113,23 @@ func _add_static_box(at: Vector2, dimensions: Vector2) -> void:
 	body.add_child(collision)
 	add_child(body)
 
-func _spawn_enemy(x: float, is_slime: bool) -> void:
+func _spawn_enemy(x: float, is_slime: bool, is_boss: bool = false) -> void:
 	var enemy: SlimeEnemy = ENEMY_SCRIPT.new()
-	enemy.position = Vector2(x, GROUND_Y - 24.0)
+	enemy.position = Vector2(x, GROUND_Y - (34.0 if is_boss else 24.0))
 	enemy.target = player
 	enemy.set_physics_process(false)
+	if is_boss:
+		enemy.is_boss = true
+		enemy.health = 140
+		enemy.speed = 42.0
+		region_boss = enemy
 	var sprite := Sprite2D.new()
-	sprite.texture = load("res://assets/slime.svg" if is_slime else "res://assets/goblin.svg")
+	sprite.texture = load("res://assets/gorgul.svg") if is_boss else load("res://assets/slime.svg" if is_slime else "res://assets/goblin.svg")
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	enemy.add_child(sprite)
 	var collision := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(24, 25) if is_slime else Vector2(23, 38)
+	shape.size = Vector2(42, 48) if is_boss else (Vector2(24, 25) if is_slime else Vector2(23, 38))
 	collision.shape = shape
 	enemy.add_child(collision)
 	enemy.defeated.connect(func(): _enemy_defeated(enemy))
@@ -381,8 +392,10 @@ func _on_player_attacked() -> void:
 			enemy.receive_hit(player.attack_damage)
 
 func _enemy_defeated(defeated_enemy: SlimeEnemy) -> void:
-	coins += 4
-	progression.grant_experience(24 if defeated_enemy.is_boss else 12)
+	coins += 24 if defeated_enemy.is_boss else 4
+	if defeated_enemy.is_boss:
+		boss_defeated = true
+	progression.grant_experience(60 if defeated_enemy.is_boss else 12)
 	_save_progression()
 	_refresh_hud()
 
@@ -430,7 +443,14 @@ func _physics_process(_delta: float) -> void:
 	if player.global_position.x > checkpoint + 500.0:
 		checkpoint = 820.0 if checkpoint < 500.0 else 1450.0
 	if player.global_position.x > 2230.0:
-		_complete_episode()
+		if boss_defeated:
+			_complete_episode()
+		else:
+			player.global_position.x = 2218.0
+			dialogue_lines = [["GERBANG AURELIA", "Penjaga Gorgul masih menguasai gerbang. Kalahkan dia sebelum meninggalkan kota."]]
+			dialogue_index = 0
+			game_state = "dialogue"
+			_show_dialogue_line()
 	queue_redraw()
 
 func _complete_episode() -> void:
@@ -454,9 +474,19 @@ func _draw() -> void:
 	_draw_ground()
 	_draw_gate()
 	_draw_collectibles()
+	_draw_boss_health()
 	if slash_time > 0.0 and is_instance_valid(player):
 		var origin := player.global_position + Vector2(player.facing * 23.0, -6.0)
 		draw_arc(origin, 29.0, -0.85 if player.facing > 0 else 2.1, 0.85 if player.facing > 0 else 4.2, 18, Color("#86dcff"), 3.0, true)
+
+func _draw_boss_health() -> void:
+	if not is_instance_valid(region_boss) or region_boss.health <= 0:
+		return
+	var bar_position := region_boss.global_position + Vector2(-30.0, -48.0)
+	draw_rect(Rect2(bar_position, Vector2(60.0, 6.0)), Color("#18212b"))
+	draw_rect(Rect2(bar_position + Vector2(1.0, 1.0), Vector2(58.0, 4.0)), Color("#593b43"))
+	var fill_width := 56.0 * clampf(float(region_boss.health) / 140.0, 0.0, 1.0)
+	draw_rect(Rect2(bar_position + Vector2(2.0, 2.0), Vector2(fill_width, 2.0)), Color("#d66e63"))
 
 func _draw_city() -> void:
 	# The skyline is arranged as distinct landmarks, not a repeated building loop.
