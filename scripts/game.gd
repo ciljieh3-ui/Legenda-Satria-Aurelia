@@ -4,6 +4,7 @@ const PLAYER_SCRIPT = preload("res://scripts/player.gd")
 const ENEMY_SCRIPT = preload("res://scripts/enemy.gd")
 const STORY = preload("res://scripts/story_data.gd")
 const SAVE_SCRIPT = preload("res://scripts/save_manager.gd")
+const PROGRESSION_SCRIPT = preload("res://scripts/progression.gd")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
 
@@ -11,6 +12,8 @@ var player: ArvenPlayer
 var enemies: Array[SlimeEnemy] = []
 var camera: Camera2D
 var save_manager: Node
+var progression: CharacterProgression
+var progress_hud: Label
 var ui: CanvasLayer
 var hud: Label
 var health_hud: Label
@@ -33,6 +36,9 @@ func _ready() -> void:
 	save_manager = Node.new()
 	save_manager.set_script(SAVE_SCRIPT)
 	add_child(save_manager)
+	progression = PROGRESSION_SCRIPT.new()
+	progression.load_from(save_manager.data.get("progression", {}))
+	progression.leveled_up.connect(_on_level_up)
 	_build_world()
 	_build_interface()
 	_show_menu()
@@ -128,6 +134,7 @@ func _build_interface() -> void:
 	ui.add_child(root)
 	hud = _label(root, Vector2(12, 8), 11, Color("#f2e5c4"))
 	health_hud = _label(root, Vector2(12, 23), 10, Color("#eaa19a"))
+	progress_hud = _label(root, Vector2(12, 37), 9, Color("#d8c28d"))
 	_make_controls(root)
 	_make_dialogue(root)
 	_make_menu(root)
@@ -300,7 +307,9 @@ func _begin_story() -> void:
 	menu.visible = false
 	results.visible = false
 	player.position = Vector2(90, 170)
-	player.health = 100
+	player.health = player.max_health
+	progression.reset()
+	_save_progression()
 	coins = 0
 	checkpoint = 90.0
 	for item in items:
@@ -369,11 +378,25 @@ func _on_player_attacked() -> void:
 	var strike_x := player.global_position.x + player.facing * 39.0
 	for enemy in enemies:
 		if is_instance_valid(enemy) and absf(enemy.global_position.x - strike_x) < 42.0 and absf(enemy.global_position.y - player.global_position.y) < 48.0:
-			enemy.receive_hit(18)
+			enemy.receive_hit(player.attack_damage)
 
-func _enemy_defeated(_enemy: SlimeEnemy) -> void:
+func _enemy_defeated(defeated_enemy: SlimeEnemy) -> void:
 	coins += 4
+	progression.grant_experience(24 if defeated_enemy.is_boss else 12)
+	_save_progression()
 	_refresh_hud()
+
+func _on_level_up(new_level: int) -> void:
+	player.max_health += 5
+	player.attack_damage += 1
+	player.health = mini(player.max_health, player.health + 10)
+	player.health_changed.emit(player.health)
+	progress_hud.text = "LEVEL %d  ·  ARVEN BERTUMBUH  ·  HP +5  ·  SERANGAN +1" % new_level
+
+func _save_progression() -> void:
+	if is_instance_valid(save_manager) and progression != null:
+		save_manager.data["progression"] = progression.to_dict()
+		save_manager.write_save()
 
 func _on_health_changed(_value: int) -> void:
 	_refresh_hud()
@@ -392,7 +415,8 @@ func _refresh_hud() -> void:
 	if not is_instance_valid(player):
 		return
 	hud.text = "ARVEN  ·  BAB I / EP 01     ◈ %d" % coins
-	health_hud.text = "HP  %d / 100" % player.health
+	health_hud.text = "HP  %d / %d" % [player.health, player.max_health]
+	progress_hud.text = "LEVEL %d  ·  XP %d / %d" % [progression.level, progression.experience, progression.experience_to_next()]
 
 func _physics_process(_delta: float) -> void:
 	slash_time = maxf(0.0, slash_time - _delta)

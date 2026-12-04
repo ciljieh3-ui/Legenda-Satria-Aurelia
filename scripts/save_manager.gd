@@ -10,7 +10,8 @@ var data: Dictionary = {
 	"skills": {"dash": false},
 	"last_region": 1,
 	"last_episode": 1,
-	"ending": ""
+	"ending": "",
+	"progression": {"level": 1, "experience": 0}
 }
 
 func _ready() -> void:
