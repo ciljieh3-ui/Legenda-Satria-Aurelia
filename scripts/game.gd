@@ -80,8 +80,11 @@ func _build_world() -> void:
 	background_layer.add_child(sky)
 
 	_add_static_box(Vector2(WORLD_WIDTH * 0.5, GROUND_Y + 20.0), Vector2(WORLD_WIDTH, 40.0))
-	for platform in [[380.0, 190.0, 130.0], [620.0, 158.0, 110.0], [950.0, 184.0, 170.0], [1240.0, 150.0, 120.0], [1570.0, 182.0, 180.0], [1860.0, 150.0, 140.0]]:
+	# The route is built as distinct traversal beats: stepping shelves, low rock barriers, and elevated bypasses.
+	for platform in _route_platforms():
 		_add_static_box(Vector2(platform[0], platform[1]), Vector2(platform[2], 14.0))
+	for obstacle in _route_obstacles():
+		_add_static_box(Vector2(obstacle[0], obstacle[1] + obstacle[3] * 0.5), Vector2(obstacle[2], obstacle[3]))
 
 	items = [
 		{"x": 270.0, "y": 202.0, "taken": false}, {"x": 405.0, "y": 158.0, "taken": false},
@@ -128,6 +131,24 @@ func _build_world() -> void:
 	for index in range(7):
 		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
 	_spawn_enemy(2050.0, false, true)
+
+func _route_platforms() -> Array:
+	return [
+		[350.0, 194.0, 78.0], [430.0, 164.0, 82.0], [555.0, 186.0, 72.0],
+		[690.0, 168.0, 92.0], [805.0, 142.0, 76.0], [930.0, 184.0, 88.0],
+		[1050.0, 158.0, 76.0], [1170.0, 184.0, 86.0], [1290.0, 146.0, 82.0],
+		[1415.0, 174.0, 74.0], [1540.0, 190.0, 88.0], [1665.0, 160.0, 78.0],
+		[1785.0, 184.0, 84.0], [1910.0, 148.0, 86.0], [2040.0, 180.0, 82.0]
+	]
+
+func _route_obstacles() -> Array:
+	# Each entry is [center_x, top_y, width, height]; platforms beside them create alternate jump routes.
+	return [
+		[505.0, 196.0, 38.0, 34.0], [755.0, 174.0, 42.0, 56.0],
+		[1000.0, 194.0, 48.0, 36.0], [1230.0, 174.0, 44.0, 56.0],
+		[1490.0, 190.0, 52.0, 40.0], [1735.0, 180.0, 42.0, 50.0],
+		[1980.0, 176.0, 46.0, 54.0]
+	]
 
 func _add_static_box(at: Vector2, dimensions: Vector2) -> void:
 	var body := StaticBody2D.new()
@@ -666,9 +687,14 @@ func _draw_ground() -> void:
 	for x in range(0, int(WORLD_WIDTH), 32):
 		draw_rect(Rect2(x, GROUND_Y + 8, 30, 22), Color("#51413a" if (x / 32) % 2 == 0 else "#493a35"))
 		draw_line(Vector2(x, GROUND_Y + 8), Vector2(x + 30, GROUND_Y + 8), Color("#80664d"), 1.0)
-	for platform in [[380.0, 190.0, 130.0], [620.0, 158.0, 110.0], [950.0, 184.0, 170.0], [1240.0, 150.0, 120.0], [1570.0, 182.0, 180.0], [1860.0, 150.0, 140.0]]:
+	for platform in _route_platforms():
 		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 14), Color("#493a39"))
 		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 4), Color("#b18b5b"))
+	for obstacle in _route_obstacles():
+		var block := Rect2(obstacle[0] - obstacle[2] * 0.5, obstacle[1], obstacle[2], obstacle[3])
+		draw_rect(block, Color("#3c3935"))
+		draw_rect(Rect2(block.position.x, block.position.y, block.size.x, 5.0), Color("#8c7958"))
+		draw_line(block.position + Vector2(4.0, 9.0), block.position + Vector2(block.size.x - 4.0, 9.0), Color("#635541"), 2.0)
 	var flicker_clock := float(Time.get_ticks_msec()) * 0.012
 	for x in [330.0, 760.0, 1170.0, 1510.0, 1930.0]:
 		draw_rect(Rect2(x, 166, 5, 63), Color("#5d483b"))

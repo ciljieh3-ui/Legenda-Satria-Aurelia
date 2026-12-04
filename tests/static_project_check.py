@@ -17,6 +17,11 @@ assert 'preload("res://assets/source/karsiori/woods_background_layer_1.png")' in
 assert 'preload("res://assets/source/karsiori/woods_background_layer_3.png")' in game
 assert 'preload("res://assets/source/karsiori/woods_foreground_layer_6.png")' in game
 assert "func _draw_eastern_woods_transition()" in game
+assert "func _route_platforms() -> Array:" in game
+assert "func _route_obstacles() -> Array:" in game
+assert "for obstacle in _route_obstacles():" in game
+assert "[755.0, 174.0, 42.0, 56.0]" in game
+assert "[1980.0, 176.0, 46.0, 54.0]" in game
 assert 'draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)' in game
 assert 'hero_sprite.name = "Sprite2D"' in game
 assert 'sprite.name = "Sprite2D"' in game
