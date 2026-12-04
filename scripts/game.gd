@@ -33,6 +33,8 @@ var coins := 0
 var checkpoint := 90.0
 var items: Array[Dictionary] = []
 var slash_time := 0.0
+var level_notice := ""
+var level_notice_time := 0.0
 
 func _ready() -> void:
 	save_manager = Node.new()
@@ -318,6 +320,8 @@ func _begin_story() -> void:
 	menu.visible = false
 	results.visible = false
 	player.position = Vector2(90, 170)
+	player.max_health = 100
+	player.attack_damage = 18
 	player.health = player.max_health
 	progression.reset()
 	_save_progression()
@@ -404,7 +408,9 @@ func _on_level_up(new_level: int) -> void:
 	player.attack_damage += 1
 	player.health = mini(player.max_health, player.health + 10)
 	player.health_changed.emit(player.health)
-	progress_hud.text = "LEVEL %d  ·  ARVEN BERTUMBUH  ·  HP +5  ·  SERANGAN +1" % new_level
+	level_notice = "LEVEL %d  ·  HP +5  ·  SERANGAN +1" % new_level
+	level_notice_time = 2.8
+	_refresh_hud()
 
 func _save_progression() -> void:
 	if is_instance_valid(save_manager) and progression != null:
@@ -429,10 +435,17 @@ func _refresh_hud() -> void:
 		return
 	hud.text = "ARVEN  ·  BAB I / EP 01     ◈ %d" % coins
 	health_hud.text = "HP  %d / %d" % [player.health, player.max_health]
-	progress_hud.text = "LEVEL %d  ·  XP %d / %d" % [progression.level, progression.experience, progression.experience_to_next()]
+	if level_notice_time > 0.0:
+		progress_hud.text = level_notice
+	else:
+		progress_hud.text = "LEVEL %d  ·  XP %d / %d" % [progression.level, progression.experience, progression.experience_to_next()]
 
 func _physics_process(_delta: float) -> void:
 	slash_time = maxf(0.0, slash_time - _delta)
+	if level_notice_time > 0.0:
+		level_notice_time = maxf(0.0, level_notice_time - _delta)
+		if level_notice_time == 0.0:
+			_refresh_hud()
 	if game_state != "playing":
 		return
 	for item in items:
