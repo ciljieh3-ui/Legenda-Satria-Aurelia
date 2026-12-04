@@ -30,6 +30,7 @@
 - Lift akar kanopi bergerak naik-turun di celah lintasan batu, membuka jalur vertikal yang harus dinaiki dengan mengatur waktu lompatan.
 - Satu pijakan akar rapuh di jalur kanopi memberi peringatan sebelum runtuh, menonaktifkan tabrakan sementara, lalu pulih otomatis agar rute tetap dapat dilalui.
 - Jalur alternatif kanopi bertingkat empat platform melompati rintangan darat dan menyambung kembali ke lintasan utama; visual batu dan lumut dirender dari geometri proyek.
+- Hembusan angin kanopi memiliki jejak visual berlapis dan serpihan daun kecil yang bergerak melintasi koridor; efek dirender ringan dari geometri, selaras dengan dorongan angin saat Arven berada di udara.
 
 ## Kontrol
 
