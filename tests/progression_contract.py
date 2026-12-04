@@ -3,6 +3,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
 player = (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
+enemy = (ROOT / "scripts/enemy.gd").read_text(encoding="utf-8")
 progression = (ROOT / "scripts/progression.gd").read_text(encoding="utf-8")
 save_manager = (ROOT / "scripts/save_manager.gd").read_text(encoding="utf-8")
 
@@ -19,12 +20,20 @@ checks = {
     "defeat restores current max health": "player.health = player.max_health" in game,
     "player has scalable stats": "var max_health := 100" in player and "var attack_damage := 18" in player,
     "starting a new run preserves saved progression": "progression.reset()" not in game and "player.max_health = 100 + ((progression.level - 1) * 5)" in game and "player.attack_damage = 18 + (progression.level - 1)" in game,
+    "jump input has a short buffer": "jump_buffer = 0.12" in player and "jump_buffer > 0.0 and coyote_time > 0.0" in player,
+    "dash cooldown is frame-driven": "dash_cooldown = maxf(0.0, dash_cooldown - delta)" in player,
+    "landing has a visual impact response": "landing_time = 0.12" in player and "sprite.scale = Vector2(1.0 + impact * 0.07, 1.0 - impact * 0.10)" in player,
+    "player attack animation uses a frame timer": "attack_time = maxf(0.0, attack_time - delta)" in player and "attack_time = 0.16" in player,
+    "enemy telegraphs attacks before damage": "attack_windup = 0.2 if is_boss else 0.14" in enemy,
+    "enemy hit reactions apply stun and flash": "hit_stun = 0.16" in enemy and "hit_flash = 0.12" in enemy,
+    "enemies patrol outside aggro range": "patrol_target := home_x + direction * 42.0" in enemy,
+    "boss escalates at low health": "if is_boss and health <= 50:" in enemy and "18 if is_boss and phase_two" in enemy,
 }
 failed = [name for name, passed in checks.items() if not passed]
 for name, passed in checks.items():
     print(("PASS" if passed else "FAIL") + ": " + name)
-assert not failed, "Progression contract failed: " + ", ".join(failed)
-print(f"PASS: {len(checks)} progression contracts")
+assert not failed, "Game contract failed: " + ", ".join(failed)
+print(f"PASS: {len(checks)} game contracts")
 
 assert "window/handheld/orientation=0" in (ROOT / "project.godot").read_text(encoding="utf-8"), "Android should launch in landscape for the 16:9 game viewport"
 assert "GORGUL  ·  PENJAGA GERBANG" in game, "Boss encounter should have an in-range nameplate"
