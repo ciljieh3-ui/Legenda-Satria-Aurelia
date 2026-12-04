@@ -35,6 +35,9 @@ func _initialize() -> void:
 	save_manager.save_checkpoint(820.0)
 	save_manager.save_checkpoint(400.0)
 	_check(save_manager.data["checkpoint_x"] == 820.0, "checkpoint never moves backwards")
+	var malformed_file := FileAccess.open(save_manager.save_path, FileAccess.WRITE)
+	malformed_file.store_string(JSON.stringify({"version": 2, "fragments": [3, 3, -1, "bad", 1], "discoveries": ["ancient_oak", "", 4, "ancient_oak"], "coins": 4, "checkpoint_x": 820.0}))
+	malformed_file.close()
 	var restored_save = Node.new()
 	restored_save.set_script(load("res://scripts/save_manager.gd"))
 	restored_save.save_path = "user://lsa_test_save_v2.json"
