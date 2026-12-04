@@ -38,7 +38,6 @@ var attack_cooldown := 0.0
 var hit_flash := 0.0
 var attack_pose_time := 0.0
 var windup_duration := 0.22
-var stagger_duration := 0.16
 var patrol_half_width := 52.0
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -105,8 +104,7 @@ func _patrol(delta: float) -> void:
 func _chase(horizontal_offset: float, delta: float) -> void:
 	if absf(horizontal_offset) > 2.0:
 		direction = signf(horizontal_offset)
-	var chase_multiplier := 1.28 if phase_two else (0.82 if creature_kind == "slime" else 1.12)
-	velocity.x = move_toward(velocity.x, direction * speed * chase_multiplier, 420.0 * delta)
+	velocity.x = move_toward(velocity.x, direction * speed * (1.28 if phase_two else 1.0), 420.0 * delta)
 
 func _perform_attack() -> void:
 	var offset := target.global_position - global_position
@@ -203,7 +201,7 @@ func _update_visual() -> void:
 				tilt = sin(animation_clock * 0.72) * 0.004 * direction
 
 	if state == BrainState.STAGGER:
-		var recoil := clampf(state_time / maxf(stagger_duration, 0.01), 0.0, 1.0)
+		var recoil := clampf(state_time / 0.16, 0.0, 1.0)
 		offset_x = -direction * recoil * (4.0 if is_boss else 2.5)
 		offset_y -= recoil * 1.5
 		squash.x *= 1.0 + recoil * 0.07
@@ -232,7 +230,7 @@ func receive_hit(amount: int) -> void:
 	var recoil_speed := 110.0 if is_boss else (58.0 if creature_kind == "slime" else 82.0)
 	velocity.x = -direction * recoil_speed
 	velocity.y = -48.0 if creature_kind == "slime" else -62.0
-	stagger_duration = 0.20 if is_boss else (0.22 if creature_kind == "slime" else 0.15)
+	var stagger_duration := 0.20 if is_boss else (0.22 if creature_kind == "slime" else 0.15)
 	_change_state(BrainState.STAGGER, stagger_duration)
 	if is_boss and health <= 50:
 		phase_two = true
