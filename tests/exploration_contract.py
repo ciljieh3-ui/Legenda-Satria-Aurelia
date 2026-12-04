@@ -1,0 +1,28 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
+save = (ROOT / "scripts/save_manager.gd").read_text(encoding="utf-8")
+forest = (ROOT / "scripts/living_forest.gd").read_text(encoding="utf-8")
+
+for landmark_id in ("old_root_gate", "moss_archive", "moonwell"):
+    assert f'"id": "{landmark_id}"' in game, f"Missing landmark: {landmark_id}"
+    assert f'has_discovery("{landmark_id}")' in game, f"Landmark restore missing: {landmark_id}"
+
+assert '"discoveries": []' in save
+assert 'if not data["discoveries"] is Array:' in save
+assert "func has_discovery(discovery_id: String) -> bool:" in save
+assert "func discover_landmark(discovery_id: String) -> bool:" in save
+assert "if discovery_id.is_empty() or has_discovery(discovery_id):" in save
+assert 'data["discoveries"].append(discovery_id)' in save
+assert "save_manager.discover_landmark(str(landmark[\"id\"]))" in game
+assert "progression.grant_experience(18)" in game
+assert "_count_discovered_landmarks()" in game
+assert '"SEGEL %d/8  ·  TEMUAN %d/3"' in game
+assert "func _draw_landmark_signals() -> void:" in game
+assert "FOREST_PROPS = preload(\"res://assets/goblin_forest_props.svg\")" in forest
+assert "func _build_forest_props() -> void:" in forest
+assert "AtlasTexture.new()" in forest
+assert "atlas_texture.region = prop[\"region\"]" in forest
+
+print("PASS: three persistent landmarks, one-time discovery rewards, HUD count, and source-atlas forest props")
