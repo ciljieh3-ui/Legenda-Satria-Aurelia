@@ -650,12 +650,12 @@ func _draw_boss_health() -> void:
 
 func _draw_city() -> void:
 	draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
-	_draw_eastern_woods_transition()
 	draw_texture_rect(AURELIA_FOREGROUND, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
+	_draw_eastern_woods_transition()
 
 func _draw_eastern_woods_transition() -> void:
-	# Human-authored CC0 woodland layers mark the transition beyond Aurelia's outer gate.
-	for offset in [1660.0, 2172.0]:
+	# Keep the authored woodland behind the player, but in front of the city foreground at the eastern edge.
+	for offset in [1800.0, 2312.0]:
 		draw_texture_rect(WOODS_MIDGROUND, Rect2(offset, -8.0, 512.0, 288.0), false, Color("#527c78"))
 		draw_texture_rect(WOODS_CANOPY, Rect2(offset, -8.0, 512.0, 288.0), false, Color("#243b45"))
 		draw_texture_rect(WOODS_FOREGROUND, Rect2(offset, -8.0, 512.0, 288.0), false, Color("#172b32"))
