@@ -18,6 +18,7 @@ const GOBLIN_MOVE_TEXTURE = preload("res://assets/goblin_run.svg")
 const GOBLIN_MOVE_THIRD = preload("res://assets/goblin_run_3.svg")
 const GORGUL_BASE_TEXTURE = preload("res://assets/gorgul.svg")
 const GORGUL_MOVE_TEXTURE = preload("res://assets/gorgul_attack.svg")
+const GORGUL_MOVE_THIRD = preload("res://assets/gorgul_move_3.svg")
 
 var health := 32
 var speed := 34.0
@@ -157,7 +158,15 @@ func _update_visual() -> void:
 			elif state == BrainState.STAGGER:
 				tilt = -0.12 * direction
 		"boss":
-			sprite.texture = GORGUL_MOVE_TEXTURE if state == BrainState.WINDUP or (moving and int(animation_clock * 7.0) % 2 == 1) else GORGUL_BASE_TEXTURE
+			var boss_frame := int(animation_clock * 6.5) % 3
+			if state == BrainState.WINDUP:
+				sprite.texture = GORGUL_MOVE_TEXTURE
+			elif moving and boss_frame == 1:
+				sprite.texture = GORGUL_MOVE_TEXTURE
+			elif moving and boss_frame == 2:
+				sprite.texture = GORGUL_MOVE_THIRD
+			else:
+				sprite.texture = GORGUL_BASE_TEXTURE
 			if state == BrainState.WINDUP:
 				var charge := 1.0 - clampf(state_time / 0.32, 0.0, 1.0)
 				squash = Vector2(1.06 + charge * 0.07, 0.94 - charge * 0.10)
