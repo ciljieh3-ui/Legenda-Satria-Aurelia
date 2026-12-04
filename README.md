@@ -2,22 +2,22 @@
 
 **Legenda Satria Aurelia** adalah game petualangan aksi 2D bergaya pixel art yang dikembangkan dengan Godot 4.7. Pemain mengikuti perjalanan Arven melintasi kerajaan Aurelia untuk mengungkap rahasia segel kuno dan pilihan yang ditinggalkan oleh Aldric.
 
-## Status build
+## Status proyek
 
+- Engine: Godot 4.7.
 - Platform sasaran: Android.
-- Renderer: Compatibility (OpenGL), dengan fokus pada kompatibilitas perangkat.
+- Renderer: Compatibility (OpenGL).
 - Resolusi internal: 480 × 270, tekstur nearest-neighbour.
 - Bab yang dapat dimainkan saat ini: **Bab I — Gerbang Kota Aurelia**.
-- APK Android dibuat otomatis oleh GitHub Actions setiap ada push ke cabang pengembangan.
-- Setiap build pengembangan diterbitkan sebagai **pre-release**. Tag versi `v*` menerbitkan release versi.
-- Pemeriksaan otomatis mencakup kontrak proyek, cerita, progres karakter, impor proyek, ekspor APK, dan verifikasi tanda tangan APK.
+- GitHub Actions saat ini menjalankan pemeriksaan kontrak proyek dan impor/parse Godot.
+- **APK belum diterbitkan oleh workflow saat ini.** Preset ekspor Android tersedia, tetapi proses ekspor dan penerbitan APK otomatis belum aktif.
 
-## Fitur yang sudah ada pada bab yang dapat dimainkan
+## Fitur yang sudah ada pada Bab I
 
 - Kontrol sentuh Android dan kontrol keyboard.
 - Bergerak, melompat, pulse, dan dash setelah kemampuan terbuka.
 - Area kota samping dengan latar berlapis, menara, gerbang, pepohonan, kios pasar, dan platform.
-- Musuh biasa dan Gorgul sebagai penjaga gerbang Bab I.
+- Musuh biasa dan Gorgul sebagai penjaga gerbang.
 - Koin, pos pemeriksaan, kondisi menang/kalah, dan pengulangan bab.
 - Pengalaman (XP), level karakter, peningkatan HP dan kekuatan serangan.
 - Penyimpanan progres karakter secara lokal di perangkat.
@@ -36,26 +36,21 @@
 
 Ringkasan cerita berbahasa Indonesia, tokoh, sepuluh wilayah, dan konsep tiga akhir cerita tersedia di [KISAH_DAN_FITUR.md](docs/KISAH_DAN_FITUR.md).
 
-**Catatan cakupan:** sepuluh wilayah dan tiga akhir merupakan arah cerita keseluruhan. Build saat ini baru menyediakan Bab I; wilayah, adegan, dan akhir berikutnya belum seluruhnya tersedia untuk dimainkan.
+Sepuluh wilayah dan tiga akhir merupakan arah cerita keseluruhan. Build saat ini baru menyediakan Bab I; wilayah, adegan, dan akhir berikutnya belum seluruhnya tersedia untuk dimainkan.
 
-## Build dan unduhan Android
+## Validasi otomatis
 
-1. Push ke `development/godot-rebuild` akan menjalankan validasi dan ekspor APK.
-2. Jika berhasil, GitHub membuat pre-release bernama **Legenda Satria Aurelia · Build N**.
-3. Buka tab **Releases** pada repositori dan pilih pre-release terbaru untuk mengunduh `Legenda-Satria-Aurelia.apk`.
-4. Untuk release versi stabil, buat dan push tag versi seperti `v0.1.0`.
+GitHub Actions pada cabang `development/godot-rebuild` menjalankan:
 
-APK otomatis saat ini ditandatangani dengan debug key sementara untuk instalasi dan pengujian. Ini bukan kunci rilis permanen untuk distribusi Google Play.
+- `tests/static_project_check.py`
+- `tests/story_contract.py`
+- `tests/progression_contract.py`
+- Impor dan parse proyek menggunakan Godot 4.7 dalam mode headless.
 
-## Validasi lokal
+Validasi ini memeriksa struktur dan pemuatan proyek. Validasi belum menggantikan pengujian gameplay langsung maupun pengujian ekspor pada perangkat Android.
 
-Jalankan dari direktori proyek:
+## Build Android
 
-```bash
-python tests/static_project_check.py
-python tests/story_contract.py
-python tests/progression_contract.py
-godot --headless --editor --path . --quit
-```
+Preset ekspor Android disimpan di `export_presets.cfg`. Workflow ekspor APK dan penerbitan GitHub Release belum diaktifkan, sehingga repositori ini belum menyediakan APK unduhan otomatis.
 
-Validasi otomatis tidak menggantikan pengujian langsung di berbagai perangkat Android.
+Sebelum rilis Android, proyek perlu melewati pengujian runtime pada resolusi asli, pemeriksaan kontrol sentuh, pengujian penyimpanan, dan verifikasi hasil ekspor pada perangkat sasaran.
