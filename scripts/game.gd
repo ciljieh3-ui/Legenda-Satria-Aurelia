@@ -182,7 +182,7 @@ func _build_root_gate() -> void:
 	var switch_visual := Sprite2D.new()
 	var switch_texture := AtlasTexture.new()
 	switch_texture.atlas = load("res://assets/goblin_forest_props.svg")
-	switch_texture.region = Rect2(96.0, 0.0, 32.0, 52.0)
+	switch_texture.region = Rect2(192.0, 0.0, 40.0, 52.0)
 	switch_visual.texture = switch_texture
 	switch_visual.position = root_switch_position
 	switch_visual.scale = Vector2(1.25, 1.25)
