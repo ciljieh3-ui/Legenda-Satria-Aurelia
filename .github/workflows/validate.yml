@@ -9,7 +9,7 @@ on:
       - development/godot-rebuild
 
 concurrency:
-  group: project-validation-${{ github.ref }}
+  group: android-release-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
