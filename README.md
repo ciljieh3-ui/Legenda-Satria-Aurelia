@@ -26,7 +26,7 @@
 - Sembilan fragmen dan empat landmark, termasuk jalur rahasia kanopi dengan tiga pijakan bertingkat, altar dari atlas sumber, serta penemuan Arsip Kanopi yang tersimpan.
 - Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
 - Dua jamur pantul interaktif di jalur hutan, memakai frame jamur dari atlas source proyek untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
-- Koridor angin kanopi berganti arah dalam siklus yang terlihat pada jejak daun; hembusan mendorong Arven ke kiri atau kanan saat melompat. Kabut, partikel, dan pohon di koridor ikut bereaksi terhadap hembusan yang sama, sehingga kondisi lingkungan menjadi petunjuk arah angin.
+- Angin kanopi berganti arah dalam siklus yang terlihat pada jejak daun; hembusan memengaruhi lompatan Arven mulai dari pendekatan lift akar hingga koridor kanopi. Kabut, partikel, pohon, dan lift memakai sumber kekuatan angin yang sama.
 - Lift akar di jalur masuk kanopi naik-turun mengikuti kekuatan hembusan angin yang sama dengan koridor kanopi; pemain harus membaca siklus angin untuk memilih waktu lompatan.
 - Satu pijakan akar rapuh di jalur kanopi memberi peringatan sebelum runtuh, menonaktifkan tabrakan sementara, lalu pulih otomatis agar rute tetap dapat dilalui.
 - Jalur alternatif kanopi bertingkat empat platform melompati rintangan darat dan menyambung kembali ke lintasan utama; visual batu dan lumut dirender dari geometri proyek.
