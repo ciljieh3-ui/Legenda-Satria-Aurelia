@@ -9,6 +9,42 @@
   "filter": "nearest",
   "assets": [
     {
+      "path": "assets/aurelia_environment.svg",
+      "role": "opening Aurelia city environment family; transparent 2280x230 panorama",
+      "canvas": [
+        2280,
+        230
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "integrated in opening scene; runtime visual review pending"
+    },
+    {
+      "path": "assets/goblin_forest_environment.svg",
+      "role": "Hutan Goblin region environment concept; canopy, old-growth trees, ruins, shrine and forest floor",
+      "canvas": [
+        2280,
+        270
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "art direction asset; not yet connected to a playable region"
+    },
+    {
+      "path": "assets/goblin_forest_props.svg",
+      "role": "cohesive Hutan Goblin props atlas: trees, mushrooms, rocks, roots and ruin details",
+      "canvas": [
+        256,
+        128
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "art direction asset; atlas import and scene placement pending"
+    },
+    {
       "path": "assets/arven_idle.svg",
       "role": "player idle pose",
       "canvas": [
@@ -18,7 +54,7 @@
       "format": "SVG",
       "source": "Original project asset authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
-      "status": "updated; runtime visual review pending"
+      "status": "existing; runtime visual review pending"
     },
     {
       "path": "assets/arven_run.svg",
@@ -30,7 +66,7 @@
       "format": "SVG",
       "source": "Original project asset authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
-      "status": "updated; runtime visual review pending"
+      "status": "existing; animation family expansion pending"
     },
     {
       "path": "assets/arven_attack.svg",
@@ -42,7 +78,7 @@
       "format": "SVG",
       "source": "Original project asset authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
-      "status": "updated; runtime visual review pending"
+      "status": "existing; runtime visual review pending"
     },
     {
       "path": "assets/slime.svg",
@@ -54,7 +90,7 @@
       "format": "SVG",
       "source": "Original project asset authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
-      "status": "updated; runtime visual review pending"
+      "status": "existing; animation family expansion pending"
     },
     {
       "path": "assets/goblin.svg",
@@ -66,7 +102,19 @@
       "format": "SVG",
       "source": "Original project asset authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
-      "status": "updated; runtime visual review pending"
+      "status": "existing; animation family expansion pending"
+    },
+    {
+      "path": "assets/gorgul.svg",
+      "role": "Gorgul boss creature",
+      "canvas": [
+        96,
+        80
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "existing; animation family expansion pending"
     },
     {
       "path": "assets/aurelia_sky.svg",
@@ -78,63 +126,23 @@
       "format": "SVG",
       "source": "Original project asset authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
-      "status": "updated; runtime visual review pending"
+      "status": "existing; runtime visual review pending"
     },
     {
       "path": "scripts/parallax_backdrop.gd",
-      "role": "camera-following distant mountain, spire, and cloud depth layer",
-      "format": "Godot GDScript drawing layer",
+      "role": "camera-following distant mountain, spire and cloud depth layer",
+      "format": "Godot GDScript",
       "source": "Original project code authored for this repository",
-      "license": "Project-original; no third-party asset incorporated",
-      "status": "implemented; Godot runtime visual review pending"
+      "license": "Project-original",
+      "status": "existing; runtime visual review pending"
     },
     {
       "path": "scripts/game.gd",
-      "role": "Aurelia city facade details: masonry joints, lit windows, crenellations, banners",
-      "format": "Godot GDScript pixel geometry",
+      "role": "opening Aurelia environment integration and gameplay rendering",
+      "format": "Godot GDScript",
       "source": "Original project code authored for this repository",
-      "license": "Project-original; no third-party asset incorporated",
-      "status": "implemented; Godot runtime visual review pending"
-    },
-    {
-      "path": "scripts/game.gd",
-      "role": "three decorative unarmed civilian silhouettes for the opening city route",
-      "format": "Godot GDScript pixel geometry",
-      "source": "Original project code authored for this repository",
-      "license": "Project-original; no third-party asset incorporated",
-      "status": "implemented; Godot runtime visual review pending"
-    },
-    {
-      "path": "scripts/player.gd",
-      "role": "Arven grounded, airborne, idle, action, and damage visual state feedback",
-      "format": "Godot GDScript Sprite2D animation control",
-      "source": "Original project code authored for this repository",
-      "license": "Project-original; no third-party asset incorporated",
-      "status": "implemented; Godot runtime animation review pending"
-    },
-    {
-      "path": "scripts/parallax_backdrop.gd",
-      "role": "three-depth dusk parallax with horizon haze and slow cloud drift",
-      "format": "Godot GDScript drawing layer",
-      "source": "Original project code authored for this repository",
-      "license": "Project-original; no third-party asset incorporated",
-      "status": "implemented; static CI passed; Godot runtime visual review pending"
-    },
-    {
-      "path": "scripts/game.gd",
-      "role": "two distinct market stalls with striped canopies and street goods",
-      "format": "Godot GDScript pixel geometry",
-      "source": "Original project code authored for this repository",
-      "license": "Project-original; no third-party asset incorporated",
-      "status": "implemented; static CI pending; Godot runtime visual review pending"
-    },
-    {
-      "path": "scripts/player.gd",
-      "role": "Arven idle breathing, run bob and squash/stretch, airborne and action pose transforms",
-      "format": "Godot GDScript Sprite2D animation",
-      "source": "Original project implementation",
-      "license": "Project-original; uses existing project character SVGs",
-      "status": "implemented; CI verification pending; runtime visual review pending"
+      "license": "Project-original",
+      "status": "updated; static and Godot validation pending"
     }
   ],
   "external_candidates": [
@@ -142,61 +150,19 @@
       "name": "Ancient Forest - Environment Asset",
       "creator": "Sismodyn",
       "url": "https://sismodyn.itch.io/ancientforest",
-      "intended_use": [
-        "layered forest parallax backgrounds",
-        "grass and rock terrain variations",
-        "ruins and natural foreground props"
-      ],
-      "package_contents": "7 layered backgrounds at 640x360, grass and rock tileset, decorative rocks, flowers, grass and ruins; PNG and Aseprite files",
-      "license_summary": "Creator permits personal and commercial projects; attribution is appreciated but not required; standalone redistribution is prohibited",
-      "ai_disclosure": "itch.io listing states no generative AI was used",
-      "price_at_review": "Name your own price",
-      "status": "reviewed_candidate_not_downloaded_or_integrated"
+      "status": "reviewed candidate; not downloaded or integrated"
     },
     {
       "name": "Medieval Village - Pixel Art Tileset",
       "creator": "unTied Games",
       "url": "https://untiedgames.itch.io/medieval-village-pixel-art-tileset",
-      "intended_use": [
-        "modular village buildings",
-        "foreground and background building layers",
-        "barrels and environmental props"
-      ],
-      "package_contents": "106 medieval PNG assets, 16x16 tiles, pre-assembled objects, background buildings and mountains, plus source project files",
-      "license_summary": "Commercial and non-commercial game use permitted with attribution; standalone resale or redistribution prohibited",
-      "ai_disclosure": "itch.io listing states no generative AI was used",
-      "price_at_review": "US$2.50 minimum at review",
-      "status": "reviewed_candidate_not_purchased_downloaded_or_integrated"
+      "status": "reviewed candidate; not purchased or integrated"
     },
     {
       "name": "Forest Lite Pixel Art Tileset",
       "creator": "sanctumpixel",
       "url": "https://sanctumpixel.itch.io/forest-lite-pixel-art-tileset",
-      "intended_use": [
-        "forest ground and grass tile variations",
-        "layered forest background",
-        "tree, dead tree, bushes and rocks"
-      ],
-      "package_contents": "2-layer 16x16 forest ground/grass tileset, 5 layered backgrounds, tree and dead tree, 2 bushes, 2 rocks; ZIP listed as 374 kB",
-      "license_summary": "Creator permits use in games including commercial games; credit appreciated but not required; resale of the asset pack or edited pack prohibited",
-      "ai_disclosure": "itch.io listing states no generative AI was used",
-      "price_at_review": "Name your own price; free download option shown",
-      "status": "reviewed_candidate_not_downloaded_or_integrated"
-    },
-    {
-      "name": "Forest Lite Pixel Art Tileset",
-      "creator": "sanctumpixel",
-      "url": "https://sanctumpixel.itch.io/forest-lite-pixel-art-tileset",
-      "intended_use": [
-        "forest ground and grass tile variations",
-        "five layered side-scroller backgrounds",
-        "trees, bushes, and rock props"
-      ],
-      "package_contents": "Two 16x16 ground/grass layers, five layered backgrounds, one tree plus dead tree, two bushes, and two rocks; ZIP listed as 374 kB",
-      "license_summary": "Creator permits use in games, including games for sale; credit is welcome but not required; resale of the asset pack or edited pack is prohibited",
-      "ai_disclosure": "itch.io listing states no generative AI was used",
-      "price_at_review": "Name your own price; free download option shown",
-      "status": "reviewed_candidate_download_not_available_in_current_session_not_integrated"
+      "status": "reviewed candidate; not integrated"
     }
   ]
 }

@@ -6,6 +6,7 @@ const STORY = preload("res://scripts/story_data.gd")
 const SAVE_SCRIPT = preload("res://scripts/save_manager.gd")
 const PROGRESSION_SCRIPT = preload("res://scripts/progression.gd")
 const BACKDROP_SCRIPT = preload("res://scripts/parallax_backdrop.gd")
+const AURELIA_ENVIRONMENT = preload("res://assets/aurelia_environment.svg")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
 
@@ -625,8 +626,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw() -> void:
 	_draw_city()
 	_draw_ground()
-	_draw_gate()
-	_draw_citizens()
 	_draw_collectibles()
 	_draw_boss_health()
 	if slash_time > 0.0 and is_instance_valid(player):
@@ -643,96 +642,8 @@ func _draw_boss_health() -> void:
 	draw_rect(Rect2(bar_position + Vector2(2.0, 2.0), Vector2(fill_width, 2.0)), Color("#d66e63"))
 
 func _draw_city() -> void:
-	# The skyline is arranged as distinct landmarks, not a repeated building loop.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(0, 188), Vector2(140, 164), Vector2(260, 181), Vector2(420, 150),
-		Vector2(560, 178), Vector2(720, 145), Vector2(870, 178), Vector2(1040, 136),
-		Vector2(1200, 172), Vector2(1390, 145), Vector2(1540, 178), Vector2(1730, 150),
-		Vector2(1900, 180), Vector2(2100, 148), Vector2(2280, 174), Vector2(2280, 230),
-		Vector2(0, 230)
-	]), Color("#1b3545"))
-	_draw_roofed_building(82.0, 104.0, 137.0, Color("#6d5b4c"), Color("#563d40"))
-	_draw_banner(466.0, 125.0, 25.0, Color("#8b4d4b"))
-	_draw_watchtower(278.0, 105.0, 52.0, Color("#526170"), Color("#69484a"))
-	_draw_roofed_building(418.0, 118.0, 151.0, Color("#806a54"), Color("#49383e"))
-	_draw_watchtower(644.0, 91.0, 62.0, Color("#5b6870"), Color("#594044"))
-	_draw_roofed_building(790.0, 126.0, 143.0, Color("#77624e"), Color("#634447"))
-	_draw_keep(1040.0)
-	_draw_banner(1164.0, 43.0, 34.0, Color("#8b4d4b"))
-	_draw_roofed_building(1374.0, 112.0, 148.0, Color("#76634f"), Color("#4d3b43"))
-	_draw_watchtower(1586.0, 112.0, 58.0, Color("#52616b"), Color("#6a4746"))
-	_draw_roofed_building(1742.0, 124.0, 145.0, Color("#806c56"), Color("#563c40"))
-	_draw_banner(1804.0, 98.0, 24.0, Color("#4c647c"))
-	_draw_watchtower(1978.0, 98.0, 64.0, Color("#5a6871"), Color("#604246"))
-	for x in [246.0, 588.0, 1352.0, 1810.0]:
-		_draw_tree(x)
-	_draw_market_stall(535.0, Color("#8b4d4b"), Color("#d1a76a"))
-	_draw_market_stall(1450.0, Color("#3e596b"), Color("#c9b47b"))
+	draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
 
-func _draw_roofed_building(x: float, width: float, top: float, wall: Color, roof: Color) -> void:
-	draw_rect(Rect2(x, top + 19.0, width, 211.0 - top), Color("#182c3b"))
-	draw_rect(Rect2(x + 5.0, top + 24.0, width - 10.0, 206.0 - top), wall)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x - 9.0, top + 22.0), Vector2(x + width * 0.5, top - 15.0),
-		Vector2(x + width + 9.0, top + 22.0)
-	]), roof)
-	draw_line(Vector2(x - 5.0, top + 22.0), Vector2(x + width * 0.5, top - 11.0), Color("#b18a61"), 2.0)
-	draw_line(Vector2(x + 7.0, top + 24.0), Vector2(x + width - 7.0, top + 24.0), Color("#c0a078"), 2.0)
-	_draw_window(x + 13.0, top + 42.0, 12.0, 18.0)
-	_draw_window(x + width - 28.0, top + 42.0, 12.0, 18.0)
-	_draw_masonry_seams(x + 7.0, top + 69.0, width - 14.0, 205.0, Color("#493d38", 0.48))
-	draw_rect(Rect2(x + 7.0, top + 29.0, 4.0, 176.0), Color("#b18b62", 0.55))
-	draw_rect(Rect2(x + width - 11.0, top + 29.0, 4.0, 176.0), Color("#3d3c40", 0.48))
-	draw_rect(Rect2(x + width * 0.5 - 9.0, 190.0, 18.0, 40.0), Color("#302d35"))
-	draw_rect(Rect2(x + width * 0.5 - 2.0, 195.0, 4.0, 5.0), Color("#d9b978"))
-
-func _draw_watchtower(x: float, top: float, width: float, wall: Color, roof: Color) -> void:
-	draw_rect(Rect2(x + 5.0, top + 17.0, width - 10.0, 213.0 - top), Color("#1a2d3a"))
-	draw_rect(Rect2(x + 9.0, top + 23.0, width - 18.0, 207.0 - top), wall)
-	draw_rect(Rect2(x, top + 13.0, width, 8.0), Color("#b39a70"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x - 7.0, top + 14.0), Vector2(x + width * 0.5, top - 26.0),
-		Vector2(x + width + 7.0, top + 14.0)
-	]), roof)
-	_draw_window(x + width * 0.5 - 5.0, top + 39.0, 10.0, 23.0)
-	_draw_masonry_seams(x + 10.0, top + 70.0, width - 20.0, 205.0, Color("#35424b", 0.58))
-	for battlement in range(1, 4):
-		draw_rect(Rect2(x + battlement * (width - 10.0) / 4.0, top + 7.0, 5.0, 7.0), Color("#c3a36c"))
-	draw_rect(Rect2(x + 14.0, 190.0, width - 28.0, 40.0), Color("#293b49"))
-
-func _draw_keep(x: float) -> void:
-	draw_rect(Rect2(x + 20.0, 105.0, 210.0, 125.0), Color("#1a2e3d"))
-	draw_rect(Rect2(x + 29.0, 113.0, 192.0, 117.0), Color("#75624f"))
-	draw_rect(Rect2(x + 48.0, 126.0, 154.0, 104.0), Color("#8a7159"))
-	draw_rect(Rect2(x + 82.0, 91.0, 86.0, 139.0), Color("#9b805e"))
-	draw_rect(Rect2(x + 89.0, 98.0, 72.0, 132.0), Color("#77634f"))
-	_draw_masonry_seams(x + 31.0, 142.0, 188.0, 225.0, Color("#3d4142", 0.48))
-	_draw_masonry_seams(x + 91.0, 111.0, 68.0, 224.0, Color("#3d4142", 0.48))
-	for tower_x in [x, x + 188.0]:
-		draw_rect(Rect2(tower_x, 88.0, 42.0, 142.0), Color("#8a755b"))
-		draw_rect(Rect2(tower_x - 5.0, 81.0, 52.0, 9.0), Color("#c1a06b"))
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(tower_x - 4.0, 82.0), Vector2(tower_x + 21.0, 48.0),
-			Vector2(tower_x + 46.0, 82.0)
-		]), Color("#563d43"))
-		_draw_window(tower_x + 16.0, 111.0, 10.0, 19.0)
-		for notch in range(3):
-			draw_rect(Rect2(tower_x + 5.0 + notch * 14.0, 84.0, 7.0, 6.0), Color("#c1a06b"))
-	draw_rect(Rect2(x + 108.0, 164.0, 32.0, 66.0), Color("#2b3039"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x + 105.0, 166.0), Vector2(x + 124.0, 143.0), Vector2(x + 143.0, 166.0)
-	]), Color("#4a3b40"))
-	draw_rect(Rect2(x + 116.0, 177.0, 16.0, 4.0), Color("#c9a66b"))
-	draw_rect(Rect2(x + 116.0, 188.0, 16.0, 4.0), Color("#c9a66b"))
-	draw_rect(Rect2(x + 116.0, 199.0, 16.0, 4.0), Color("#c9a66b"))
-	draw_rect(Rect2(x + 120.0, 60.0, 8.0, 24.0), Color("#9b805e"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x + 112.0, 61.0), Vector2(x + 124.0, 49.0), Vector2(x + 136.0, 61.0)
-	]), Color("#b08a5e"))
-	draw_line(Vector2(x + 124.0, 61.0), Vector2(x + 124.0, 82.0), Color("#d7c08c"), 1.0)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x + 125.0, 63.0), Vector2(x + 145.0, 68.0), Vector2(x + 125.0, 76.0)
-	]), Color("#8b4d4b"))
 func _draw_ground() -> void:
 	draw_rect(Rect2(0, GROUND_Y, WORLD_WIDTH, 40), Color("#342d31"))
 	draw_rect(Rect2(0, GROUND_Y, WORLD_WIDTH, 7), Color("#6f7850"))

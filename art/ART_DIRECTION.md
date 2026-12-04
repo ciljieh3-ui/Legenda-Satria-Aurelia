@@ -84,3 +84,11 @@ The backdrop separates distant ridge, mountain, and spire movement into independ
 ## Arven motion polish
 
 Arven retains the established 48x64 pixel-art silhouette and navy/steel/gold palette. Motion response adds restrained idle breathing, run-cycle bob and squash/stretch, and distinct airborne/attack stances through Sprite2D transforms. Effects are deliberately subtle at the 480x270 logical resolution to avoid noisy movement on mobile.
+
+
+## Environment family pass — December 2026
+
+- Aurelia's opening city is now represented by one authored 2280 × 230 SVG environment family asset. It uses the established dusk palette, warm limestone, slate roofs, heraldic cloth, amber windows, and consistent left-lit pixel clusters. The existing ground collision and platform layout remain separate and unchanged.
+- Hutan Goblin has a distinct 2280 × 270 concept environment in a deep-canopy palette: overlapping old-growth trunks, root silhouettes, mossy ruins, fungi, hanging vines, and a single stone shrine landmark. It is an art-direction asset for the next region, not yet a playable level.
+- A 256 × 128 forest prop sheet groups trees, mushrooms, rocks, roots, and ruin details on a consistent 48 px cell rhythm. Props remain original project artwork; no external pack is redistributed.
+- Review remains pending until the assets are imported and inspected in a running Godot scene at 480 × 270. SVG source dimensions do not substitute for runtime visual approval.
