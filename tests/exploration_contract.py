@@ -18,7 +18,7 @@ assert 'data["discoveries"].append(discovery_id)' in save
 assert "save_manager.discover_landmark(str(landmark[\"id\"]))" in game
 assert "progression.grant_experience(18)" in game
 assert "_count_discovered_landmarks()" in game
-assert '"SEGEL %d/8  ·  TEMUAN %d/3"' in game
+assert '"SEGEL %d/9  ·  TEMUAN %d/4"' in game
 assert "func _draw_landmark_signals() -> void:" in game
 assert "const FOREST_PROPS := preload(\"res://assets/goblin_forest_props.svg\")" in forest
 assert "func _build_forest_props() -> void:" in forest
