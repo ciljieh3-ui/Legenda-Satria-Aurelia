@@ -59,3 +59,8 @@ The first art pass refines Arven's idle/run/action sprite family, the two existi
 ## Parallax depth pass
 
 The opening Aurelia route now has a dedicated camera-following backdrop layer. Mountain ridges, distant spires, and restrained cloud bands move at a slower rate than the foreground to establish depth without competing with the city landmarks. The layer is deliberately geometric and low-contrast; it is an interim authored environment layer, not a substitute for the reviewed external forest/building packs. Runtime composition and mobile readability still require an in-engine visual pass.
+
+
+## Architecture detail pass
+
+The Aurelia city facade pass adds restrained stone jointing, framed amber windows, tower crenellations, and a small number of heraldic banners. Detail density stays concentrated on readable landmarks; the existing collision and traversal geometry is unchanged. This is authored in-engine pixel geometry and still requires Godot runtime review at native viewport size.
