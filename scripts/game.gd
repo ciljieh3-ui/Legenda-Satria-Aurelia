@@ -592,8 +592,7 @@ func _on_level_up(new_level: int) -> void:
 func _save_progression() -> void:
 	if is_instance_valid(save_manager) and progression != null:
 		save_manager.data["progression"] = progression.to_dict()
-		save_manager.data["coins"] = coins
-		save_manager.write_save()
+		save_manager.save_coins(coins)
 
 func _count_collected_fragments() -> int:
 	var total := 0
@@ -651,7 +650,6 @@ func _physics_process(_delta: float) -> void:
 			item["taken"] = true
 			save_manager.collect_fragment(int(item["id"]))
 			coins += 1
-			save_manager.save_coins(coins)
 			fragments_collected += 1
 			progression.grant_experience(10)
 			_save_progression()
