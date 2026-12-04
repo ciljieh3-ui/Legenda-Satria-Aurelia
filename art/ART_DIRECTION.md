@@ -69,3 +69,8 @@ The Aurelia city facade pass adds restrained stone jointing, framed amber window
 ## Street population pass
 
 Three distinct unarmed civilian silhouettes now occupy selected points along the opening city route. Their scale, robe palette, headwear, and shadow are intentionally varied to make the city feel inhabited without competing with Arven or changing collision/gameplay behavior. The silhouettes are authored project geometry and require a native-size Godot visual review.
+
+
+## Player motion feedback pass
+
+Arven now distinguishes grounded movement, airborne travel, idle breathing, and active action with small whole-pixel offsets. Temporary damage protection also has a restrained visibility cue. The animation uses the existing sprite family and preserves the original character design; final motion quality must be reviewed in Godot at native scale.
