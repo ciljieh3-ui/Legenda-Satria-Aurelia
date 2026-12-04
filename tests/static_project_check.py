@@ -6,11 +6,16 @@ ROOT = Path(__file__).resolve().parents[1]
 project = (ROOT / "project.godot").read_text(encoding="utf-8")
 scene = (ROOT / "scenes/main.tscn").read_text(encoding="utf-8")
 game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
+backdrop = (ROOT / "scripts/parallax_backdrop.gd").read_text(encoding="utf-8")
 
 assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
 assert 'path="res://scripts/game.gd"' in scene
 assert 'res://assets/' in game
+assert 'preload("res://scripts/parallax_backdrop.gd")' in game
+assert 'parallax_backdrop.set_script(BACKDROP_SCRIPT)' in game
+assert 'follow_camera.global_position.x * 0.34' in backdrop
+assert '_draw_mountain_chain()' in backdrop and '_draw_distant_spires()' in backdrop
 assert not re.search(r'ATLAS_PNG|BG_SKY|BG_TOWN|lsa_world|house-a\.png|house-b\.png|house-c\.png', game)
 for svg in (ROOT / "assets").glob("*.svg"):
     ET.parse(svg)
