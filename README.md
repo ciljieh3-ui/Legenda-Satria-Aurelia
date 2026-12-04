@@ -25,6 +25,7 @@
 - Properti hutan dari atlas sumber proyek, dengan kabut dan partikel lingkungan yang bergerak.
 - Sembilan fragmen dan empat landmark, termasuk jalur rahasia kanopi dengan tiga pijakan bertingkat, altar dari atlas sumber, serta penemuan Arsip Kanopi yang tersimpan.
 - Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
+- Dua jamur pantul interaktif di jalur hutan, memakai frame jamur dari atlas source proyek untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
 
 ## Kontrol
 
