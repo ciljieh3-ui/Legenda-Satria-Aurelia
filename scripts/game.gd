@@ -148,6 +148,7 @@ func _build_world() -> void:
 	add_child(living_forest)
 	_build_root_gate()
 	_build_secret_canopy_route()
+	_build_spring_mushrooms()
 
 	var parallax_backdrop := Node2D.new()
 	parallax_backdrop.set_script(BACKDROP_SCRIPT)
@@ -219,6 +220,51 @@ func _activate_root_switch() -> void:
 	level_notice_time = 3.5
 	if is_instance_valid(interact_control):
 		interact_control.visible = false
+	_refresh_hud()
+
+func _build_spring_mushrooms() -> void:
+	# Reuse the two mushroom frames already present in the project's forest props atlas.
+	var placements := [
+		{"position": Vector2(1350.0, 178.0), "region": Rect2(96.0, 0.0, 32.0, 52.0)},
+		{"position": Vector2(1840.0, 178.0), "region": Rect2(144.0, 0.0, 32.0, 52.0)}
+	]
+	for placement in placements:
+		var mushroom := Sprite2D.new()
+		var texture := AtlasTexture.new()
+		texture.atlas = load("res://assets/goblin_forest_props.svg")
+		texture.region = placement["region"]
+		mushroom.texture = texture
+		mushroom.position = placement["position"]
+		mushroom.scale = Vector2(1.15, 1.0)
+		mushroom.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		mushroom.z_index = 1
+		add_child(mushroom)
+
+		var bounce_zone := Area2D.new()
+		bounce_zone.name = "SpringMushroomZone"
+		bounce_zone.position = Vector2(placement["position"].x + 16.0, 222.0)
+		bounce_zone.collision_layer = 0
+		bounce_zone.collision_mask = 1
+		var zone_shape := CollisionShape2D.new()
+		var rectangle := RectangleShape2D.new()
+		rectangle.size = Vector2(38.0, 14.0)
+		zone_shape.shape = rectangle
+		bounce_zone.add_child(zone_shape)
+		bounce_zone.body_entered.connect(_on_spring_mushroom_body_entered)
+		add_child(bounce_zone)
+
+func _on_spring_mushroom_body_entered(body: Node2D) -> void:
+	if body != player or game_state != "playing":
+		return
+	if player.velocity.y < 0.0:
+		return
+	player.velocity.y = -390.0
+	player.jump_buffer = 0.0
+	player.coyote_time = 0.0
+	player.landing_time = 0.0
+	player.was_on_floor = false
+	level_notice = "JAMUR PANTUL  ·  LOMPAT LEBIH TINGGI"
+	level_notice_time = 1.8
 	_refresh_hud()
 
 func _build_secret_canopy_route() -> void:
