@@ -14,6 +14,8 @@ func _initialize() -> void:
 	assert(first.discover_landmark("old_root_gate"))
 	assert(first.has_discovery("old_root_gate"))
 	assert(not first.discover_landmark("old_root_gate"))
+	assert(first.discover_landmark("canopy_archive"))
+	assert(not first.discover_landmark("canopy_archive"))
 	assert(not first.is_root_gate_open())
 	assert(first.unlock_root_gate())
 	assert(first.is_root_gate_open())
@@ -33,7 +35,8 @@ func _initialize() -> void:
 	restored.save_path = test_path
 	restored.load_save()
 	assert(restored.has_discovery("old_root_gate"))
-	assert(restored.data["discoveries"].size() == 1)
+	assert(restored.has_discovery("canopy_archive"))
+	assert(restored.data["discoveries"].size() == 2)
 	assert(restored.has_fragment(4))
 	assert(restored.data["fragments"].size() == 2)
 	assert(restored.has_fragment(8))
@@ -41,5 +44,5 @@ func _initialize() -> void:
 	assert(restored.is_root_gate_open())
 
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
-	print("PASS: discoveries, fragments, checkpoints, and root gate state persist across save reload")
+	print("PASS: discoveries, secret canopy fragment, checkpoints, and root gate state persist across save reload")
 	quit()
