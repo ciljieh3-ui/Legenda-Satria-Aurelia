@@ -97,6 +97,9 @@ assert "living_forest.set_script(LIVING_FOREST_SCRIPT)" in game
 save_manager = (ROOT / "scripts/save_manager.gd").read_text(encoding="utf-8")
 assert "func save_coins(amount: int) -> void:" in save_manager
 assert "var save_path := SAVE_PATH" in save_manager
+assert "var valid_fragments: Array[int] = []" in save_manager
+assert "var valid_discoveries: Array[String] = []" in save_manager
+assert "func discover_landmark(discovery_id: String) -> bool:" in save_manager
 living_forest = (ROOT / "scripts/living_forest.gd").read_text(encoding="utf-8")
 for contract in (
     "func _build_forest_layers()", "func _build_ambient_life()",
