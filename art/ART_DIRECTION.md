@@ -1,0 +1,56 @@
+# Legenda Satria Aurelia — Art Direction
+
+## Visual identity
+
+**Direction:** Aurelia, the Duskbound Kingdom — a grounded 16-bit-inspired pixel-art adventure with a royal frontier atmosphere. The world should feel inhabited, old, and geographically distinct rather than assembled from repeated platform-game props.
+
+## Technical frame
+
+- Engine: Godot 4.7, 2D side view
+- Internal viewport: 480 × 270
+- Display: 16:9, nearest-neighbour pixel filtering
+- Character reference canvas: 48 × 64 px
+- Environment reference canvas: 480 × 270 px
+- Target: Android first; retain readable silhouettes and UI at phone scale
+- Existing collision dimensions and gameplay contracts remain authoritative unless a measured change is approved
+
+## Palette roles
+
+| Role | Colour | Use |
+|---|---|---|
+| Midnight | `#111F3A` | deep sky, outlines, UI foundation |
+| Blue slate | `#253B56` | armour shadows, distant architecture |
+| Steel | `#758DA0` | armour midtones |
+| Pale steel | `#C4CDD0` | focal highlights |
+| Royal gold | `#D8B86A` | trim, lamps, important details |
+| Warm stone | `#8A7159` | city architecture |
+| Moss | `#4B9C62` | living forms and forest accents |
+| Spell cyan | `#7DD7EF` | rare magical feedback only |
+
+Use dark-to-light value grouping to keep the player readable against the environment. Cyan is a focal accent, not a general decoration.
+
+## Shape, lighting, and detail
+
+- Player: compact, upright silhouette; layered royal-blue cloth, steel-toned armour, restrained gold trim.
+- Enemies: distinct body proportions and readable faces; do not recolour one silhouette to fake variety.
+- Architecture: layered stone masses, narrow towers, roof breaks, banners, warm window lights, and landmarks that orient the player.
+- Lighting: cool blue shadows with a restrained amber dusk horizon. Keep light direction consistent across characters and scenery.
+- Pixel clusters: crisp edges, intentional cluster sizes, no accidental one-pixel noise, no smooth vector gradients in pixel-art focal assets.
+- Detail density: highest on the player and nearby interactables; medium on foreground architecture; low on distant silhouettes.
+
+## UI language
+
+Use the existing dark-navy and muted-gold identity as a foundation. Panels should have clear hierarchy, restrained borders, readable type, and generous spacing. Avoid emoji-as-icons, excessive ornamental borders, generic glass effects, and stacked status pills.
+
+## Anti-slop acceptance rules
+
+- Every asset must serve a gameplay, navigation, identity, or atmosphere purpose.
+- No random glow, filler particles, repetitive building silhouettes, arbitrary gradients, or decorative noise.
+- No unrelated art styles mixed in the same scene.
+- No fake animation: idle, movement, and action poses must visibly differ while preserving the same silhouette and costume.
+- Review assets at native 480 × 270 gameplay scale, not only enlarged.
+- Do not claim a visual pass until the assets have been opened in Godot and inspected in context.
+
+## Current implementation scope
+
+The first art pass refines Arven's idle/run/action sprite family, the two existing creature sprites, and the Aurelia dusk backdrop. It does not claim a complete tileset, final animation set, or final level art.
