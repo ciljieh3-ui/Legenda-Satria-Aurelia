@@ -85,4 +85,16 @@ assert "player.global_position.x >= 1510.0 and player.global_position.x <= 1810.
 assert "var environmental_wind := Vector2.ZERO" in (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 assert "axis * run_speed + environmental_wind.x" in (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 
-print("PASS: persistent exploration, checkpoint restore, root gate, canopy route, spring mushrooms, and moving root lift")
+print("PASS: persistent exploration, checkpoint restore, root gate, canopy route, spring mushrooms, moving root lift, and collapsing root shelf")
+
+assert "_build_falling_root_shelf()" in game
+assert 'falling_shelf_body.name = "CrackingRootShelf"' in game
+assert "func _on_falling_shelf_body_entered(body: Node2D) -> void:" in game
+assert 'falling_shelf_state = "warning"' in game
+assert "falling_shelf_timer >= 0.55" in game
+assert 'falling_shelf_state = "falling"' in game
+assert 'falling_shelf_collision.set_deferred("disabled", true)' in game
+assert "falling_shelf_timer >= 2.4" in game
+assert 'falling_shelf_state = "ready"' in game
+assert "_update_falling_root_shelf(_delta)" in game
+
