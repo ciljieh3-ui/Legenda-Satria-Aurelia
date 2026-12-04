@@ -27,7 +27,7 @@
 - Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
 - Dua jamur pantul interaktif di jalur hutan, memakai frame jamur dari atlas source proyek untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
 - Koridor angin kanopi berganti arah dalam siklus yang terlihat pada jejak daun; hembusan mendorong Arven ke kiri atau kanan saat melompat. Kabut, partikel, dan pohon di koridor ikut bereaksi terhadap hembusan yang sama, sehingga kondisi lingkungan menjadi petunjuk arah angin.
-- Lift akar kanopi bergerak naik-turun di celah lintasan batu, membuka jalur vertikal yang harus dinaiki dengan mengatur waktu lompatan.
+- Lift akar di jalur masuk kanopi naik-turun mengikuti kekuatan hembusan angin yang sama dengan koridor kanopi; pemain harus membaca siklus angin untuk memilih waktu lompatan.
 - Satu pijakan akar rapuh di jalur kanopi memberi peringatan sebelum runtuh, menonaktifkan tabrakan sementara, lalu pulih otomatis agar rute tetap dapat dilalui.
 - Jalur alternatif kanopi bertingkat empat platform melompati rintangan darat dan menyambung kembali ke lintasan utama; visual batu dan lumut dirender dari geometri proyek.
 - Hembusan angin kanopi memiliki jejak visual berlapis dan serpihan daun kecil yang bergerak melintasi koridor; efek dirender ringan dari geometri, selaras dengan dorongan angin saat Arven berada di udara.
