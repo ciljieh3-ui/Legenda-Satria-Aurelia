@@ -455,7 +455,6 @@ func _draw_city() -> void:
 	_draw_watchtower(1978.0, 98.0, 64.0, Color("#5a6871"), Color("#604246"))
 	for x in [246.0, 588.0, 1352.0, 1810.0]:
 		_draw_tree(x)
-	_draw_gate()
 
 func _draw_roofed_building(x: float, width: float, top: float, wall: Color, roof: Color) -> void:
 	draw_rect(Rect2(x, top + 19.0, width, 211.0 - top), Color("#182c3b"))
