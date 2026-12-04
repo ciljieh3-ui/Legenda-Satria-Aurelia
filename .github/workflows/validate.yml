@@ -41,6 +41,7 @@ jobs:
           python tests/static_project_check.py
           python tests/story_contract.py
           python tests/progression_contract.py
+          godot --headless --path . -s res://tests/progression_runtime.gd
       - name: Parse and import project with Godot
         run: godot --headless --editor --path . --quit
 

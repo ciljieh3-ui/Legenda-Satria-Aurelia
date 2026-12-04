@@ -13,6 +13,7 @@ const ATTACK_TEXTURE := preload("res://assets/arven_attack.svg")
 var max_health := 100
 var attack_damage := 18
 var health := 100
+var run_speed := RUN_SPEED
 var facing := 1
 var attack_cooldown := 0.0
 var invulnerable := 0.0
@@ -56,7 +57,7 @@ func _physics_process(delta: float) -> void:
 	if dash_time > 0.0:
 		velocity.x = facing * 340.0
 	else:
-		velocity.x = move_toward(velocity.x, axis * RUN_SPEED, 950.0 * delta)
+		velocity.x = move_toward(velocity.x, axis * run_speed, 950.0 * delta)
 	if is_on_floor():
 		coyote_time = 0.11
 	else:

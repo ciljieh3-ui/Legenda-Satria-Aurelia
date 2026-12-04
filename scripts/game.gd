@@ -17,6 +17,13 @@ var camera: Camera2D
 var save_manager: Node
 var progression: CharacterProgression
 var progress_hud: Label
+var xp_bar: ProgressBar
+var status_button: Button
+var progression_panel: PanelContainer
+var progression_level_label: Label
+var progression_points_label: Label
+var vitality_button: Button
+var agility_button: Button
 var boss_hud: Label
 var ui: CanvasLayer
 var hud: Label
@@ -46,7 +53,8 @@ func _ready() -> void:
 	progression.load_from(save_manager.data.get("progression", {}))
 	progression.leveled_up.connect(_on_level_up)
 	_build_world()
-	player.max_health = 100 + ((progression.level - 1) * 5)
+	player.max_health = progression.get_max_health()
+	player.run_speed = progression.get_run_speed()
 	player.attack_damage = 18 + (progression.level - 1)
 	player.health = player.max_health
 	_build_interface()
@@ -156,6 +164,22 @@ func _build_interface() -> void:
 	hud = _label(root, Vector2(12, 8), 11, Color("#f2e5c4"))
 	health_hud = _label(root, Vector2(12, 23), 10, Color("#eaa19a"))
 	progress_hud = _label(root, Vector2(12, 37), 9, Color("#d8c28d"))
+	xp_bar = ProgressBar.new()
+	xp_bar.position = Vector2(12, 51)
+	xp_bar.size = Vector2(132, 5)
+	xp_bar.min_value = 0
+	xp_bar.max_value = progression.experience_to_next()
+	xp_bar.value = progression.experience
+	xp_bar.show_percentage = false
+	var xp_background := StyleBoxFlat.new()
+	xp_background.bg_color = Color("#29394a")
+	xp_background.set_corner_radius_all(2)
+	var xp_fill := StyleBoxFlat.new()
+	xp_fill.bg_color = Color("#d8b86a")
+	xp_fill.set_corner_radius_all(2)
+	xp_bar.add_theme_stylebox_override("background", xp_background)
+	xp_bar.add_theme_stylebox_override("fill", xp_fill)
+	root.add_child(xp_bar)
 	boss_hud = _label(root, Vector2(165, 8), 9, Color("#e8c978"))
 	boss_hud.size = Vector2(150, 16)
 	boss_hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -165,6 +189,7 @@ func _build_interface() -> void:
 	_make_dialogue(root)
 	_make_menu(root)
 	_make_results(root)
+	_make_progression_panel(root)
 	_refresh_hud()
 
 func _label(parent: Control, at: Vector2, font_size: int, color: Color) -> Label:
@@ -226,6 +251,8 @@ func _style_action_button(button: Button) -> void:
 	button.add_theme_color_override("font_pressed_color", Color("#d8b86a"))
 
 func _make_controls(root: Control) -> void:
+	status_button = _button(root, "STATUS", Vector2(374, 8), Vector2(60, 25), 8)
+	status_button.pressed.connect(_open_progression)
 	_button(root, "Ⅱ", Vector2(440, 8), Vector2(30, 25), 12).pressed.connect(_pause)
 	var left := _button(root, "◀", Vector2(16, 204), Vector2(38, 38), 17)
 	left.button_down.connect(func(): player.touch_left = true)
@@ -318,8 +345,86 @@ func _make_results(root: Control) -> void:
 	back.pressed.connect(_show_menu)
 	box.add_child(back)
 
+func _make_progression_panel(root: Control) -> void:
+	progression_panel = PanelContainer.new()
+	progression_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	progression_panel.position = Vector2(-132, -91)
+	progression_panel.size = Vector2(264, 182)
+	progression_panel.visible = false
+	root.add_child(progression_panel)
+	progression_panel.add_theme_stylebox_override("panel", _panel_style())
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 6)
+	progression_panel.add_child(box)
+	var heading := _label(box, Vector2.ZERO, 13, Color("#e8c978"))
+	heading.text = "PERKEMBANGAN ARVEN"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	progression_level_label = _label(box, Vector2.ZERO, 10, Color("#f2eadb"))
+	progression_level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	progression_points_label = _label(box, Vector2.ZERO, 10, Color("#d8c28d"))
+	progression_points_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vitality_button = Button.new()
+	vitality_button.custom_minimum_size = Vector2(220, 27)
+	_style_action_button(vitality_button)
+	vitality_button.pressed.connect(func(): _spend_progression_point("vitality"))
+	box.add_child(vitality_button)
+	agility_button = Button.new()
+	agility_button.custom_minimum_size = Vector2(220, 27)
+	_style_action_button(agility_button)
+	agility_button.pressed.connect(func(): _spend_progression_point("agility"))
+	box.add_child(agility_button)
+	var close := Button.new()
+	close.text = "KEMBALI KE PERMAINAN"
+	close.custom_minimum_size = Vector2(220, 25)
+	_style_action_button(close)
+	close.pressed.connect(_close_progression)
+	box.add_child(close)
+	_refresh_progression_panel()
+
+func _refresh_progression_panel() -> void:
+	if not is_instance_valid(progression_panel) or progression == null:
+		return
+	progression_level_label.text = "LEVEL %d  ·  XP %d / %d" % [progression.level, progression.experience, progression.experience_to_next()]
+	progression_points_label.text = "POIN KETERAMPILAN: %d" % progression.skill_points
+	vitality_button.text = "VITALITAS  ·  +15 HP  (%d/%d)" % [progression.vitality_rank, progression.MAX_RANK]
+	agility_button.text = "KELINCAHAN  ·  +3 GERAK  (%d/%d)" % [progression.agility_rank, progression.MAX_RANK]
+	vitality_button.disabled = progression.skill_points <= 0 or progression.vitality_rank >= progression.MAX_RANK
+	agility_button.disabled = progression.skill_points <= 0 or progression.agility_rank >= progression.MAX_RANK
+
+func _open_progression() -> void:
+	if game_state != "playing":
+		return
+	game_state = "progression"
+	player.set_physics_process(false)
+	for enemy in enemies:
+		if is_instance_valid(enemy):
+			enemy.set_physics_process(false)
+	progression_panel.visible = true
+	_set_gameplay_controls(false)
+	_refresh_progression_panel()
+
+func _close_progression() -> void:
+	if game_state != "progression":
+		return
+	progression_panel.visible = false
+	_finish_play()
+
+func _spend_progression_point(attribute: String) -> void:
+	if not progression.spend_skill_point(attribute):
+		return
+	player.max_health = progression.get_max_health()
+	player.run_speed = progression.get_run_speed()
+	if attribute == "vitality":
+		player.health = mini(player.max_health, player.health + 15)
+		player.health_changed.emit(player.health)
+	_save_progression()
+	_refresh_hud()
+
 func _show_menu() -> void:
 	game_state = "menu"
+	if is_instance_valid(progression_panel):
+		progression_panel.visible = false
 	menu.visible = true
 	results.visible = false
 	dialogue.visible = false
@@ -425,11 +530,12 @@ func _enemy_defeated(defeated_enemy: SlimeEnemy) -> void:
 	_refresh_hud()
 
 func _on_level_up(new_level: int) -> void:
-	player.max_health += 5
+	player.max_health = progression.get_max_health()
+	player.run_speed = progression.get_run_speed()
 	player.attack_damage += 1
 	player.health = mini(player.max_health, player.health + 10)
 	player.health_changed.emit(player.health)
-	level_notice = "LEVEL %d  ·  HP +5  ·  SERANGAN +1" % new_level
+	level_notice = "LEVEL %d  ·  +1 POIN KETERAMPILAN" % new_level
 	level_notice_time = 2.8
 	_refresh_hud()
 
@@ -459,7 +565,11 @@ func _refresh_hud() -> void:
 	if level_notice_time > 0.0:
 		progress_hud.text = level_notice
 	else:
-		progress_hud.text = "LEVEL %d  ·  XP %d / %d" % [progression.level, progression.experience, progression.experience_to_next()]
+		progress_hud.text = "LEVEL %d  ·  XP %d / %d  ·  POIN %d" % [progression.level, progression.experience, progression.experience_to_next(), progression.skill_points]
+	if is_instance_valid(xp_bar):
+		xp_bar.max_value = progression.experience_to_next()
+		xp_bar.value = progression.experience
+	_refresh_progression_panel()
 
 func _physics_process(_delta: float) -> void:
 	slash_time = maxf(0.0, slash_time - _delta)

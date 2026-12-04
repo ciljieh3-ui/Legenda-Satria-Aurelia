@@ -28,6 +28,12 @@ checks = {
     "enemy hit reactions apply stun and flash": "hit_stun = 0.16" in enemy and "hit_flash = 0.12" in enemy,
     "enemies patrol outside aggro range": "patrol_target := home_x + direction * 42.0" in enemy,
     "boss escalates at low health": "if is_boss and health <= 50:" in enemy and "18 if is_boss and phase_two" in enemy,
+    "level-ups award a spendable skill point": "skill_points += 1" in progression and "var skill_points: int = 0" in progression,
+    "vitality upgrades max health": "vitality_rank * 15" in progression and "get_max_health()" in progression,
+    "agility upgrades movement speed": "agility_rank * 3.0" in progression and "get_run_speed()" in progression and "axis * run_speed" in player,
+    "skill ranks persist in save data": '"vitality_rank": vitality_rank' in progression and '"agility_rank": agility_rank' in progression,
+    "progression has a visible XP bar": "xp_bar = ProgressBar.new()" in game and "xp_bar.value = progression.experience" in game,
+    "player can open a skill allocation panel": "_open_progression" in game and "_spend_progression_point" in game,
 }
 failed = [name for name, passed in checks.items() if not passed]
 for name, passed in checks.items():
