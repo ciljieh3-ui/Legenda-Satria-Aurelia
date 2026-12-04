@@ -5,7 +5,7 @@ game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
 save = (ROOT / "scripts/save_manager.gd").read_text(encoding="utf-8")
 forest = (ROOT / "scripts/living_forest.gd").read_text(encoding="utf-8")
 
-for landmark_id in ("old_root_gate", "moss_archive", "moonwell"):
+for landmark_id in ("old_root_gate", "moss_archive", "canopy_archive", "moonwell"):
     assert f'"id": "{landmark_id}"' in game, f"Missing landmark: {landmark_id}"
     assert f'has_discovery("{landmark_id}")' in game, f"Landmark restore missing: {landmark_id}"
 
@@ -49,4 +49,17 @@ assert 'opening.tween_property(root_gate_visual, "position:y"' in game
 assert 'opening.tween_property(root_gate_visual, "modulate:a"' in game
 assert "Rect2(96.0, 0.0, 32.0, 52.0)" not in game
 
-print("PASS: persistent exploration, checkpoint restore, and animated root gate puzzle")
+
+
+assert '{"id": 8, "x": 1650.0, "y": 82.0, "taken": save_manager.has_fragment(8)}' in game
+assert '"SEGEL %d/9  ·  TEMUAN %d/4"' in game
+assert "func _build_secret_canopy_route() -> void:" in game
+assert 'altar_texture.atlas = load("res://assets/goblin_forest_props.svg")' in game
+assert 'altar_texture.region = Rect2(64.0, 64.0, 48.0, 48.0)' in game
+assert "secret_altar_visual.visible = not save_manager.has_discovery(\"canopy_archive\")" in game
+assert 'str(landmark["id"]) == "canopy_archive"' in game
+assert "[1565.0, 160.0, 60.0]" in game
+assert "[1605.0, 130.0, 58.0]" in game
+assert "[1650.0, 108.0, 92.0]" in game
+
+print("PASS: persistent exploration, checkpoint restore, root gate, and secret canopy route")
