@@ -510,6 +510,7 @@ func _draw() -> void:
 	_draw_city()
 	_draw_ground()
 	_draw_gate()
+	_draw_citizens()
 	_draw_collectibles()
 	_draw_boss_health()
 	if slash_time > 0.0 and is_instance_valid(player):
@@ -684,6 +685,35 @@ func _draw_banner(x: float, y: float, height: float, cloth: Color) -> void:
 		Vector2(x + 2.0, y + height * 0.78)
 	]), cloth)
 	draw_line(Vector2(x + 4.0, y + 5.0), Vector2(x + 4.0, y + height * 0.7), Color("#d9b978", 0.65), 1.0)
+
+
+func _draw_citizens() -> void:
+	_draw_citizen(310.0, 230.0, 35.0, Color("#735344"), Color("#d8b86a"), Color("#d4a17c"), true)
+	_draw_citizen(1090.0, 230.0, 39.0, Color("#3e5368"), Color("#aeb7b4"), Color("#c99c79"), false)
+	_draw_citizen(1810.0, 230.0, 27.0, Color("#506b50"), Color("#c69b61"), Color("#d9aa84"), false)
+
+func _draw_citizen(x: float, foot_y: float, height: float, robe: Color, trim: Color, skin: Color, hooded: bool) -> void:
+	var head_y := foot_y - height + 5.0
+	draw_rect(Rect2(x - 8.0, foot_y - 2.0, 16.0, 3.0), Color("#111b25", 0.48))
+	draw_rect(Rect2(x - 5.0, foot_y - 8.0, 4.0, 7.0), Color("#273244"))
+	draw_rect(Rect2(x + 1.0, foot_y - 8.0, 4.0, 7.0), Color("#273244"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(x - 7.0, foot_y - 26.0), Vector2(x - 4.0, foot_y - height + 12.0),
+		Vector2(x + 4.0, foot_y - height + 12.0), Vector2(x + 8.0, foot_y - 26.0),
+		Vector2(x + 6.0, foot_y - 9.0), Vector2(x - 6.0, foot_y - 9.0)
+	]), robe)
+	draw_line(Vector2(x - 6.0, foot_y - 23.0), Vector2(x + 6.0, foot_y - 23.0), trim, 2.0)
+	draw_rect(Rect2(x - 4.0, head_y, 8.0, 9.0), skin)
+	draw_rect(Rect2(x - 5.0, head_y - 2.0, 10.0, 3.0), Color("#292b32") if hooded else trim)
+	draw_rect(Rect2(x + 2.0, head_y + 3.0, 2.0, 2.0), Color("#302d30"))
+	draw_rect(Rect2(x - 7.0, foot_y - height + 13.0, 4.0, 11.0), robe.darkened(0.18))
+	draw_rect(Rect2(x + 4.0, foot_y - height + 13.0, 4.0, 11.0), robe.lightened(0.08))
+	if hooded:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(x - 7.0, head_y + 3.0), Vector2(x - 5.0, head_y - 5.0),
+			Vector2(x + 4.0, head_y - 5.0), Vector2(x + 7.0, head_y + 3.0),
+			Vector2(x + 3.0, head_y + 1.0), Vector2(x - 3.0, head_y + 1.0)
+		]), robe.darkened(0.22))
 
 func _draw_collectibles() -> void:
 	for item in items:
