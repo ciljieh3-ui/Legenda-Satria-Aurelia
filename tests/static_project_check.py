@@ -35,7 +35,7 @@ assert 'var phase := animation_clock * 12.0' in player
 assert 'var breath := sin(animation_clock * 2.4)' in player
 assert 'sprite.scale = Vector2(1.0, 1.0 + breath * 0.018)' in player
 assert 'sprite.rotation = sin(animation_clock * 1.2) * 0.008' in player
-assert 'sprite.position.y = -7.0 + bob * 1.15' in player
+assert 'sprite.position.y = -7.0 + sin(phase) * 1.15' in player
 assert 'sprite.modulate = Color(1.0, 1.0, 1.0, 0.62)' in player
 assert '_draw_mountain_chain()' in backdrop and '_draw_distant_spires()' in backdrop
 assert not re.search(r'ATLAS_PNG|BG_SKY|BG_TOWN|lsa_world|house-a\.png|house-b\.png|house-c\.png', game)
