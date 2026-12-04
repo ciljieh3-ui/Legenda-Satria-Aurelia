@@ -54,3 +54,8 @@ Use the existing dark-navy and muted-gold identity as a foundation. Panels shoul
 ## Current implementation scope
 
 The first art pass refines Arven's idle/run/action sprite family, the two existing creature sprites, and the Aurelia dusk backdrop. It does not claim a complete tileset, final animation set, or final level art.
+
+
+## Parallax depth pass
+
+The opening Aurelia route now has a dedicated camera-following backdrop layer. Mountain ridges, distant spires, and restrained cloud bands move at a slower rate than the foreground to establish depth without competing with the city landmarks. The layer is deliberately geometric and low-contrast; it is an interim authored environment layer, not a substitute for the reviewed external forest/building packs. Runtime composition and mobile readability still require an in-engine visual pass.
