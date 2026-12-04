@@ -17,9 +17,14 @@ var facing := 1
 var attack_cooldown := 0.0
 var invulnerable := 0.0
 var dash_time := 0.0
-var dash_ready := true
+var dash_cooldown := 0.0
 var dash_unlocked := false
 var attack_active := false
+var attack_time := 0.0
+var jump_buffer := 0.0
+var coyote_time := 0.0
+var landing_time := 0.0
+var was_on_floor := false
 var animation_clock := 0.0
 var touch_left := false
 var touch_right := false
@@ -31,8 +36,13 @@ var touch_dash := false
 func _physics_process(delta: float) -> void:
 	animation_clock += delta
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	attack_time = maxf(0.0, attack_time - delta)
+	attack_active = attack_time > 0.0
 	invulnerable = maxf(0.0, invulnerable - delta)
 	dash_time = maxf(0.0, dash_time - delta)
+	dash_cooldown = maxf(0.0, dash_cooldown - delta)
+	landing_time = maxf(0.0, landing_time - delta)
+	jump_buffer = maxf(0.0, jump_buffer - delta)
 	var axis := Input.get_axis("move_left", "move_right")
 	if touch_left:
 		axis -= 1.0
@@ -47,24 +57,31 @@ func _physics_process(delta: float) -> void:
 		velocity.x = facing * 340.0
 	else:
 		velocity.x = move_toward(velocity.x, axis * RUN_SPEED, 950.0 * delta)
-	if not is_on_floor():
+	if is_on_floor():
+		coyote_time = 0.11
+	else:
+		coyote_time = maxf(0.0, coyote_time - delta)
 		velocity.y += GRAVITY * delta
-	elif velocity.y > 0.0:
-		velocity.y = 0.0
-	if (Input.is_action_just_pressed("jump") or touch_jump) and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if Input.is_action_just_pressed("jump") or touch_jump:
+		jump_buffer = 0.12
 		touch_jump = false
+	if jump_buffer > 0.0 and coyote_time > 0.0:
+		velocity.y = JUMP_VELOCITY
+		jump_buffer = 0.0
+		coyote_time = 0.0
 	if (Input.is_action_just_pressed("dash") or touch_dash) and dash_unlocked:
-		if dash_ready:
+		if dash_cooldown <= 0.0:
 			dash_time = 0.18
-			invulnerable = 0.24
-			dash_ready = false
-			get_tree().create_timer(0.65).timeout.connect(func(): dash_ready = true)
+			dash_cooldown = 0.65
+			invulnerable = maxf(invulnerable, 0.24)
 		touch_dash = false
 	if Input.is_action_just_pressed("attack") or touch_attack:
 		attack()
 		touch_attack = false
 	move_and_slide()
+	if is_on_floor() and not was_on_floor:
+		landing_time = 0.12
+	was_on_floor = is_on_floor()
 	_update_visual()
 
 func _update_visual() -> void:
@@ -73,12 +90,17 @@ func _update_visual() -> void:
 	var grounded := is_on_floor()
 	var moving := absf(velocity.x) > 12.0 and grounded
 	var phase := animation_clock * 12.0
-	var bob := sin(phase)
 	if attack_active:
 		sprite.texture = ATTACK_TEXTURE
 		sprite.position.y = -7.0
-		sprite.scale = Vector2(1.035, 0.965)
+		sprite.scale = Vector2(1.07, 0.94)
 		sprite.rotation = 0.025 * float(facing)
+	elif landing_time > 0.0:
+		sprite.texture = RUN_TEXTURE
+		var impact := landing_time / 0.12
+		sprite.position.y = -6.0 + impact * 1.5
+		sprite.scale = Vector2(1.0 + impact * 0.07, 1.0 - impact * 0.10)
+		sprite.rotation = 0.0
 	elif not grounded:
 		sprite.texture = RUN_TEXTURE
 		sprite.position.y = -8.0
@@ -87,9 +109,9 @@ func _update_visual() -> void:
 	elif moving:
 		var run_frame := int(animation_clock * 10.0) % 2
 		sprite.texture = RUN_TEXTURE if run_frame == 0 else IDLE_TEXTURE
-		sprite.position.y = -7.0 + bob * 1.15
+		sprite.position.y = -7.0 + sin(phase) * 1.15
 		var stride := absf(sin(phase))
-		sprite.scale = Vector2(1.0 + stride * 0.018, 1.0 - stride * 0.022)
+		sprite.scale = Vector2(1.0 + stride * 0.025, 1.0 - stride * 0.03)
 		sprite.rotation = sin(phase * 0.5) * 0.018 * float(facing)
 	else:
 		sprite.texture = IDLE_TEXTURE
@@ -104,9 +126,9 @@ func attack() -> void:
 	if attack_cooldown > 0.0:
 		return
 	attack_cooldown = 0.34
+	attack_time = 0.16
 	attack_active = true
 	attacked.emit()
-	get_tree().create_timer(0.14).timeout.connect(func(): attack_active = false)
 
 func take_damage(amount: int, source_x: float) -> void:
 	if invulnerable > 0.0:
