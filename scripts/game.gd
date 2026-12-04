@@ -6,6 +6,8 @@ const STORY = preload("res://scripts/story_data.gd")
 const SAVE_SCRIPT = preload("res://scripts/save_manager.gd")
 const PROGRESSION_SCRIPT = preload("res://scripts/progression.gd")
 const BACKDROP_SCRIPT = preload("res://scripts/parallax_backdrop.gd")
+const AURELIA_ENVIRONMENT = preload("res://assets/aurelia_environment.svg")
+const AURELIA_FOREGROUND = preload("res://assets/aurelia_foreground.svg")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
 
@@ -88,6 +90,7 @@ func _build_world() -> void:
 	player = PLAYER_SCRIPT.new()
 	player.position = Vector2(90, 170)
 	var hero_sprite := Sprite2D.new()
+	hero_sprite.name = "Sprite2D"
 	hero_sprite.texture = load("res://assets/arven_idle.svg")
 	hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	hero_sprite.position.y = -7.0
@@ -137,6 +140,7 @@ func _spawn_enemy(x: float, is_slime: bool, is_boss: bool = false) -> void:
 	var enemy: SlimeEnemy = ENEMY_SCRIPT.new()
 	enemy.position = Vector2(x, GROUND_Y - (34.0 if is_boss else 24.0))
 	enemy.target = player
+	enemy.creature_kind = "boss" if is_boss else ("slime" if is_slime else "goblin")
 	enemy.set_physics_process(false)
 	if is_boss:
 		enemy.is_boss = true
@@ -144,6 +148,7 @@ func _spawn_enemy(x: float, is_slime: bool, is_boss: bool = false) -> void:
 		enemy.speed = 42.0
 		region_boss = enemy
 	var sprite := Sprite2D.new()
+	sprite.name = "Sprite2D"
 	sprite.texture = load("res://assets/gorgul.svg") if is_boss else load("res://assets/slime.svg" if is_slime else "res://assets/goblin.svg")
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	enemy.add_child(sprite)
@@ -625,8 +630,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw() -> void:
 	_draw_city()
 	_draw_ground()
-	_draw_gate()
-	_draw_citizens()
 	_draw_collectibles()
 	_draw_boss_health()
 	if slash_time > 0.0 and is_instance_valid(player):
@@ -643,96 +646,9 @@ func _draw_boss_health() -> void:
 	draw_rect(Rect2(bar_position + Vector2(2.0, 2.0), Vector2(fill_width, 2.0)), Color("#d66e63"))
 
 func _draw_city() -> void:
-	# The skyline is arranged as distinct landmarks, not a repeated building loop.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(0, 188), Vector2(140, 164), Vector2(260, 181), Vector2(420, 150),
-		Vector2(560, 178), Vector2(720, 145), Vector2(870, 178), Vector2(1040, 136),
-		Vector2(1200, 172), Vector2(1390, 145), Vector2(1540, 178), Vector2(1730, 150),
-		Vector2(1900, 180), Vector2(2100, 148), Vector2(2280, 174), Vector2(2280, 230),
-		Vector2(0, 230)
-	]), Color("#1b3545"))
-	_draw_roofed_building(82.0, 104.0, 137.0, Color("#6d5b4c"), Color("#563d40"))
-	_draw_banner(466.0, 125.0, 25.0, Color("#8b4d4b"))
-	_draw_watchtower(278.0, 105.0, 52.0, Color("#526170"), Color("#69484a"))
-	_draw_roofed_building(418.0, 118.0, 151.0, Color("#806a54"), Color("#49383e"))
-	_draw_watchtower(644.0, 91.0, 62.0, Color("#5b6870"), Color("#594044"))
-	_draw_roofed_building(790.0, 126.0, 143.0, Color("#77624e"), Color("#634447"))
-	_draw_keep(1040.0)
-	_draw_banner(1164.0, 43.0, 34.0, Color("#8b4d4b"))
-	_draw_roofed_building(1374.0, 112.0, 148.0, Color("#76634f"), Color("#4d3b43"))
-	_draw_watchtower(1586.0, 112.0, 58.0, Color("#52616b"), Color("#6a4746"))
-	_draw_roofed_building(1742.0, 124.0, 145.0, Color("#806c56"), Color("#563c40"))
-	_draw_banner(1804.0, 98.0, 24.0, Color("#4c647c"))
-	_draw_watchtower(1978.0, 98.0, 64.0, Color("#5a6871"), Color("#604246"))
-	for x in [246.0, 588.0, 1352.0, 1810.0]:
-		_draw_tree(x)
-	_draw_market_stall(535.0, Color("#8b4d4b"), Color("#d1a76a"))
-	_draw_market_stall(1450.0, Color("#3e596b"), Color("#c9b47b"))
+	draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
+	draw_texture_rect(AURELIA_FOREGROUND, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
 
-func _draw_roofed_building(x: float, width: float, top: float, wall: Color, roof: Color) -> void:
-	draw_rect(Rect2(x, top + 19.0, width, 211.0 - top), Color("#182c3b"))
-	draw_rect(Rect2(x + 5.0, top + 24.0, width - 10.0, 206.0 - top), wall)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x - 9.0, top + 22.0), Vector2(x + width * 0.5, top - 15.0),
-		Vector2(x + width + 9.0, top + 22.0)
-	]), roof)
-	draw_line(Vector2(x - 5.0, top + 22.0), Vector2(x + width * 0.5, top - 11.0), Color("#b18a61"), 2.0)
-	draw_line(Vector2(x + 7.0, top + 24.0), Vector2(x + width - 7.0, top + 24.0), Color("#c0a078"), 2.0)
-	_draw_window(x + 13.0, top + 42.0, 12.0, 18.0)
-	_draw_window(x + width - 28.0, top + 42.0, 12.0, 18.0)
-	_draw_masonry_seams(x + 7.0, top + 69.0, width - 14.0, 205.0, Color("#493d38", 0.48))
-	draw_rect(Rect2(x + 7.0, top + 29.0, 4.0, 176.0), Color("#b18b62", 0.55))
-	draw_rect(Rect2(x + width - 11.0, top + 29.0, 4.0, 176.0), Color("#3d3c40", 0.48))
-	draw_rect(Rect2(x + width * 0.5 - 9.0, 190.0, 18.0, 40.0), Color("#302d35"))
-	draw_rect(Rect2(x + width * 0.5 - 2.0, 195.0, 4.0, 5.0), Color("#d9b978"))
-
-func _draw_watchtower(x: float, top: float, width: float, wall: Color, roof: Color) -> void:
-	draw_rect(Rect2(x + 5.0, top + 17.0, width - 10.0, 213.0 - top), Color("#1a2d3a"))
-	draw_rect(Rect2(x + 9.0, top + 23.0, width - 18.0, 207.0 - top), wall)
-	draw_rect(Rect2(x, top + 13.0, width, 8.0), Color("#b39a70"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x - 7.0, top + 14.0), Vector2(x + width * 0.5, top - 26.0),
-		Vector2(x + width + 7.0, top + 14.0)
-	]), roof)
-	_draw_window(x + width * 0.5 - 5.0, top + 39.0, 10.0, 23.0)
-	_draw_masonry_seams(x + 10.0, top + 70.0, width - 20.0, 205.0, Color("#35424b", 0.58))
-	for battlement in range(1, 4):
-		draw_rect(Rect2(x + battlement * (width - 10.0) / 4.0, top + 7.0, 5.0, 7.0), Color("#c3a36c"))
-	draw_rect(Rect2(x + 14.0, 190.0, width - 28.0, 40.0), Color("#293b49"))
-
-func _draw_keep(x: float) -> void:
-	draw_rect(Rect2(x + 20.0, 105.0, 210.0, 125.0), Color("#1a2e3d"))
-	draw_rect(Rect2(x + 29.0, 113.0, 192.0, 117.0), Color("#75624f"))
-	draw_rect(Rect2(x + 48.0, 126.0, 154.0, 104.0), Color("#8a7159"))
-	draw_rect(Rect2(x + 82.0, 91.0, 86.0, 139.0), Color("#9b805e"))
-	draw_rect(Rect2(x + 89.0, 98.0, 72.0, 132.0), Color("#77634f"))
-	_draw_masonry_seams(x + 31.0, 142.0, 188.0, 225.0, Color("#3d4142", 0.48))
-	_draw_masonry_seams(x + 91.0, 111.0, 68.0, 224.0, Color("#3d4142", 0.48))
-	for tower_x in [x, x + 188.0]:
-		draw_rect(Rect2(tower_x, 88.0, 42.0, 142.0), Color("#8a755b"))
-		draw_rect(Rect2(tower_x - 5.0, 81.0, 52.0, 9.0), Color("#c1a06b"))
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(tower_x - 4.0, 82.0), Vector2(tower_x + 21.0, 48.0),
-			Vector2(tower_x + 46.0, 82.0)
-		]), Color("#563d43"))
-		_draw_window(tower_x + 16.0, 111.0, 10.0, 19.0)
-		for notch in range(3):
-			draw_rect(Rect2(tower_x + 5.0 + notch * 14.0, 84.0, 7.0, 6.0), Color("#c1a06b"))
-	draw_rect(Rect2(x + 108.0, 164.0, 32.0, 66.0), Color("#2b3039"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x + 105.0, 166.0), Vector2(x + 124.0, 143.0), Vector2(x + 143.0, 166.0)
-	]), Color("#4a3b40"))
-	draw_rect(Rect2(x + 116.0, 177.0, 16.0, 4.0), Color("#c9a66b"))
-	draw_rect(Rect2(x + 116.0, 188.0, 16.0, 4.0), Color("#c9a66b"))
-	draw_rect(Rect2(x + 116.0, 199.0, 16.0, 4.0), Color("#c9a66b"))
-	draw_rect(Rect2(x + 120.0, 60.0, 8.0, 24.0), Color("#9b805e"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x + 112.0, 61.0), Vector2(x + 124.0, 49.0), Vector2(x + 136.0, 61.0)
-	]), Color("#b08a5e"))
-	draw_line(Vector2(x + 124.0, 61.0), Vector2(x + 124.0, 82.0), Color("#d7c08c"), 1.0)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x + 125.0, 63.0), Vector2(x + 145.0, 68.0), Vector2(x + 125.0, 76.0)
-	]), Color("#8b4d4b"))
 func _draw_ground() -> void:
 	draw_rect(Rect2(0, GROUND_Y, WORLD_WIDTH, 40), Color("#342d31"))
 	draw_rect(Rect2(0, GROUND_Y, WORLD_WIDTH, 7), Color("#6f7850"))
@@ -748,113 +664,6 @@ func _draw_ground() -> void:
 		draw_rect(Rect2(x - 3, 143, 11, 17), Color("#e4b85f"))
 		draw_rect(Rect2(x, 146, 5, 11), Color("#fff0b2"))
 
-
-func _draw_market_stall(x: float, canopy: Color, trim: Color) -> void:
-	draw_rect(Rect2(x + 3.0, 181.0, 3.0, 49.0), Color("#493c35"))
-	draw_rect(Rect2(x + 65.0, 181.0, 3.0, 49.0), Color("#493c35"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x - 3.0, 183.0), Vector2(x + 14.0, 161.0),
-		Vector2(x + 58.0, 161.0), Vector2(x + 75.0, 183.0)
-	]), canopy)
-	draw_rect(Rect2(x + 5.0, 179.0, 62.0, 4.0), trim)
-	for stripe in range(3):
-		var stripe_x := x + 13.0 + stripe * 19.0
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(stripe_x, 163.0), Vector2(stripe_x + 8.0, 163.0),
-			Vector2(stripe_x + 13.0, 180.0), Vector2(stripe_x - 5.0, 180.0)
-		]), trim.darkened(0.12))
-	draw_rect(Rect2(x, 198.0, 74.0, 8.0), Color("#634a3a"))
-	draw_rect(Rect2(x - 2.0, 194.0, 78.0, 5.0), Color("#b18b5b"))
-	draw_rect(Rect2(x + 9.0, 187.0, 13.0, 7.0), Color("#b77c4e"))
-	draw_rect(Rect2(x + 28.0, 186.0, 12.0, 8.0), Color("#8e9b67"))
-	draw_rect(Rect2(x + 48.0, 187.0, 14.0, 7.0), Color("#b8a16d"))
-	draw_rect(Rect2(x + 11.0, 208.0, 9.0, 13.0), Color("#79583f"))
-	draw_rect(Rect2(x + 12.0, 210.0, 7.0, 2.0), Color("#b18b5b"))
-
-func _draw_tree(x: float) -> void:
-	draw_rect(Rect2(x - 3, 207, 8, 23), Color("#493a32"))
-	draw_colored_polygon(PackedVector2Array([Vector2(x - 23, 207), Vector2(x - 15, 159), Vector2(x - 4, 150), Vector2(x + 14, 160), Vector2(x + 22, 207)]), Color("#294b42"))
-	draw_colored_polygon(PackedVector2Array([Vector2(x - 16, 203), Vector2(x - 7, 170), Vector2(x + 9, 165), Vector2(x + 17, 203)]), Color("#3e6850"))
-	draw_rect(Rect2(x - 8, 169, 4, 4), Color("#7e9b5e"))
-
-func _draw_house(x: float) -> void:
-	draw_rect(Rect2(x, 155, 82, 75), Color("#66564a"))
-	draw_rect(Rect2(x + 8, 166, 66, 64), Color("#8a7159"))
-	draw_colored_polygon(PackedVector2Array([Vector2(x - 8, 158), Vector2(x + 40, 116), Vector2(x + 91, 158)]), Color("#563b3d"))
-	draw_rect(Rect2(x + 34, 189, 18, 41), Color("#302f38"))
-	for window_x in [x + 14, x + 60]:
-		draw_rect(Rect2(window_x, 174, 13, 16), Color("#e0b96e"))
-		draw_rect(Rect2(window_x + 3, 177, 7, 10), Color("#334b59"))
-
-func _draw_gate() -> void:
-	var x := 2150.0
-	draw_rect(Rect2(x - 22, 111, 136, 119), Color("#293b4b"))
-	draw_rect(Rect2(x - 14, 120, 120, 110), Color("#78644e"))
-	for tower_x in [x - 30, x + 82]:
-		draw_rect(Rect2(tower_x, 103, 38, 127), Color("#9b805e"))
-		draw_rect(Rect2(tower_x - 5, 97, 48, 8), Color("#c3a36c"))
-		draw_colored_polygon(PackedVector2Array([Vector2(tower_x - 4, 98), Vector2(tower_x + 19, 67), Vector2(tower_x + 42, 98)]), Color("#573d3c"))
-	draw_rect(Rect2(x + 27, 163, 38, 67), Color("#302e38"))
-	for offset in range(0, 38, 6):
-		draw_line(Vector2(x + 29 + offset, 164), Vector2(x + 29 + offset, 229), Color("#765c47"), 2.0)
-	draw_rect(Rect2(x + 40, 132, 12, 19), Color("#e0b96e"))
-	draw_rect(Rect2(x + 43, 135, 6, 13), Color("#395365"))
-	_draw_masonry_seams(x - 10.0, 128.0, 112.0, 225.0, Color("#3f4244", 0.55))
-	for hinge_y in [177.0, 202.0]:
-		draw_rect(Rect2(x + 26.0, hinge_y, 4.0, 5.0), Color("#c3a36c"))
-		draw_rect(Rect2(x + 62.0, hinge_y, 4.0, 5.0), Color("#c3a36c"))
-
-func _draw_window(x: float, y: float, width: float, height: float) -> void:
-	draw_rect(Rect2(x - 2.0, y - 2.0, width + 4.0, height + 4.0), Color("#352f34"))
-	draw_rect(Rect2(x, y, width, height), Color("#e3bd76"))
-	draw_rect(Rect2(x + 2.0, y + 2.0, width - 4.0, height - 4.0), Color("#f1d99a"))
-	draw_rect(Rect2(x + width * 0.5 - 1.0, y + 1.0, 2.0, height - 2.0), Color("#5a4c43"))
-	draw_rect(Rect2(x + 1.0, y + height * 0.55, width - 2.0, 2.0), Color("#5a4c43"))
-
-func _draw_masonry_seams(x: float, top: float, width: float, bottom: float, tint: Color) -> void:
-	for row in range(int(top), int(bottom), 15):
-		draw_line(Vector2(x, row), Vector2(x + width, row), tint, 1.0)
-		var stagger := 10 if int(row / 15.0) % 2 == 0 else 25
-		for joint_x in range(int(x + stagger), int(x + width), 31):
-			draw_line(Vector2(joint_x, row + 1), Vector2(joint_x, row + 7), tint, 1.0)
-
-func _draw_banner(x: float, y: float, height: float, cloth: Color) -> void:
-	draw_rect(Rect2(x, y, 2.0, height + 5.0), Color("#c4ad82"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x + 2.0, y + 2.0), Vector2(x + 18.0, y + 5.0),
-		Vector2(x + 15.0, y + height * 0.55), Vector2(x + 9.0, y + height),
-		Vector2(x + 2.0, y + height * 0.78)
-	]), cloth)
-	draw_line(Vector2(x + 4.0, y + 5.0), Vector2(x + 4.0, y + height * 0.7), Color("#d9b978", 0.65), 1.0)
-
-
-func _draw_citizens() -> void:
-	_draw_citizen(310.0, 230.0, 35.0, Color("#735344"), Color("#d8b86a"), Color("#d4a17c"), true)
-	_draw_citizen(1090.0, 230.0, 39.0, Color("#3e5368"), Color("#aeb7b4"), Color("#c99c79"), false)
-	_draw_citizen(1810.0, 230.0, 27.0, Color("#506b50"), Color("#c69b61"), Color("#d9aa84"), false)
-
-func _draw_citizen(x: float, foot_y: float, height: float, robe: Color, trim: Color, skin: Color, hooded: bool) -> void:
-	var head_y := foot_y - height + 5.0
-	draw_rect(Rect2(x - 8.0, foot_y - 2.0, 16.0, 3.0), Color("#111b25", 0.48))
-	draw_rect(Rect2(x - 5.0, foot_y - 8.0, 4.0, 7.0), Color("#273244"))
-	draw_rect(Rect2(x + 1.0, foot_y - 8.0, 4.0, 7.0), Color("#273244"))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(x - 7.0, foot_y - 26.0), Vector2(x - 4.0, foot_y - height + 12.0),
-		Vector2(x + 4.0, foot_y - height + 12.0), Vector2(x + 8.0, foot_y - 26.0),
-		Vector2(x + 6.0, foot_y - 9.0), Vector2(x - 6.0, foot_y - 9.0)
-	]), robe)
-	draw_line(Vector2(x - 6.0, foot_y - 23.0), Vector2(x + 6.0, foot_y - 23.0), trim, 2.0)
-	draw_rect(Rect2(x - 4.0, head_y, 8.0, 9.0), skin)
-	draw_rect(Rect2(x - 5.0, head_y - 2.0, 10.0, 3.0), Color("#292b32") if hooded else trim)
-	draw_rect(Rect2(x + 2.0, head_y + 3.0, 2.0, 2.0), Color("#302d30"))
-	draw_rect(Rect2(x - 7.0, foot_y - height + 13.0, 4.0, 11.0), robe.darkened(0.18))
-	draw_rect(Rect2(x + 4.0, foot_y - height + 13.0, 4.0, 11.0), robe.lightened(0.08))
-	if hooded:
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(x - 7.0, head_y + 3.0), Vector2(x - 5.0, head_y - 5.0),
-			Vector2(x + 4.0, head_y - 5.0), Vector2(x + 7.0, head_y + 3.0),
-			Vector2(x + 3.0, head_y + 1.0), Vector2(x - 3.0, head_y + 1.0)
-		]), robe.darkened(0.22))
 
 func _draw_collectibles() -> void:
 	for item in items:

@@ -84,3 +84,25 @@ The backdrop separates distant ridge, mountain, and spire movement into independ
 ## Arven motion polish
 
 Arven retains the established 48x64 pixel-art silhouette and navy/steel/gold palette. Motion response adds restrained idle breathing, run-cycle bob and squash/stretch, and distinct airborne/attack stances through Sprite2D transforms. Effects are deliberately subtle at the 480x270 logical resolution to avoid noisy movement on mobile.
+
+
+## Environment family pass — December 2026
+
+- Aurelia's opening city is now represented by one authored 2280 × 230 SVG environment family asset. It uses the established dusk palette, warm limestone, slate roofs, heraldic cloth, amber windows, and consistent left-lit pixel clusters. The existing ground collision and platform layout remain separate and unchanged.
+- Hutan Goblin has a distinct 2280 × 270 concept environment in a deep-canopy palette: overlapping old-growth trunks, root silhouettes, mossy ruins, fungi, hanging vines, and a single stone shrine landmark. It is an art-direction asset for the next region, not yet a playable level.
+- A 256 × 128 forest prop sheet groups trees, mushrooms, rocks, roots, and ruin details on a consistent 48 px cell rhythm. Props remain original project artwork; no external pack is redistributed.
+- Review remains pending until the assets are imported and inspected in a running Godot scene at 480 × 270. SVG source dimensions do not substitute for runtime visual approval.
+
+
+## Character and creature animation family pass
+
+- Arven's run cycle alternates two distinct leg poses on the same 48 × 64 canvas; idle and action remain separate states.
+- Slime, goblin, and Gorgul each have a second authored pose on the same canvas as their base sprite. The enemy controller selects frames by creature type and movement state, rather than relying on scale-only bobbing.
+- These are two-frame movement cycles, not a claim of full production animation coverage. Dedicated hit, attack, death, and richer idle frames remain future work and require native-scale review.
+
+
+## Landmark and foreground prop pass
+
+- Aurelia's foreground layer now groups street lamps, market counters, crates, carts, civilian silhouettes, and heraldic cloth on the same 2280 × 230 world canvas as the city architecture.
+- Hutan Goblin receives a separate foreground layer with root masses, fallen timber, fungi, ground plants, a broken crossing, and a stone shrine. It remains a region design asset until the playable forest level is implemented.
+- Foreground and architecture layers share the same crisp-edge rendering, scale, and left-to-right scene coordinates.
