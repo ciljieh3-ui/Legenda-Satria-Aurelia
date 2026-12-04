@@ -42,7 +42,7 @@ for contract in (
     "VERTICAL_TOLERANCE", "func _patrol(", "func _chase(",
     "func _perform_attack(", "func _update_visual(", "phase_two",
     "SLIME_MOVE_TEXTURE", "SLIME_MOVE_THIRD", "GOBLIN_MOVE_TEXTURE", "GOBLIN_MOVE_THIRD", "GORGUL_ATTACK_TEXTURE", "GORGUL_MOVE_TEXTURE", "GORGUL_MOVE_THIRD",
-    "frame_step", "locomotion_frame",
+    "frame_step", "locomotion_frame", "idle_breath",
 ):
     assert contract in enemy, f"Missing enemy AI/animation contract: {contract}"
 assert 'sprite.texture = GORGUL_ATTACK_TEXTURE' in enemy
