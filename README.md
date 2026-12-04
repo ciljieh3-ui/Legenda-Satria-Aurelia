@@ -22,16 +22,22 @@
 - Pengalaman (XP), level karakter, peningkatan HP dan kekuatan serangan.
 - Penyimpanan progres karakter secara lokal di perangkat.
 - Empat landmark pada jalur hutan pembuka dengan status penemuan dan hadiah XP yang tersimpan satu kali.
-- Properti hutan dari atlas sumber proyek, dengan kabut dan partikel lingkungan yang bergerak. Dua pohon atlas sumber juga bergoyang lembut pada poros batang dengan fase berbeda, tanpa mengubah collider atau memakai aset baru.
-- Sembilan fragmen dan empat landmark, termasuk jalur rahasia kanopi dengan tiga pijakan bertingkat, altar dari atlas sumber, serta penemuan Arsip Kanopi yang tersimpan.
-- Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
-- Dua jamur pantul interaktif di jalur hutan, memakai frame jamur dari atlas source proyek untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
+- Lapisan pohon dan kanopi memakai aset sumber CC0 Karisori Studio. Kabut, partikel, dan aksen tumbuhan bawah bergerak mengikuti angin; aksen tumbuhan bawah dibuat sebagai geometri Godot.
+- Sembilan fragmen dan empat landmark, termasuk jalur rahasia kanopi dengan tiga pijakan bertingkat, altar geometri Godot, serta penemuan Arsip Kanopi yang tersimpan.
+- Mekanisme akar kuno dengan gerbang, batu rune, dan penanda yang dirender sebagai geometri Godot; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
+- Dua jamur pantul interaktif dengan bentuk cap, batang, dan bintik yang dirender sebagai geometri Godot untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
 - Angin kanopi berganti arah dalam siklus yang terlihat pada jejak daun; hembusan memengaruhi lompatan Arven mulai dari pendekatan lift akar hingga koridor kanopi. Kabut, partikel, pohon, dan lift memakai sumber kekuatan angin yang sama.
 - Lift akar di jalur masuk kanopi naik-turun mengikuti kekuatan hembusan angin yang sama dengan koridor kanopi; pemain harus membaca siklus angin untuk memilih waktu lompatan.
 - Dahan gantung di antara lift akar dan pijakan rapuh bergerak mendatar dan vertikal mengikuti fase angin yang tertunda; tabrakan memakai `AnimatableBody2D`, sedangkan bentuk dahan, lumut, serat akar, dan daun dibuat dari geometri Godot, bukan gambar generatif.
 - Satu pijakan akar rapuh di jalur kanopi memberi peringatan sebelum runtuh, menonaktifkan tabrakan sementara, lalu pulih otomatis agar rute tetap dapat dilalui.
 - Jalur alternatif kanopi bertingkat empat platform melompati rintangan darat dan menyambung kembali ke lintasan utama; visual batu dan lumut dirender dari geometri proyek.
 - Hembusan angin kanopi memiliki jejak visual berlapis dan serpihan daun kecil yang bergerak melintasi koridor; efek dirender ringan dari geometri, selaras dengan dorongan angin saat Arven berada di udara.
+
+## Kebijakan dan sumber aset
+
+- Tidak ada gambar AI yang digunakan dalam cabang ini.
+- Aset gambar pihak ketiga yang tercatat: Pixel Art Woods oleh Karisori Studio, CC0 1.0, pada `assets/source/karsiori/`; detail sumber dan lisensi ada di `docs/ART_ASSET_SOURCES.md`.
+- Atlas `assets/goblin_forest_props.svg` yang diidentifikasi pemilik proyek sebagai hasil AI telah dihapus. Pengganti mekanisme, jamur, altar, dan aksen tanaman dibuat sebagai geometri runtime Godot, bukan diklaim sebagai aset gambar pihak ketiga.
 
 ## Kontrol
 
