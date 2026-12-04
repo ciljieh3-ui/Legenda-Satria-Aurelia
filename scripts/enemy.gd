@@ -163,6 +163,14 @@ func _update_visual() -> void:
 				squash = Vector2(1.0 + absf(gait) * 0.035, 1.0 - absf(gait) * 0.045)
 				offset_y = -absf(gait) * 1.2
 
+	if state == BrainState.STAGGER:
+		var recoil := clampf(state_time / 0.16, 0.0, 1.0)
+		offset_x = -direction * recoil * (4.0 if is_boss else 2.5)
+		offset_y -= recoil * 1.5
+		squash.x *= 1.0 + recoil * 0.07
+		squash.y *= 1.0 - recoil * 0.09
+		tilt -= direction * recoil * (0.075 if is_boss else 0.11)
+
 	if attack_pose_time > 0.0:
 		var strike := 1.0 - attack_pose_time / 0.19
 		var impact := sin(clampf(strike, 0.0, 1.0) * PI)
