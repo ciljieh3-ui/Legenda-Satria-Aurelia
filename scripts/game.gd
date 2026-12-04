@@ -60,6 +60,7 @@ var secret_altar_visual: Sprite2D
 var root_switch_position := Vector2(1780.0, 170.0)
 var root_gate_open := false
 var canopy_lift: AnimatableBody2D
+var canopy_swing_platform: AnimatableBody2D
 var canopy_wind_strength := 0.0
 var living_forest: Node2D
 var falling_shelf_body: StaticBody2D
@@ -161,6 +162,7 @@ func _build_world() -> void:
 	_build_secret_canopy_route()
 	_build_spring_mushrooms()
 	_build_canopy_lift()
+	_build_windborne_branch_platform()
 	_build_falling_root_shelf()
 
 	var parallax_backdrop := Node2D.new()
@@ -314,6 +316,47 @@ func _build_canopy_lift() -> void:
 	root_mark.color = Color("#d8c28d")
 	canopy_lift.add_child(root_mark)
 	add_child(canopy_lift)
+
+func _build_windborne_branch_platform() -> void:
+	canopy_swing_platform = AnimatableBody2D.new()
+	canopy_swing_platform.name = "WindborneBranchPlatform"
+	canopy_swing_platform.position = Vector2(1415.0, 128.0)
+	canopy_swing_platform.sync_to_physics = true
+	var branch_collision := CollisionShape2D.new()
+	var branch_shape := RectangleShape2D.new()
+	branch_shape.size = Vector2(48.0, 8.0)
+	branch_collision.shape = branch_shape
+	canopy_swing_platform.add_child(branch_collision)
+
+	var branch_body := Polygon2D.new()
+	branch_body.polygon = PackedVector2Array([
+		Vector2(-24.0, -3.0), Vector2(-17.0, -6.0), Vector2(18.0, -5.0),
+		Vector2(24.0, -1.0), Vector2(19.0, 5.0), Vector2(-20.0, 4.0)
+	])
+	branch_body.color = Color("#514638")
+	canopy_swing_platform.add_child(branch_body)
+	var moss_edge := Polygon2D.new()
+	moss_edge.polygon = PackedVector2Array([
+		Vector2(-23.0, -4.0), Vector2(-16.0, -7.0), Vector2(18.0, -6.0),
+		Vector2(23.0, -2.0), Vector2(17.0, -2.0), Vector2(-20.0, -1.0)
+	])
+	moss_edge.color = Color("#a0a66b")
+	canopy_swing_platform.add_child(moss_edge)
+	var root_fiber := Line2D.new()
+	root_fiber.points = PackedVector2Array([
+		Vector2(-13.0, 3.0), Vector2(-8.0, 8.0), Vector2(-5.0, 13.0)
+	])
+	root_fiber.width = 1.5
+	root_fiber.default_color = Color("#786044")
+	canopy_swing_platform.add_child(root_fiber)
+	var leaf := Polygon2D.new()
+	leaf.polygon = PackedVector2Array([
+		Vector2(12.0, -5.0), Vector2(17.0, -12.0), Vector2(21.0, -5.0), Vector2(17.0, -3.0)
+	])
+	leaf.color = Color("#78945b")
+	canopy_swing_platform.add_child(leaf)
+	canopy_swing_platform.z_index = 2
+	add_child(canopy_swing_platform)
 
 func _build_falling_root_shelf() -> void:
 	falling_shelf_body = StaticBody2D.new()
@@ -934,6 +977,8 @@ func _physics_process(_delta: float) -> void:
 	canopy_wind_strength = sin(gust_phase) * 42.0
 	living_forest.set("wind_strength", canopy_wind_strength)
 	canopy_lift.position.y = 150.0 - (canopy_wind_strength / 42.0) * 27.0
+	var branch_phase := sin(gust_phase - 0.95)
+	canopy_swing_platform.position = Vector2(1415.0 + sin(gust_phase * 0.7) * 8.0, 128.0 - branch_phase * 16.0)
 	_update_falling_root_shelf(_delta)
 	if player.global_position.x >= 1320.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
 		player.environmental_wind.x = canopy_wind_strength
