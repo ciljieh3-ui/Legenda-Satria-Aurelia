@@ -80,6 +80,13 @@ assert "lift_shape.size = Vector2(54.0, 10.0)" in game
 assert "player.environmental_wind = Vector2.ZERO" in game
 assert "canopy_wind_strength = sin(gust_phase) * 42.0" in game
 assert "canopy_lift.position.y = 150.0 - (canopy_wind_strength / 42.0) * 27.0" in game
+assert "_build_windborne_branch_platform()" in game
+assert "func _build_windborne_branch_platform() -> void:" in game
+assert 'canopy_swing_platform.name = "WindborneBranchPlatform"' in game
+assert "canopy_swing_platform.sync_to_physics = true" in game
+assert "branch_shape.size = Vector2(48.0, 8.0)" in game
+assert "var branch_phase := sin(gust_phase - 0.95)" in game
+assert "canopy_swing_platform.position = Vector2(1415.0 + sin(gust_phase * 0.7) * 8.0, 128.0 - branch_phase * 16.0)" in game
 assert "player.environmental_wind.x = canopy_wind_strength" in game
 assert "var direction := signf(canopy_wind_strength)" in game
 assert "player.global_position.x >= 1320.0 and player.global_position.x <= 1810.0" in game
