@@ -182,6 +182,21 @@
       "ai_disclosure": "itch.io listing states no generative AI was used",
       "price_at_review": "Name your own price; free download option shown",
       "status": "reviewed_candidate_not_downloaded_or_integrated"
+    },
+    {
+      "name": "Forest Lite Pixel Art Tileset",
+      "creator": "sanctumpixel",
+      "url": "https://sanctumpixel.itch.io/forest-lite-pixel-art-tileset",
+      "intended_use": [
+        "forest ground and grass tile variations",
+        "five layered side-scroller backgrounds",
+        "trees, bushes, and rock props"
+      ],
+      "package_contents": "Two 16x16 ground/grass layers, five layered backgrounds, one tree plus dead tree, two bushes, and two rocks; ZIP listed as 374 kB",
+      "license_summary": "Creator permits use in games, including games for sale; credit is welcome but not required; resale of the asset pack or edited pack is prohibited",
+      "ai_disclosure": "itch.io listing states no generative AI was used",
+      "price_at_review": "Name your own price; free download option shown",
+      "status": "reviewed_candidate_download_not_available_in_current_session_not_integrated"
     }
   ]
 }

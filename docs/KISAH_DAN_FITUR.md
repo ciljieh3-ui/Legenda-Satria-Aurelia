@@ -46,7 +46,8 @@ Namun, semakin jauh Arven melangkah, semakin jelas bahwa sejarah kerajaan tidak 
 - Lingkungan kota dengan latar parallax, bangunan, menara, kios pasar, pepohonan, dan gerbang.
 - Musuh biasa serta Gorgul sebagai penjaga gerbang.
 - Koin, checkpoint, kondisi menang/kalah, dan pengulangan bab.
-- XP, level, peningkatan HP dan kekuatan serangan.
+- Delapan fragmen segel tersebar di rute pembuka; tiap fragmen memberi 10 XP sebagai jalur progres eksplorasi.
+- XP, level, poin keterampilan, peningkatan vitalitas, dan kelincahan yang tersimpan.
 - Penyimpanan progres karakter secara lokal.
 
 ### Cakupan pengembangan berikutnya

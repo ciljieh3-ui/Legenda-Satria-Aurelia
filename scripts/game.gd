@@ -17,6 +17,7 @@ var camera: Camera2D
 var save_manager: Node
 var progression: CharacterProgression
 var progress_hud: Label
+var objective_hud: Label
 var xp_bar: ProgressBar
 var status_button: Button
 var progression_panel: PanelContainer
@@ -39,6 +40,7 @@ var game_state := "menu"
 var dialogue_lines: Array = []
 var dialogue_index := 0
 var coins := 0
+var fragments_collected := 0
 var checkpoint := 90.0
 var items: Array[Dictionary] = []
 var slash_time := 0.0
@@ -180,6 +182,7 @@ func _build_interface() -> void:
 	xp_bar.add_theme_stylebox_override("background", xp_background)
 	xp_bar.add_theme_stylebox_override("fill", xp_fill)
 	root.add_child(xp_bar)
+	objective_hud = _label(root, Vector2(12, 62), 8, Color("#c9c0a9"))
 	boss_hud = _label(root, Vector2(165, 8), 9, Color("#e8c978"))
 	boss_hud.size = Vector2(150, 16)
 	boss_hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -443,6 +446,7 @@ func _begin_story() -> void:
 	player.attack_damage = 18 + (progression.level - 1)
 	player.health = player.max_health
 	coins = 0
+	fragments_collected = 0
 	checkpoint = 90.0
 	for item in items:
 		item["taken"] = false
@@ -562,6 +566,7 @@ func _refresh_hud() -> void:
 		return
 	hud.text = "ARVEN  ·  BAB I / EP 01     ◈ %d" % coins
 	health_hud.text = "HP  %d / %d" % [player.health, player.max_health]
+	objective_hud.text = "FRAGMEN SEGEL  %d / 8" % fragments_collected
 	if level_notice_time > 0.0:
 		progress_hud.text = level_notice
 	else:
@@ -584,6 +589,9 @@ func _physics_process(_delta: float) -> void:
 		if not item["taken"] and player.global_position.distance_to(Vector2(item["x"], item["y"])) < 24.0:
 			item["taken"] = true
 			coins += 1
+			fragments_collected += 1
+			progression.grant_experience(10)
+			_save_progression()
 			_refresh_hud()
 	if player.global_position.x > checkpoint + 500.0:
 		checkpoint = 820.0 if checkpoint < 500.0 else 1450.0
@@ -606,7 +614,7 @@ func _complete_episode() -> void:
 			enemy.set_physics_process(false)
 	save_manager.data["coins"] = coins
 	save_manager.clear_episode(1, 1)
-	results.get_node("VBoxContainer/Summary").text = "Arven melewati gerbang luar. Koin terkumpul: %d.\nJalan menuju Hutan Goblin terbuka." % coins
+	results.get_node("VBoxContainer/Summary").text = "Arven melewati gerbang luar. Koin: %d · Fragmen: %d/8.\nJalan menuju Hutan Goblin terbuka." % [coins, fragments_collected]
 	results.visible = true
 	_set_gameplay_controls(false)
 
