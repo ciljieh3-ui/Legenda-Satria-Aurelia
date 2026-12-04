@@ -387,7 +387,7 @@ func _update_falling_root_shelf(delta: float) -> void:
 			falling_shelf_timer = 0.0
 	elif falling_shelf_state == "falling":
 		falling_shelf_visual.position.y += 175.0 * delta
-		falling_shelf_visual.modulate.a = clampf(1.0 - falling_shelf_timer / 0.38, 0.0, 1.0)
+		falling_shelf_visual.modulate = Color(1.0, 1.0, 1.0, clampf(1.0 - falling_shelf_timer / 0.38, 0.0, 1.0))
 		if falling_shelf_timer >= 0.38:
 			falling_shelf_visual.visible = false
 			falling_shelf_state = "reset"
