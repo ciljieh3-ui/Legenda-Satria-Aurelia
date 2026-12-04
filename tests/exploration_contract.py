@@ -80,7 +80,9 @@ assert "lift_shape.size = Vector2(54.0, 10.0)" in game
 assert "canopy_lift.position.y = 150.0 + sin(canopy_lift_elapsed) * 27.0" in game
 assert "canopy_lift_elapsed += _delta * 1.1" in game
 assert "player.environmental_wind = Vector2.ZERO" in game
-assert "player.environmental_wind.x = 24.0 + sin(gust_phase) * 18.0" in game
+assert "canopy_wind_strength = sin(gust_phase) * 42.0" in game
+assert "player.environmental_wind.x = canopy_wind_strength" in game
+assert "var direction := signf(canopy_wind_strength)" in game
 assert "player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0" in game
 assert "var environmental_wind := Vector2.ZERO" in (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 assert "axis * run_speed + environmental_wind.x" in (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
