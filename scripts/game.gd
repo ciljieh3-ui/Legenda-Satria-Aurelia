@@ -9,9 +9,6 @@ const BACKDROP_SCRIPT = preload("res://scripts/parallax_backdrop.gd")
 const LIVING_FOREST_SCRIPT = preload("res://scripts/living_forest.gd")
 const AURELIA_ENVIRONMENT = preload("res://assets/aurelia_environment.svg")
 const AURELIA_FOREGROUND = preload("res://assets/aurelia_foreground.svg")
-const WOODS_MIDGROUND = preload("res://assets/source/karsiori/woods_background_layer_1.png")
-const WOODS_CANOPY = preload("res://assets/source/karsiori/woods_background_layer_3.png")
-const WOODS_FOREGROUND = preload("res://assets/source/karsiori/woods_foreground_layer_6.png")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
 
@@ -679,13 +676,6 @@ func _draw_city() -> void:
 	var city_region := Rect2(0.0, 0.0, 1260.0, 230.0)
 	draw_texture_rect_region(AURELIA_ENVIRONMENT, city_region, city_region, false)
 	draw_texture_rect_region(AURELIA_FOREGROUND, city_region, city_region, false)
-
-func _draw_eastern_woods_transition() -> void:
-	# Keep the authored woodland behind the player, but in front of the city foreground at the eastern edge.
-	for offset in [1800.0, 2312.0]:
-		draw_texture_rect(WOODS_MIDGROUND, Rect2(offset, -8.0, 512.0, 288.0), false, Color("#527c78"))
-		draw_texture_rect(WOODS_CANOPY, Rect2(offset, -8.0, 512.0, 288.0), false, Color("#243b45"))
-		draw_texture_rect(WOODS_FOREGROUND, Rect2(offset, -8.0, 512.0, 288.0), false, Color("#172b32"))
 
 func _draw_ground() -> void:
 	draw_rect(Rect2(0, GROUND_Y, 1260, 40), Color("#342d31"))
