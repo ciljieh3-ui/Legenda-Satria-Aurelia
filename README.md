@@ -9,8 +9,8 @@
 - Renderer: Compatibility (OpenGL).
 - Resolusi internal: 480 × 270, tekstur nearest-neighbour.
 - Bab yang dapat dimainkan saat ini: **Bab I — Gerbang Kota Aurelia**.
-- GitHub Actions saat ini menjalankan pemeriksaan kontrak proyek dan impor/parse Godot.
-- **APK belum diterbitkan oleh workflow saat ini.** Preset ekspor Android tersedia, tetapi proses ekspor dan penerbitan APK otomatis belum aktif.
+- Workflow GitHub Actions mendefinisikan pemeriksaan kontrak, impor Godot, capture viewport, serta ekspor APK pada event push yang sesuai.
+- **APK untuk commit PR ini belum diverifikasi.** Pengujian perangkat Android juga belum dilakukan.
 
 ## Fitur yang sudah ada pada Bab I
 
@@ -55,6 +55,6 @@ Validasi ini memeriksa struktur dan pemuatan proyek. Validasi belum menggantikan
 
 ## Build Android
 
-Preset ekspor Android disimpan di `export_presets.cfg`. Workflow ekspor APK dan penerbitan GitHub Release belum diaktifkan, sehingga repositori ini belum menyediakan APK unduhan otomatis.
+Preset ekspor Android disimpan di `export_presets.cfg`. Workflow memiliki job ekspor APK dan publikasi release untuk push non-PR ke cabang rilis atau tag versi. Belum ada APK terverifikasi untuk commit PR ini.
 
 Sebelum rilis Android, proyek perlu melewati pengujian runtime pada resolusi asli, pemeriksaan kontrol sentuh, pengujian penyimpanan, dan verifikasi hasil ekspor pada perangkat sasaran.
