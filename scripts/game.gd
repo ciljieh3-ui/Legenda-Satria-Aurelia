@@ -60,7 +60,6 @@ var secret_altar_visual: Sprite2D
 var root_switch_position := Vector2(1780.0, 170.0)
 var root_gate_open := false
 var canopy_lift: AnimatableBody2D
-var canopy_lift_elapsed := 0.0
 var canopy_wind_strength := 0.0
 var living_forest: Node2D
 var falling_shelf_body: StaticBody2D
@@ -930,13 +929,12 @@ func _physics_process(_delta: float) -> void:
 	boss_hud.visible = game_state == "playing" and is_instance_valid(region_boss) and player.global_position.distance_to(region_boss.global_position) < 480.0
 	if game_state != "playing":
 		return
-	canopy_lift_elapsed += _delta * 1.1
-	canopy_lift.position.y = 150.0 + sin(canopy_lift_elapsed) * 27.0
-	_update_falling_root_shelf(_delta)
 	player.environmental_wind = Vector2.ZERO
 	var gust_phase := float(Time.get_ticks_msec()) * 0.00125
 	canopy_wind_strength = sin(gust_phase) * 42.0
 	living_forest.set("wind_strength", canopy_wind_strength)
+	canopy_lift.position.y = 150.0 - (canopy_wind_strength / 42.0) * 27.0
+	_update_falling_root_shelf(_delta)
 	if player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
 		player.environmental_wind.x = canopy_wind_strength
 	if is_instance_valid(interact_control):
