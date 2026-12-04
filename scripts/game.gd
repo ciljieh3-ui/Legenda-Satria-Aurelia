@@ -334,11 +334,9 @@ func _begin_story() -> void:
 	menu.visible = false
 	results.visible = false
 	player.position = Vector2(90, 170)
-	player.max_health = 100
-	player.attack_damage = 18
+	player.max_health = 100 + ((progression.level - 1) * 5)
+	player.attack_damage = 18 + (progression.level - 1)
 	player.health = player.max_health
-	progression.reset()
-	_save_progression()
 	coins = 0
 	checkpoint = 90.0
 	for item in items:
