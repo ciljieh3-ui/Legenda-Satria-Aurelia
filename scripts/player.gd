@@ -111,7 +111,8 @@ func _update_visual(axis: float) -> void:
 	sprite.flip_h = facing < 0
 	var grounded := is_on_floor()
 	var moving := absf(velocity.x) > 12.0 and grounded
-	var phase := animation_clock * (10.5 + absf(velocity.x) * 0.012)
+	var run_step := animation_clock * (10.5 + absf(velocity.x) * 0.012)
+	var phase := run_step * TAU / 3.0
 	var stretch := Vector2.ONE
 	var offset_y := -7.0
 	var offset_x := 0.0
@@ -161,7 +162,7 @@ func _update_visual(axis: float) -> void:
 			offset_y = -8.0
 	elif moving:
 		var stride := sin(phase)
-		var run_frame := int(animation_clock * 10.5) % 3
+		var run_frame := int(run_step) % 3
 		sprite.texture = RUN_TEXTURE if run_frame == 0 else (RUN_TEXTURE_ALT if run_frame == 1 else RUN_TEXTURE_THIRD)
 		offset_y += stride * 1.25
 		stretch = Vector2(1.0 + absf(stride) * 0.035, 1.0 - absf(stride) * 0.04)
