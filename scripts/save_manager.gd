@@ -1,6 +1,7 @@
 extends Node
 
 const SAVE_PATH := "user://lsa_save_v2.json"
+var save_path := SAVE_PATH
 var data: Dictionary = {
 	"version": 2,
 	"started": false,
@@ -20,9 +21,9 @@ func _ready() -> void:
 	load_save()
 
 func load_save() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(save_path):
 		return
-	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var file := FileAccess.open(save_path, FileAccess.READ)
 	if file == null:
 		return
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
@@ -39,7 +40,7 @@ func load_save() -> void:
 	data["coins"] = maxi(0, int(data.get("coins", 0)))
 
 func write_save() -> void:
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var file := FileAccess.open(save_path, FileAccess.WRITE)
 	if file != null:
 		file.store_string(JSON.stringify(data))
 
@@ -48,6 +49,10 @@ func clear_episode(region: int, episode: int) -> void:
 	data["last_region"] = region
 	data["last_episode"] = mini(episode + 1, 30)
 	data["started"] = true
+	write_save()
+
+func save_coins(amount: int) -> void:
+	data["coins"] = maxi(0, amount)
 	write_save()
 
 func has_fragment(fragment_id: int) -> bool:

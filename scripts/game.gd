@@ -11,6 +11,7 @@ const AURELIA_ENVIRONMENT = preload("res://assets/aurelia_environment.svg")
 const AURELIA_FOREGROUND = preload("res://assets/aurelia_foreground.svg")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
+const CHECKPOINTS := [820.0, 1450.0]
 
 var player: ArvenPlayer
 var enemies: Array[SlimeEnemy] = []
@@ -637,13 +638,15 @@ func _physics_process(_delta: float) -> void:
 			item["taken"] = true
 			save_manager.collect_fragment(int(item["id"]))
 			coins += 1
+			save_manager.save_coins(coins)
 			fragments_collected += 1
 			progression.grant_experience(10)
 			_save_progression()
 			_refresh_hud()
-	if player.global_position.x > checkpoint + 500.0:
-		checkpoint = 820.0 if checkpoint < 500.0 else 1450.0
-		save_manager.save_checkpoint(checkpoint)
+	for checkpoint_position in CHECKPOINTS:
+		if player.global_position.x >= float(checkpoint_position) and checkpoint < float(checkpoint_position):
+			checkpoint = float(checkpoint_position)
+			save_manager.save_checkpoint(checkpoint)
 	if player.global_position.x > 2230.0:
 		if boss_defeated:
 			_complete_episode()
@@ -661,7 +664,7 @@ func _complete_episode() -> void:
 	for enemy in enemies:
 		if is_instance_valid(enemy):
 			enemy.set_physics_process(false)
-	save_manager.data["coins"] = coins
+	save_manager.save_coins(coins)
 	save_manager.clear_episode(1, 1)
 	results.get_node("VBoxContainer/Summary").text = "Arven melewati gerbang luar. Koin: %d · Fragmen: %d/8.\nJalan menuju Hutan Goblin terbuka." % [coins, fragments_collected]
 	results.visible = true
@@ -675,10 +678,25 @@ func _draw() -> void:
 	_draw_city()
 	_draw_ground()
 	_draw_collectibles()
+	_draw_checkpoint_markers()
 	_draw_boss_health()
 	if slash_time > 0.0 and is_instance_valid(player):
 		var origin := player.global_position + Vector2(player.facing * 23.0, -6.0)
 		draw_arc(origin, 29.0, -0.85 if player.facing > 0 else 2.1, 0.85 if player.facing > 0 else 4.2, 18, Color("#86dcff"), 3.0, true)
+
+func _draw_checkpoint_markers() -> void:
+	for checkpoint_position in CHECKPOINTS:
+		var marker_x := float(checkpoint_position)
+		var active := checkpoint >= marker_x
+		var base := Vector2(marker_x, GROUND_Y - 2.0)
+		var glow := Color("#e8c978", 0.24) if active else Color("#6f8290", 0.12)
+		var stone := Color("#c7a66a") if active else Color("#65717a")
+		draw_circle(base + Vector2(0.0, -24.0), 15.0, glow)
+		draw_rect(Rect2(base + Vector2(-3.0, -34.0), Vector2(6.0, 32.0)), stone)
+		draw_colored_polygon(PackedVector2Array([
+			base + Vector2(-8.0, -34.0), base + Vector2(0.0, -45.0),
+			base + Vector2(8.0, -34.0), base + Vector2(0.0, -27.0)
+		]), Color("#f3d58d") if active else Color("#91a0a8"))
 
 func _draw_boss_health() -> void:
 	if not is_instance_valid(region_boss) or region_boss.health <= 0:

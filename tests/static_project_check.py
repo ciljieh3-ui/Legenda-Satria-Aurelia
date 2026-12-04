@@ -15,6 +15,10 @@ assert 'path="res://scripts/game.gd"' in scene
 assert 'preload("res://assets/aurelia_environment.svg")' in game
 assert "func _route_platforms() -> Array:" in game
 assert "func _route_obstacles() -> Array:" in game
+assert "const CHECKPOINTS := [820.0, 1450.0]" in game
+assert "for checkpoint_position in CHECKPOINTS:" in game
+assert "save_manager.save_coins(coins)" in game
+assert "func _draw_checkpoint_markers() -> void:" in game
 assert "for obstacle in _route_obstacles():" in game
 assert "[755.0, 174.0, 42.0, 56.0]" in game
 assert "[1980.0, 176.0, 46.0, 54.0]" in game
@@ -90,6 +94,9 @@ print("PASS: project entry, SVG assets, environment integration, player movement
 
 assert 'preload("res://scripts/living_forest.gd")' in game
 assert "living_forest.set_script(LIVING_FOREST_SCRIPT)" in game
+save_manager = (ROOT / "scripts/save_manager.gd").read_text(encoding="utf-8")
+assert "func save_coins(amount: int) -> void:" in save_manager
+assert "var save_path := SAVE_PATH" in save_manager
 living_forest = (ROOT / "scripts/living_forest.gd").read_text(encoding="utf-8")
 for contract in (
     "func _build_forest_layers()", "func _build_ambient_life()",
