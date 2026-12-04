@@ -102,7 +102,8 @@ assert "var valid_discoveries: Array[String] = []" in save_manager
 assert "func discover_landmark(discovery_id: String) -> bool:" in save_manager
 living_forest = (ROOT / "scripts/living_forest.gd").read_text(encoding="utf-8")
 for contract in (
-    "func _build_forest_layers()", "func _build_ambient_life()",
+    "func _build_forest_layers()", "func _build_forest_props()", "func _build_ambient_life()",
+    "const FOREST_PROPS", "AtlasTexture.new()", "atlas_texture.region = prop[\"region\"]",
     "Sprite2D.new()", "Polygon2D.new()",
     "MIDGROUND", "CANOPY", "FOREGROUND",
     "Vector2(x, -8.0)", "Color(\"#78916b\")", "Color(\"#405b48\")",
@@ -112,7 +113,6 @@ for contract in (
 
 assert "FOREST_ENVIRONMENT" not in living_forest
 assert "FOREST_FOREGROUND" not in living_forest
-assert "PROPS" not in living_forest
 assert "for x in [1260.0, 1772.0]:" in living_forest
 assert "func _build_stream()" not in living_forest
 assert "Line2D.new()" not in living_forest
