@@ -242,7 +242,7 @@ func _build_spring_mushrooms() -> void:
 
 		var bounce_zone := Area2D.new()
 		bounce_zone.name = "SpringMushroomZone"
-		bounce_zone.position = Vector2(placement["position"].x + 16.0, 222.0)
+		bounce_zone.position = Vector2(placement["position"].x, 222.0)
 		bounce_zone.collision_layer = 0
 		bounce_zone.collision_mask = 1
 		var zone_shape := CollisionShape2D.new()
