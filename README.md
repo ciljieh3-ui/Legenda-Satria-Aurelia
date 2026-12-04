@@ -29,6 +29,7 @@
 - Koridor angin di jalur kanopi memberi dorongan samping yang berubah secara periodik saat Arven melompat, sehingga lintasan udara perlu dikendalikan.
 - Lift akar kanopi bergerak naik-turun di celah lintasan batu, membuka jalur vertikal yang harus dinaiki dengan mengatur waktu lompatan.
 - Satu pijakan akar rapuh di jalur kanopi memberi peringatan sebelum runtuh, menonaktifkan tabrakan sementara, lalu pulih otomatis agar rute tetap dapat dilalui.
+- Jalur alternatif kanopi bertingkat empat platform melompati rintangan darat dan menyambung kembali ke lintasan utama; visual batu dan lumut dirender dari geometri proyek.
 
 ## Kontrol
 
