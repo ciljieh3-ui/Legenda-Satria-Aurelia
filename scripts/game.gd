@@ -991,6 +991,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw() -> void:
 	_draw_city()
 	_draw_ground()
+	_draw_canopy_wind()
 	_draw_collectibles()
 	_draw_landmark_signals()
 	_draw_checkpoint_markers()
@@ -1073,6 +1074,26 @@ func _draw_ground() -> void:
 		])
 		draw_colored_polygon(flame, Color("#e4a94f"))
 		draw_circle(Vector2(x + 2.0, 154.0 - flicker * 0.35), 2.6, Color("#fff0b2"))
+
+
+func _draw_canopy_wind() -> void:
+	var clock := float(Time.get_ticks_msec()) * 0.001
+	for index in range(8):
+		var travel := fposmod(clock * (52.0 + float(index % 3) * 13.0) + float(index) * 43.0, 300.0)
+		var x := 1510.0 + travel
+		var y := 88.0 + float((index * 29) % 112) + sin(clock * 2.1 + float(index)) * 5.0
+		var length := 15.0 + float(index % 3) * 5.0
+		var alpha := 0.18 + 0.12 * sin(clock * 3.0 + float(index) * 0.7)
+		var wind_color := Color(0.72, 0.84, 0.67, alpha)
+		draw_line(Vector2(x, y), Vector2(x + length * 0.55, y - 2.0), wind_color, 1.2)
+		draw_line(Vector2(x + length * 0.55, y - 2.0), Vector2(x + length, y + 1.0), wind_color, 1.0)
+		if index % 2 == 0:
+			var leaf := PackedVector2Array([
+				Vector2(x + length, y + 1.0),
+				Vector2(x + length + 4.0, y - 1.5),
+				Vector2(x + length + 6.0, y + 2.0)
+			])
+			draw_colored_polygon(leaf, Color(0.68, 0.78, 0.49, alpha + 0.08))
 
 
 func _draw_collectibles() -> void:
