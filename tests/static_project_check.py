@@ -51,6 +51,8 @@ for contract in (
 assert 'sprite.texture = GORGUL_ATTACK_TEXTURE' in enemy
 assert 'sprite.texture = GORGUL_MOVE_TEXTURE' in enemy
 assert 'sprite.texture = GORGUL_MOVE_THIRD' in enemy
+assert "sprite.texture = SLIME_ATTACK_TEXTURE" in enemy
+assert "sprite.texture = GOBLIN_ATTACK_TEXTURE" in enemy
 assert "target.take_damage(damage, global_position.x)" in enemy
 assert "defeated.emit()" in enemy
 assert "var flicker_clock :=" in game
