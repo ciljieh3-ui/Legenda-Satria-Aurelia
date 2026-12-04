@@ -59,5 +59,37 @@
       "license": "Project-original; no third-party asset incorporated",
       "status": "updated; runtime visual review pending"
     }
+  ],
+  "external_candidates": [
+    {
+      "name": "Ancient Forest - Environment Asset",
+      "creator": "Sismodyn",
+      "url": "https://sismodyn.itch.io/ancientforest",
+      "intended_use": [
+        "layered forest parallax backgrounds",
+        "grass and rock terrain variations",
+        "ruins and natural foreground props"
+      ],
+      "package_contents": "7 layered backgrounds at 640x360, grass and rock tileset, decorative rocks, flowers, grass and ruins; PNG and Aseprite files",
+      "license_summary": "Creator permits personal and commercial projects; attribution is appreciated but not required; standalone redistribution is prohibited",
+      "ai_disclosure": "itch.io listing states no generative AI was used",
+      "price_at_review": "Name your own price",
+      "status": "reviewed_candidate_not_downloaded_or_integrated"
+    },
+    {
+      "name": "Medieval Village - Pixel Art Tileset",
+      "creator": "unTied Games",
+      "url": "https://untiedgames.itch.io/medieval-village-pixel-art-tileset",
+      "intended_use": [
+        "modular village buildings",
+        "foreground and background building layers",
+        "barrels and environmental props"
+      ],
+      "package_contents": "106 medieval PNG assets, 16x16 tiles, pre-assembled objects, background buildings and mountains, plus source project files",
+      "license_summary": "Commercial and non-commercial game use permitted with attribution; standalone resale or redistribution prohibited",
+      "ai_disclosure": "itch.io listing states no generative AI was used",
+      "price_at_review": "US$2.50 minimum at review",
+      "status": "reviewed_candidate_not_purchased_downloaded_or_integrated"
+    }
   ]
 }
