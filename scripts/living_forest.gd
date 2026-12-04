@@ -4,18 +4,17 @@ extends Node2D
 const MIDGROUND := preload("res://assets/source/karsiori/woods_background_layer_1.png")
 const CANOPY := preload("res://assets/source/karsiori/woods_background_layer_3.png")
 const FOREGROUND := preload("res://assets/source/karsiori/woods_foreground_layer_6.png")
-const FOREST_PROPS := preload("res://assets/goblin_forest_props.svg")
 
 var elapsed := 0.0
 var fireflies: Array[Polygon2D] = []
 var motes: Array[Polygon2D] = []
 var mist_bands: Array[Polygon2D] = []
-var swaying_trees: Array[Node2D] = []
+var swaying_plants: Array[Node2D] = []
 var wind_strength := 0.0
 
 func _ready() -> void:
 	_build_forest_layers()
-	_build_forest_props()
+	_build_understory()
 	_build_mist()
 	_build_ambient_life()
 
@@ -38,13 +37,12 @@ func _process(delta: float) -> void:
 		var phase: float = mist.get_meta("phase")
 		mist.position = origin + Vector2(sin(elapsed * 0.12 + phase) * 26.0 + wind_strength * 0.2, sin(elapsed * 0.2 + phase) * 2.0)
 		mist.modulate.a = 0.12 + (sin(elapsed * 0.16 + phase) + 1.0) * 0.07
-	for index in range(swaying_trees.size()):
-		var tree := swaying_trees[index]
-		var phase: float = tree.get_meta("phase")
-		var amplitude: float = tree.get_meta("amplitude")
-		var breeze := sin(elapsed * 0.72 + phase) + sin(elapsed * 1.13 + phase * 0.6) * 0.28 + wind_strength / 42.0 * 0.42
-		tree.rotation = breeze * amplitude
-		tree.position.x = float(tree.get_meta("origin_x")) + sin(elapsed * 0.48 + phase) * 1.2
+	for index in range(swaying_plants.size()):
+		var plant := swaying_plants[index]
+		var phase: float = plant.get_meta("phase")
+		var amplitude: float = plant.get_meta("amplitude")
+		var breeze := sin(elapsed * 0.72 + phase) + wind_strength / 42.0 * 0.35
+		plant.rotation = breeze * amplitude
 
 func _build_forest_layers() -> void:
 	# Three licensed source layers create depth without generated or primitive tree silhouettes.
@@ -108,36 +106,32 @@ func _build_ambient_life() -> void:
 		motes.append(mote)
 
 
-func _build_forest_props() -> void:
-	var props := [
-		{"region": Rect2(0, 0, 40, 56), "position": Vector2(1300, 174), "depth": -1, "sway": true},
-		{"region": Rect2(48, 0, 40, 56), "position": Vector2(1580, 174), "depth": -1, "sway": true},
-		{"region": Rect2(96, 0, 32, 52), "position": Vector2(1400, 178), "depth": 1},
-		{"region": Rect2(144, 0, 32, 52), "position": Vector2(1450, 178), "depth": 1},
-		{"region": Rect2(192, 0, 40, 52), "position": Vector2(1640, 178), "depth": -1},
-		{"region": Rect2(128, 64, 40, 64), "position": Vector2(1870, 166), "depth": -1},
-		{"region": Rect2(192, 64, 40, 64), "position": Vector2(2090, 166), "depth": -1}
-	]
-	for prop in props:
-		var atlas_texture := AtlasTexture.new()
-		atlas_texture.atlas = FOREST_PROPS
-		atlas_texture.region = prop["region"]
-		var sprite := Sprite2D.new()
-		sprite.texture = atlas_texture
-		sprite.centered = true
-		sprite.z_index = int(prop["depth"])
-		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		if bool(prop.get("sway", false)):
-			var pivot := Node2D.new()
-			var prop_size: Vector2 = prop["region"].size
-			pivot.position = prop["position"] + Vector2(prop_size.x * 0.5, prop_size.y)
-			pivot.set_meta("phase", float(swaying_trees.size()) * 1.9)
-			pivot.set_meta("amplitude", 0.025 if float(prop["position"].x) < 1500.0 else 0.045)
-			pivot.set_meta("origin_x", pivot.position.x)
-			sprite.position = Vector2(0.0, -prop_size.y * 0.5)
-			pivot.add_child(sprite)
-			add_child(pivot)
-			swaying_trees.append(pivot)
-		else:
-			sprite.position = prop["position"] + prop["region"].size * 0.5
-			add_child(sprite)
+func _build_understory() -> void:
+	# Tree silhouettes remain the unmodified CC0 Karisori source layers above.
+	# These lightweight fern and root accents are native Godot geometry, not imported artwork.
+	for index in range(5):
+		var plant := Node2D.new()
+		var x := 1340.0 + float(index) * 170.0
+		var y := 211.0 - float(index % 2) * 4.0
+		plant.position = Vector2(x, y)
+		plant.z_index = 1
+		plant.set_meta("phase", float(index) * 1.4)
+		plant.set_meta("amplitude", 0.035 + float(index % 3) * 0.008)
+		for frond_index in range(5):
+			var side := -1.0 if frond_index % 2 == 0 else 1.0
+			var height := 10.0 + float(frond_index % 3) * 3.0
+			var frond := Polygon2D.new()
+			frond.polygon = PackedVector2Array([
+				Vector2(0, 0), Vector2(side * 5.0, -height * 0.45),
+				Vector2(side * (9.0 + float(frond_index)), -height),
+				Vector2(side * 6.0, -height * 0.55), Vector2(1.0, 1.0)
+			])
+			frond.color = Color("#536f45") if frond_index % 2 == 0 else Color("#78905a")
+			plant.add_child(frond)
+		var root := Line2D.new()
+		root.points = PackedVector2Array([Vector2(-10, 1), Vector2(-4, -2), Vector2(2, 1), Vector2(10, -3)])
+		root.width = 2.0
+		root.default_color = Color("#67513b")
+		plant.add_child(root)
+		add_child(plant)
+		swaying_plants.append(plant)
