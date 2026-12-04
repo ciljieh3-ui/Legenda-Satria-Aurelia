@@ -99,6 +99,8 @@ func _build_world() -> void:
 	# The route is built as distinct traversal beats: stepping shelves, low rock barriers, and elevated bypasses.
 	for platform in _route_platforms():
 		_add_static_box(Vector2(platform[0], platform[1]), Vector2(platform[2], 14.0))
+	for platform in _canopy_branch_platforms():
+		_add_static_box(Vector2(platform[0], platform[1]), Vector2(platform[2], 12.0))
 	for obstacle in _route_obstacles():
 		_add_static_box(Vector2(obstacle[0], obstacle[1] + obstacle[3] * 0.5), Vector2(obstacle[2], obstacle[3]))
 
@@ -421,6 +423,15 @@ func _route_platforms() -> Array:
 		[1050.0, 158.0, 76.0], [1170.0, 184.0, 86.0], [1290.0, 146.0, 82.0],
 		[1415.0, 174.0, 74.0], [1540.0, 190.0, 88.0], [1665.0, 160.0, 78.0],
 		[1785.0, 184.0, 84.0], [1910.0, 148.0, 86.0], [2040.0, 180.0, 82.0]
+	]
+
+func _canopy_branch_platforms() -> Array:
+	# Optional high route over the dense ground obstacles; the final shelf reconnects with the main trail.
+	return [
+		[975.0, 145.0, 68.0],
+		[1075.0, 112.0, 72.0],
+		[1180.0, 142.0, 70.0],
+		[1260.0, 126.0, 58.0]
 	]
 
 func _route_obstacles() -> Array:
@@ -1030,6 +1041,19 @@ func _draw_ground() -> void:
 	for platform in _route_platforms():
 		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 14), Color("#493a39"))
 		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 4), Color("#b18b5b"))
+	for platform in _canopy_branch_platforms():
+		var left_edge: float = platform[0] - platform[2] * 0.5
+		var top_edge: float = platform[1] - 6.0
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(left_edge, top_edge + 3.0),
+			Vector2(left_edge + 7.0, top_edge),
+			Vector2(left_edge + platform[2] - 5.0, top_edge),
+			Vector2(left_edge + platform[2], top_edge + 4.0),
+			Vector2(left_edge + platform[2] - 4.0, top_edge + 12.0),
+			Vector2(left_edge + 5.0, top_edge + 12.0)
+		]), Color("#46513c"))
+		draw_line(Vector2(left_edge + 5.0, top_edge + 2.0), Vector2(left_edge + platform[2] - 5.0, top_edge + 2.0), Color("#a0a66b"), 2.0)
+		draw_line(Vector2(left_edge + platform[2] * 0.5 - 4.0, top_edge + 5.0), Vector2(left_edge + platform[2] * 0.5 + 2.0, top_edge + 10.0), Color("#776b4c"), 1.0)
 	for obstacle in _route_obstacles():
 		var block := Rect2(obstacle[0] - obstacle[2] * 0.5, obstacle[1], obstacle[2], obstacle[3])
 		draw_rect(block, Color("#3c3935"))
