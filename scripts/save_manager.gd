@@ -11,7 +11,9 @@ var data: Dictionary = {
 	"last_region": 1,
 	"last_episode": 1,
 	"ending": "",
-	"progression": {"level": 1, "experience": 0}
+	"progression": {"level": 1, "experience": 0},
+	"fragments": [],
+	"checkpoint_x": 90.0
 }
 
 func _ready() -> void:
@@ -24,10 +26,17 @@ func load_save() -> void:
 	if file == null:
 		return
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
-	if parsed is Dictionary and int(parsed.get("version", 0)) == 2:
-		for key in data:
-			if parsed.has(key):
-				data[key] = parsed[key]
+	if not parsed is Dictionary or int(parsed.get("version", 0)) != 2:
+		return
+	for key in data:
+		if parsed.has(key):
+			data[key] = parsed[key]
+	if not data["fragments"] is Array:
+		data["fragments"] = []
+	if not data["cleared"] is Dictionary:
+		data["cleared"] = {}
+	data["checkpoint_x"] = clampf(float(data.get("checkpoint_x", 90.0)), 90.0, 2200.0)
+	data["coins"] = maxi(0, int(data.get("coins", 0)))
 
 func write_save() -> void:
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -39,6 +48,23 @@ func clear_episode(region: int, episode: int) -> void:
 	data["last_region"] = region
 	data["last_episode"] = mini(episode + 1, 30)
 	data["started"] = true
+	write_save()
+
+func has_fragment(fragment_id: int) -> bool:
+	return fragment_id in data["fragments"]
+
+func collect_fragment(fragment_id: int) -> void:
+	if fragment_id < 0 or has_fragment(fragment_id):
+		return
+	data["fragments"].append(fragment_id)
+	data["fragments"].sort()
+	write_save()
+
+func save_checkpoint(position_x: float) -> void:
+	var next_checkpoint := clampf(position_x, 90.0, 2200.0)
+	if next_checkpoint <= float(data["checkpoint_x"]):
+		return
+	data["checkpoint_x"] = next_checkpoint
 	write_save()
 
 func has_letter(letter_id: int) -> bool:
