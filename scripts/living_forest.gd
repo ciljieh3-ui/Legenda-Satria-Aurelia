@@ -11,6 +11,7 @@ var fireflies: Array[Polygon2D] = []
 var motes: Array[Polygon2D] = []
 var mist_bands: Array[Polygon2D] = []
 var swaying_trees: Array[Node2D] = []
+var wind_strength := 0.0
 
 func _ready() -> void:
 	_build_forest_layers()
@@ -30,18 +31,18 @@ func _process(delta: float) -> void:
 		var mote := motes[index]
 		var origin: Vector2 = mote.get_meta("origin")
 		var phase: float = mote.get_meta("phase")
-		mote.position = origin + Vector2(sin(elapsed * 0.42 + phase) * 13.0, sin(elapsed * 0.7 + phase) * 3.0)
+		mote.position = origin + Vector2(sin(elapsed * 0.42 + phase) * 13.0 + wind_strength * 0.12, sin(elapsed * 0.7 + phase) * 3.0)
 	for index in range(mist_bands.size()):
 		var mist := mist_bands[index]
 		var origin: Vector2 = mist.get_meta("origin")
 		var phase: float = mist.get_meta("phase")
-		mist.position = origin + Vector2(sin(elapsed * 0.12 + phase) * 26.0, sin(elapsed * 0.2 + phase) * 2.0)
+		mist.position = origin + Vector2(sin(elapsed * 0.12 + phase) * 26.0 + wind_strength * 0.2, sin(elapsed * 0.2 + phase) * 2.0)
 		mist.modulate.a = 0.12 + (sin(elapsed * 0.16 + phase) + 1.0) * 0.07
 	for index in range(swaying_trees.size()):
 		var tree := swaying_trees[index]
 		var phase: float = tree.get_meta("phase")
 		var amplitude: float = tree.get_meta("amplitude")
-		var breeze := sin(elapsed * 0.72 + phase) + sin(elapsed * 1.13 + phase * 0.6) * 0.28
+		var breeze := sin(elapsed * 0.72 + phase) + sin(elapsed * 1.13 + phase * 0.6) * 0.28 + wind_strength / 42.0 * 0.42
 		tree.rotation = breeze * amplitude
 		tree.position.x = float(tree.get_meta("origin_x")) + sin(elapsed * 0.48 + phase) * 1.2
 
