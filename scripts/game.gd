@@ -85,11 +85,16 @@ func _build_world() -> void:
 		_add_static_box(Vector2(obstacle[0], obstacle[1] + obstacle[3] * 0.5), Vector2(obstacle[2], obstacle[3]))
 
 	items = [
-		{"x": 270.0, "y": 202.0, "taken": false}, {"x": 405.0, "y": 158.0, "taken": false},
-		{"x": 660.0, "y": 125.0, "taken": false}, {"x": 905.0, "y": 202.0, "taken": false},
-		{"x": 1100.0, "y": 202.0, "taken": false}, {"x": 1280.0, "y": 118.0, "taken": false},
-		{"x": 1650.0, "y": 202.0, "taken": false}, {"x": 1900.0, "y": 118.0, "taken": false}
+		{"id": 0, "x": 270.0, "y": 202.0, "taken": save_manager.has_fragment(0)},
+		{"id": 1, "x": 405.0, "y": 158.0, "taken": save_manager.has_fragment(1)},
+		{"id": 2, "x": 660.0, "y": 125.0, "taken": save_manager.has_fragment(2)},
+		{"id": 3, "x": 905.0, "y": 202.0, "taken": save_manager.has_fragment(3)},
+		{"id": 4, "x": 1100.0, "y": 202.0, "taken": save_manager.has_fragment(4)},
+		{"id": 5, "x": 1280.0, "y": 118.0, "taken": save_manager.has_fragment(5)},
+		{"id": 6, "x": 1650.0, "y": 202.0, "taken": save_manager.has_fragment(6)},
+		{"id": 7, "x": 1900.0, "y": 118.0, "taken": save_manager.has_fragment(7)}
 	]
+	fragments_collected = _count_collected_fragments()
 
 	player = PLAYER_SCRIPT.new()
 	player.position = Vector2(90, 170)
@@ -479,9 +484,12 @@ func _begin_story() -> void:
 	player.health = player.max_health
 	coins = 0
 	fragments_collected = 0
-	checkpoint = 90.0
+	checkpoint = float(save_manager.data.get("checkpoint_x", 90.0))
+	player.position = Vector2(checkpoint, 170.0)
+	coins = int(save_manager.data.get("coins", 0))
+	fragments_collected = _count_collected_fragments()
 	for item in items:
-		item["taken"] = false
+		item["taken"] = save_manager.has_fragment(int(item["id"]))
 	for enemy in enemies:
 		if is_instance_valid(enemy):
 			enemy.queue_free()
@@ -508,6 +516,7 @@ func _show_dialogue_line() -> void:
 func _advance_dialogue() -> void:
 	if game_state == "defeat":
 		player.health = player.max_health
+		checkpoint = float(save_manager.data.get("checkpoint_x", checkpoint))
 		player.position = Vector2(checkpoint, 170)
 		player.health_changed.emit(player.health)
 		dialogue.visible = false
@@ -578,7 +587,15 @@ func _on_level_up(new_level: int) -> void:
 func _save_progression() -> void:
 	if is_instance_valid(save_manager) and progression != null:
 		save_manager.data["progression"] = progression.to_dict()
+		save_manager.data["coins"] = coins
 		save_manager.write_save()
+
+func _count_collected_fragments() -> int:
+	var total := 0
+	for item in items:
+		if save_manager.has_fragment(int(item["id"])):
+			total += 1
+	return total
 
 func _on_health_changed(_value: int) -> void:
 	_refresh_hud()
@@ -620,13 +637,15 @@ func _physics_process(_delta: float) -> void:
 	for item in items:
 		if not item["taken"] and player.global_position.distance_to(Vector2(item["x"], item["y"])) < 24.0:
 			item["taken"] = true
+			save_manager.collect_fragment(int(item["id"]))
 			coins += 1
-			fragments_collected += 1
+			fragments_collected = _count_collected_fragments()
 			progression.grant_experience(10)
 			_save_progression()
 			_refresh_hud()
 	if player.global_position.x > checkpoint + 500.0:
 		checkpoint = 820.0 if checkpoint < 500.0 else 1450.0
+		save_manager.save_checkpoint(checkpoint)
 	if player.global_position.x > 2230.0:
 		if boss_defeated:
 			_complete_episode()
