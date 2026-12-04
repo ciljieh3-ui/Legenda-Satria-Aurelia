@@ -13,6 +13,7 @@ const AIR_ACCELERATION := 620.0
 const IDLE_TEXTURE = preload("res://assets/arven_idle.svg")
 const RUN_TEXTURE = preload("res://assets/arven_run.svg")
 const RUN_TEXTURE_ALT = preload("res://assets/arven_run_alt.svg")
+const RUN_TEXTURE_THIRD = preload("res://assets/arven_run_3.svg")
 const ATTACK_TEXTURE = preload("res://assets/arven_attack.svg")
 
 var max_health := 100
@@ -160,7 +161,8 @@ func _update_visual(axis: float) -> void:
 			offset_y = -8.0
 	elif moving:
 		var stride := sin(phase)
-		sprite.texture = RUN_TEXTURE if int(animation_clock * 10.5) % 2 == 0 else RUN_TEXTURE_ALT
+		var run_frame := int(animation_clock * 10.5) % 3
+		sprite.texture = RUN_TEXTURE if run_frame == 0 else (RUN_TEXTURE_ALT if run_frame == 1 else RUN_TEXTURE_THIRD)
 		offset_y += stride * 1.25
 		stretch = Vector2(1.0 + absf(stride) * 0.035, 1.0 - absf(stride) * 0.04)
 		tilt = sin(phase * 0.5) * 0.022 * float(facing)
