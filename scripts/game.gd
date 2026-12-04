@@ -329,6 +329,15 @@ func _begin_story() -> void:
 	checkpoint = 90.0
 	for item in items:
 		item["taken"] = false
+	for enemy in enemies:
+		if is_instance_valid(enemy):
+			enemy.queue_free()
+	enemies.clear()
+	region_boss = null
+	boss_defeated = false
+	for index in range(7):
+		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
+	_spawn_enemy(2050.0, false, true)
 	game_state = "dialogue"
 	dialogue_lines = STORY.INTRO.duplicate(true)
 	dialogue_index = 0
@@ -345,7 +354,7 @@ func _show_dialogue_line() -> void:
 
 func _advance_dialogue() -> void:
 	if game_state == "defeat":
-		player.health = 100
+		player.health = player.max_health
 		player.position = Vector2(checkpoint, 170)
 		player.health_changed.emit(player.health)
 		dialogue.visible = false
