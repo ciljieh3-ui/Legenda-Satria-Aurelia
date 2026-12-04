@@ -5,15 +5,22 @@ const MIDGROUND := preload("res://assets/source/karsiori/woods_background_layer_
 const CANOPY := preload("res://assets/source/karsiori/woods_background_layer_3.png")
 const FOREGROUND := preload("res://assets/source/karsiori/woods_foreground_layer_6.png")
 const PROPS := preload("res://assets/goblin_forest_props.svg")
+const FOREST_ENVIRONMENT := preload("res://assets/goblin_forest_environment.svg")
+const FOREST_FOREGROUND := preload("res://assets/goblin_forest_foreground.svg")
 
 var elapsed := 0.0
 var foliage: Array[Sprite2D] = []
 var fireflies: Array[Polygon2D] = []
 var motes: Array[Polygon2D] = []
+var mist_bands: Array[Polygon2D] = []
+var stream_ripples: Array[Line2D] = []
+var canopy_sprites: Array[Sprite2D] = []
 
 func _ready() -> void:
 	_build_forest_layers()
 	_build_understory()
+	_build_stream()
+	_build_mist()
 	_build_ambient_life()
 
 func _process(delta: float) -> void:
@@ -21,6 +28,9 @@ func _process(delta: float) -> void:
 	for index in range(foliage.size()):
 		var sprite := foliage[index]
 		sprite.rotation = sin(elapsed * (0.8 + float(index % 3) * 0.13) + float(index)) * 0.025
+	for index in range(canopy_sprites.size()):
+		var canopy := canopy_sprites[index]
+		canopy.rotation = sin(elapsed * 0.22 + float(index) * 1.8) * 0.006
 	for index in range(fireflies.size()):
 		var fly := fireflies[index]
 		var origin: Vector2 = fly.get_meta("origin")
@@ -33,15 +43,40 @@ func _process(delta: float) -> void:
 		var origin: Vector2 = mote.get_meta("origin")
 		var phase: float = mote.get_meta("phase")
 		mote.position = origin + Vector2(sin(elapsed * 0.42 + phase) * 13.0, sin(elapsed * 0.7 + phase) * 3.0)
+	for index in range(mist_bands.size()):
+		var mist := mist_bands[index]
+		var origin: Vector2 = mist.get_meta("origin")
+		var phase: float = mist.get_meta("phase")
+		mist.position = origin + Vector2(sin(elapsed * 0.12 + phase) * 26.0, sin(elapsed * 0.2 + phase) * 2.0)
+		mist.modulate.a = 0.12 + (sin(elapsed * 0.16 + phase) + 1.0) * 0.07
+	for index in range(stream_ripples.size()):
+		var ripple := stream_ripples[index]
+		ripple.position.x = fposmod(elapsed * (12.0 + float(index) * 2.0), 42.0) - 21.0
 
 func _build_forest_layers() -> void:
+	_add_region_layer(FOREST_ENVIRONMENT, Rect2(1260, 0, 1020, 270), Vector2(1260, 0), -5, Color.WHITE)
+	_add_region_layer(FOREST_FOREGROUND, Rect2(1260, 0, 1020, 270), Vector2(1260, 0), 3, Color.WHITE)
 	for x in [1390.0, 1902.0]:
 		_add_layer(MIDGROUND, Vector2(x, -8.0), -4, Color("#78938a"))
 		_add_layer(CANOPY, Vector2(x, -8.0), -3, Color("#82968a"))
 	for x in [1450.0, 1962.0]:
-		_add_layer(FOREGROUND, Vector2(x, -8.0), 3, Color("#a2a18a"))
+		var canopy := _add_layer(FOREGROUND, Vector2(x, -8.0), -1, Color("#a2a18a"))
+		canopy_sprites.append(canopy)
 
-func _add_layer(texture: Texture2D, at: Vector2, depth: int, tint: Color) -> void:
+func _add_region_layer(texture: Texture2D, region: Rect2, at: Vector2, depth: int, tint: Color) -> Sprite2D:
+	var layer := Sprite2D.new()
+	layer.texture = texture
+	layer.region_enabled = true
+	layer.region_rect = region
+	layer.centered = false
+	layer.position = at
+	layer.z_index = depth
+	layer.modulate = tint
+	layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(layer)
+	return layer
+
+func _add_layer(texture: Texture2D, at: Vector2, depth: int, tint: Color) -> Sprite2D:
 	var layer := Sprite2D.new()
 	layer.texture = texture
 	layer.centered = false
@@ -50,6 +85,7 @@ func _add_layer(texture: Texture2D, at: Vector2, depth: int, tint: Color) -> voi
 	layer.modulate = tint
 	layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(layer)
+	return layer
 
 func _build_understory() -> void:
 	var shrub_regions := [
@@ -88,6 +124,48 @@ func _atlas_sprite(region: Rect2, at: Vector2, depth: int) -> Sprite2D:
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(sprite)
 	return sprite
+
+
+func _build_stream() -> void:
+	var water := Polygon2D.new()
+	water.polygon = PackedVector2Array([
+		Vector2(1665, 222), Vector2(1710, 214), Vector2(1760, 220),
+		Vector2(1810, 213), Vector2(1865, 222), Vector2(1920, 216),
+		Vector2(1970, 224), Vector2(1970, 239), Vector2(1665, 239)
+	])
+	water.color = Color("#477f83", 0.88)
+	water.z_index = -1
+	add_child(water)
+	for index in range(4):
+		var ripple := Line2D.new()
+		ripple.width = 1.4
+		ripple.default_color = Color("#a8d6bd", 0.72)
+		ripple.points = PackedVector2Array([Vector2(0, 0), Vector2(18, -1), Vector2(36, 0)])
+		ripple.position = Vector2(1680 + index * 68, 222 + (index % 2) * 6)
+		ripple.z_index = 0
+		add_child(ripple)
+		stream_ripples.append(ripple)
+	for index in range(5):
+		var stone := _atlas_sprite(Rect2(64, 64, 64, 64), Vector2(1685 + index * 57, 207 + (index % 2) * 5), 1)
+		stone.scale = Vector2(0.55, 0.35)
+		stone.modulate = Color("#a3a08a")
+
+func _build_mist() -> void:
+	for index in range(5):
+		var mist := Polygon2D.new()
+		var width := 100.0 + float(index % 2) * 34.0
+		mist.polygon = PackedVector2Array([
+			Vector2(0, 0), Vector2(width * 0.25, -4), Vector2(width * 0.6, -2),
+			Vector2(width, 0), Vector2(width * 0.7, 5), Vector2(width * 0.2, 4)
+		])
+		mist.color = Color("#b9d0bd", 0.18)
+		var origin := Vector2(1390 + index * 175, 145 + (index % 3) * 17)
+		mist.position = origin
+		mist.z_index = -2
+		mist.set_meta("origin", origin)
+		mist.set_meta("phase", float(index) * 1.37)
+		add_child(mist)
+		mist_bands.append(mist)
 
 func _build_ambient_life() -> void:
 	for index in range(9):
