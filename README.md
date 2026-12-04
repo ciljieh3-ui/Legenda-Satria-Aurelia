@@ -26,6 +26,7 @@
 - Sembilan fragmen dan empat landmark, termasuk jalur rahasia kanopi dengan tiga pijakan bertingkat, altar dari atlas sumber, serta penemuan Arsip Kanopi yang tersimpan.
 - Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
 - Dua jamur pantul interaktif di jalur hutan, memakai frame jamur dari atlas source proyek untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
+- Koridor angin di jalur kanopi memberi dorongan samping yang berubah secara periodik saat Arven melompat, sehingga lintasan udara perlu dikendalikan.
 
 ## Kontrol
 
