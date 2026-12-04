@@ -32,5 +32,14 @@ assert "func collect_fragment(fragment_id: int) -> void:" in save
 assert "if fragment_id < 0 or has_fragment(fragment_id):" in save
 assert "checkpoint = float(save_manager.data.get(\"checkpoint_x\", 90.0))" in game
 assert "player.position = Vector2(checkpoint, 170.0)" in game
+assert '"root_gate_open": false' in save
+assert "func is_root_gate_open() -> bool:" in save
+assert "func unlock_root_gate() -> bool:" in save
+assert "if is_root_gate_open():" in save
+assert "save_manager.is_root_gate_open()" in game
+assert "func _build_root_gate() -> void:" in game
+assert "func _activate_root_switch() -> void:" in game
+assert "root_gate_collision.set_deferred(\"disabled\", true)" in game
+assert "interact_control.visible = not root_gate_open" in game
 
-print("PASS: persistent landmarks, fragments, forward-only checkpoint restore, HUD count, and source-atlas forest props")
+print("PASS: persistent exploration, checkpoint restore, and interactive root gate puzzle")
