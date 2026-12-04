@@ -658,11 +658,20 @@ func _draw_ground() -> void:
 	for platform in [[380.0, 190.0, 130.0], [620.0, 158.0, 110.0], [950.0, 184.0, 170.0], [1240.0, 150.0, 120.0], [1570.0, 182.0, 180.0], [1860.0, 150.0, 140.0]]:
 		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 14), Color("#493a39"))
 		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 4), Color("#b18b5b"))
+	var flicker_clock := float(Time.get_ticks_msec()) * 0.012
 	for x in [330.0, 760.0, 1170.0, 1510.0, 1930.0]:
 		draw_rect(Rect2(x, 166, 5, 63), Color("#5d483b"))
 		draw_rect(Rect2(x - 7, 160, 19, 7), Color("#9a784c"))
-		draw_rect(Rect2(x - 3, 143, 11, 17), Color("#e4b85f"))
-		draw_rect(Rect2(x, 146, 5, 11), Color("#fff0b2"))
+		var flicker := sin(flicker_clock + x * 0.07)
+		var flame_height := 14.0 + flicker * 2.2
+		draw_circle(Vector2(x + 2.5, 151.0), 8.0 + flicker * 1.1, Color(1.0, 0.62, 0.24, 0.10))
+		var flame := PackedVector2Array([
+			Vector2(x - 3.0, 160.0), Vector2(x - 4.0 + flicker, 160.0 - flame_height * 0.55),
+			Vector2(x + 1.0, 160.0 - flame_height), Vector2(x + 6.0 - flicker, 160.0 - flame_height * 0.48),
+			Vector2(x + 7.0, 160.0)
+		])
+		draw_colored_polygon(flame, Color("#e4a94f"))
+		draw_circle(Vector2(x + 2.0, 154.0 - flicker * 0.35), 2.6, Color("#fff0b2"))
 
 
 func _draw_collectibles() -> void:
