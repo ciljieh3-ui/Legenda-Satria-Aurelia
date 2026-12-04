@@ -22,7 +22,10 @@ assert "func _route_obstacles() -> Array:" in game
 assert "for obstacle in _route_obstacles():" in game
 assert "[755.0, 174.0, 42.0, 56.0]" in game
 assert "[1980.0, 176.0, 46.0, 54.0]" in game
-assert 'draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)' in game
+assert 'var city_region := Rect2(0.0, 0.0, 1260.0, 230.0)' in game
+assert 'draw_texture_rect_region(AURELIA_ENVIRONMENT, city_region, city_region, false)' in game
+assert 'draw_texture_rect_region(AURELIA_FOREGROUND, city_region, city_region, false)' in game
+assert 'Rect2(1260, GROUND_Y, WORLD_WIDTH - 1260, 40)' in game
 assert 'hero_sprite.name = "Sprite2D"' in game
 assert 'sprite.name = "Sprite2D"' in game
 assert '_draw_city()' in game
@@ -93,15 +96,19 @@ assert 'preload("res://scripts/living_forest.gd")' in game
 assert "living_forest.set_script(LIVING_FOREST_SCRIPT)" in game
 living_forest = (ROOT / "scripts/living_forest.gd").read_text(encoding="utf-8")
 for contract in (
-    "func _build_forest_layers()", "func _build_understory()",
-    "func _build_ambient_life()", "Sprite2D.new()", "Polygon2D.new()",
-    "MIDGROUND", "CANOPY", "FOREGROUND", "PROPS",
+    "func _build_forest_layers()", "func _build_ambient_life()",
+    "Sprite2D.new()", "Polygon2D.new()",
+    "MIDGROUND", "CANOPY", "FOREGROUND",
+    "Vector2(x, -8.0)", "Color(\"#b5c5a7\")",
     "fly.position = origin + Vector2", "sprite.rotation = sin",
 ):
     assert contract in living_forest, f"Missing living forest scene contract: {contract}"
 
-assert "FOREST_ENVIRONMENT" in living_forest
-assert "FOREST_FOREGROUND" in living_forest
+assert "FOREST_ENVIRONMENT" not in living_forest
+assert "FOREST_FOREGROUND" not in living_forest
+assert "PROPS" not in living_forest
+assert "Vector2(1260.0, -8.0)" in living_forest
+assert "Vector2(1772.0, -8.0)" in living_forest
 for contract in (
     "func _build_stream()", "func _build_mist()", "Line2D.new()",
     "water.z_index = 4", "ripple.z_index = 5",
