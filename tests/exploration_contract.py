@@ -20,7 +20,7 @@ assert "progression.grant_experience(18)" in game
 assert "_count_discovered_landmarks()" in game
 assert '"SEGEL %d/8  ·  TEMUAN %d/3"' in game
 assert "func _draw_landmark_signals() -> void:" in game
-assert "FOREST_PROPS = preload(\"res://assets/goblin_forest_props.svg\")" in forest
+assert "const FOREST_PROPS := preload(\"res://assets/goblin_forest_props.svg\")" in forest
 assert "func _build_forest_props() -> void:" in forest
 assert "AtlasTexture.new()" in forest
 assert "atlas_texture.region = prop[\"region\"]" in forest
