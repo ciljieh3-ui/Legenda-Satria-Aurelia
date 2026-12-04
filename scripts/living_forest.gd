@@ -4,6 +4,7 @@ extends Node2D
 const MIDGROUND := preload("res://assets/source/karsiori/woods_background_layer_1.png")
 const CANOPY := preload("res://assets/source/karsiori/woods_background_layer_3.png")
 const FOREGROUND := preload("res://assets/source/karsiori/woods_foreground_layer_6.png")
+const FOREST_PROPS := preload("res://assets/goblin_forest_props.svg")
 
 var elapsed := 0.0
 var fireflies: Array[Polygon2D] = []
@@ -12,6 +13,7 @@ var mist_bands: Array[Polygon2D] = []
 
 func _ready() -> void:
 	_build_forest_layers()
+	_build_forest_props()
 	_build_mist()
 	_build_ambient_life()
 
@@ -95,3 +97,26 @@ func _build_ambient_life() -> void:
 		mote.set_meta("phase", phase)
 		add_child(mote)
 		motes.append(mote)
+
+
+func _build_forest_props() -> void:
+	var props := [
+		{"region": Rect2(0, 0, 40, 56), "position": Vector2(1300, 174), "depth": -1},
+		{"region": Rect2(48, 0, 40, 56), "position": Vector2(1580, 174), "depth": -1},
+		{"region": Rect2(96, 0, 32, 52), "position": Vector2(1400, 178), "depth": 1},
+		{"region": Rect2(144, 0, 32, 52), "position": Vector2(1450, 178), "depth": 1},
+		{"region": Rect2(192, 0, 40, 52), "position": Vector2(1640, 178), "depth": -1},
+		{"region": Rect2(128, 64, 40, 64), "position": Vector2(1870, 166), "depth": -1},
+		{"region": Rect2(192, 64, 40, 64), "position": Vector2(2090, 166), "depth": -1}
+	]
+	for prop in props:
+		var atlas_texture := AtlasTexture.new()
+		atlas_texture.atlas = FOREST_PROPS
+		atlas_texture.region = prop["region"]
+		var sprite := Sprite2D.new()
+		sprite.texture = atlas_texture
+		sprite.centered = false
+		sprite.position = prop["position"]
+		sprite.z_index = int(prop["depth"])
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(sprite)
