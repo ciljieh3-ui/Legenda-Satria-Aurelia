@@ -31,6 +31,7 @@ var state_time := 0.0
 var attack_cooldown := 0.0
 var hit_flash := 0.0
 var patrol_half_width := 52.0
+var visual_scale := Vector2.ONE
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -115,16 +116,49 @@ func _update_visual() -> void:
 		direction = signf(velocity.x)
 	sprite.flip_h = direction < 0.0
 	var moving := absf(velocity.x) > 5.0
-	var frame := int(animation_clock * (8.0 if moving else 2.5)) % 2
+	var phase := animation_clock * (9.0 if creature_kind == "slime" else 7.0)
+	var gait := sin(phase)
+	var squash := Vector2.ONE
+	var offset_y := 0.0
+	var tilt := 0.0
+
 	match creature_kind:
 		"slime":
-			sprite.texture = SLIME_MOVE_TEXTURE if moving and frame == 1 else SLIME_BASE_TEXTURE
+			sprite.texture = SLIME_MOVE_TEXTURE if moving and int(animation_clock * 8.0) % 2 == 1 else SLIME_BASE_TEXTURE
+			if state == BrainState.WINDUP:
+				squash = Vector2(1.16, 0.78)
+			elif state == BrainState.RECOVER or state == BrainState.STAGGER:
+				squash = Vector2(1.12, 0.88)
+			elif moving:
+				squash = Vector2(1.0 + absf(gait) * 0.10, 1.0 - absf(gait) * 0.13)
+				offset_y = -absf(gait) * 2.0
+			else:
+				squash = Vector2(1.0 + sin(phase * 0.45) * 0.035, 1.0 - sin(phase * 0.45) * 0.035)
 		"goblin":
-			sprite.texture = GOBLIN_MOVE_TEXTURE if moving and frame == 1 else GOBLIN_BASE_TEXTURE
+			sprite.texture = GOBLIN_MOVE_TEXTURE if moving and int(animation_clock * 8.0) % 2 == 1 else GOBLIN_BASE_TEXTURE
+			if state == BrainState.WINDUP:
+				squash = Vector2(1.06, 0.92)
+				offset_y = 2.0
+				tilt = -0.07 * direction
+			elif moving:
+				offset_y = -absf(gait) * 1.3
+				tilt = gait * 0.035 * direction
+				squash = Vector2(1.0 + absf(gait) * 0.025, 1.0 - absf(gait) * 0.025)
+			elif state == BrainState.STAGGER:
+				tilt = -0.12 * direction
 		"boss":
-			sprite.texture = GORGUL_MOVE_TEXTURE if state == BrainState.WINDUP or (moving and frame == 1) else GORGUL_BASE_TEXTURE
-	var bob := sin(animation_clock * (8.0 if is_boss else 10.0))
-	sprite.scale = Vector2(1.0 + absf(bob) * 0.035, 1.0 - absf(bob) * 0.045)
+			sprite.texture = GORGUL_MOVE_TEXTURE if state == BrainState.WINDUP or (moving and int(animation_clock * 7.0) % 2 == 1) else GORGUL_BASE_TEXTURE
+			if state == BrainState.WINDUP:
+				squash = Vector2(1.10, 0.88)
+				offset_y = 2.0
+				tilt = -0.045 * direction
+			elif moving:
+				squash = Vector2(1.0 + absf(gait) * 0.035, 1.0 - absf(gait) * 0.045)
+				offset_y = -absf(gait) * 1.2
+
+	sprite.position.y = offset_y
+	sprite.scale = squash
+	sprite.rotation = tilt
 	sprite.modulate = Color("#ffb5a5") if hit_flash > 0.0 else Color.WHITE
 
 func receive_hit(amount: int) -> void:
