@@ -7,6 +7,11 @@ project = (ROOT / "project.godot").read_text(encoding="utf-8")
 scene = (ROOT / "scenes/main.tscn").read_text(encoding="utf-8")
 game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
 backdrop = (ROOT / "scripts/parallax_backdrop.gd").read_text(encoding="utf-8")
+assert 'func _draw_window(' in game
+assert 'func _draw_masonry_seams(' in game
+assert 'func _draw_banner(' in game
+assert '_draw_masonry_seams(x + 7.0' in game
+assert '_draw_banner(1164.0' in game
 
 assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
