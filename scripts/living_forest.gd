@@ -9,11 +9,9 @@ var elapsed := 0.0
 var fireflies: Array[Polygon2D] = []
 var motes: Array[Polygon2D] = []
 var mist_bands: Array[Polygon2D] = []
-var stream_ripples: Array[Line2D] = []
 
 func _ready() -> void:
 	_build_forest_layers()
-	_build_stream()
 	_build_mist()
 	_build_ambient_life()
 
@@ -24,8 +22,7 @@ func _process(delta: float) -> void:
 		var origin: Vector2 = fly.get_meta("origin")
 		var phase: float = fly.get_meta("phase")
 		fly.position = origin + Vector2(sin(elapsed * 0.9 + phase) * 9.0, cos(elapsed * 1.3 + phase) * 5.0)
-		var pulse := 0.35 + (sin(elapsed * 2.4 + phase) + 1.0) * 0.3
-		fly.modulate.a = pulse
+		fly.modulate.a = 0.35 + (sin(elapsed * 2.4 + phase) + 1.0) * 0.3
 	for index in range(motes.size()):
 		var mote := motes[index]
 		var origin: Vector2 = mote.get_meta("origin")
@@ -37,16 +34,13 @@ func _process(delta: float) -> void:
 		var phase: float = mist.get_meta("phase")
 		mist.position = origin + Vector2(sin(elapsed * 0.12 + phase) * 26.0, sin(elapsed * 0.2 + phase) * 2.0)
 		mist.modulate.a = 0.12 + (sin(elapsed * 0.16 + phase) + 1.0) * 0.07
-	for index in range(stream_ripples.size()):
-		var ripple := stream_ripples[index]
-		var origin: Vector2 = ripple.get_meta("origin")
-		ripple.position = origin + Vector2(sin(elapsed * 1.8 + float(index)) * 5.0, sin(elapsed * 2.6 + float(index)) * 1.2)
 
 func _build_forest_layers() -> void:
+	# Three licensed source layers create depth without generated or primitive tree silhouettes.
 	for x in [1260.0, 1772.0]:
-		_add_layer(MIDGROUND, Vector2(x, -8.0), -5, Color("#b5c5a7"))
-		_add_layer(CANOPY, Vector2(x, -8.0), -4, Color("#c4d0b4"))
-		_add_layer(FOREGROUND, Vector2(x, -8.0), 2, Color("#d7dfc1"))
+		_add_layer(MIDGROUND, Vector2(x, -8.0), -5, Color("#78916b"))
+		_add_layer(CANOPY, Vector2(x, -8.0), -4, Color("#405b48"))
+		_add_layer(FOREGROUND, Vector2(x, -8.0), 2, Color("#20372e", 0.88))
 
 func _add_layer(texture: Texture2D, at: Vector2, depth: int, tint: Color) -> Sprite2D:
 	var layer := Sprite2D.new()
@@ -58,27 +52,6 @@ func _add_layer(texture: Texture2D, at: Vector2, depth: int, tint: Color) -> Spr
 	layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(layer)
 	return layer
-
-func _build_stream() -> void:
-	var water := Polygon2D.new()
-	water.polygon = PackedVector2Array([
-		Vector2(1665, 222), Vector2(1710, 214), Vector2(1760, 220),
-		Vector2(1810, 213), Vector2(1865, 222), Vector2(1920, 216),
-		Vector2(1970, 224), Vector2(1970, 239), Vector2(1665, 239)
-	])
-	water.color = Color("#477f83", 0.88)
-	water.z_index = 4
-	add_child(water)
-	for index in range(4):
-		var ripple := Line2D.new()
-		ripple.width = 1.4
-		ripple.default_color = Color("#a8d6bd", 0.72)
-		ripple.points = PackedVector2Array([Vector2(0, 0), Vector2(18, -1), Vector2(36, 0)])
-		ripple.position = Vector2(1680 + index * 68, 222 + (index % 2) * 6)
-		ripple.set_meta("origin", ripple.position)
-		ripple.z_index = 5
-		add_child(ripple)
-		stream_ripples.append(ripple)
 
 func _build_mist() -> void:
 	for index in range(5):
