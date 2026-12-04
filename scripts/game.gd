@@ -125,7 +125,7 @@ func _build_world() -> void:
 
 	var living_forest := Node2D.new()
 	living_forest.set_script(LIVING_FOREST_SCRIPT)
-	living_forest.z_index = -1
+	living_forest.z_index = 0
 	add_child(living_forest)
 
 	var parallax_backdrop := Node2D.new()
