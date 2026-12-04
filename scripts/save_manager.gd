@@ -35,10 +35,28 @@ func load_save() -> void:
 			data[key] = parsed[key]
 	if not data["fragments"] is Array:
 		data["fragments"] = []
+	else:
+		var valid_fragments: Array[int] = []
+		for fragment_id in data["fragments"]:
+			if typeof(fragment_id) == TYPE_INT and fragment_id >= 0 and fragment_id not in valid_fragments:
+				valid_fragments.append(fragment_id)
+		valid_fragments.sort()
+		data["fragments"] = valid_fragments
 	if not data["discoveries"] is Array:
 		data["discoveries"] = []
+	else:
+		var valid_discoveries: Array[String] = []
+		for discovery_id in data["discoveries"]:
+			if typeof(discovery_id) == TYPE_STRING and not discovery_id.is_empty() and discovery_id not in valid_discoveries:
+				valid_discoveries.append(discovery_id)
+		valid_discoveries.sort()
+		data["discoveries"] = valid_discoveries
 	if not data["cleared"] is Dictionary:
 		data["cleared"] = {}
+	if not data["letters"] is Array:
+		data["letters"] = []
+	if not data["progression"] is Dictionary:
+		data["progression"] = {"level": 1, "experience": 0}
 	data["checkpoint_x"] = clampf(float(data.get("checkpoint_x", 90.0)), 90.0, 2200.0)
 	data["coins"] = maxi(0, int(data.get("coins", 0)))
 
