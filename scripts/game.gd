@@ -783,7 +783,7 @@ func _complete_episode() -> void:
 			enemy.set_physics_process(false)
 	save_manager.save_coins(coins)
 	save_manager.clear_episode(1, 1)
-	results.get_node("VBoxContainer/Summary").text = "Arven melewati gerbang luar. Koin: %d · Fragmen: %d/8.\nJalan menuju Hutan Goblin terbuka." % [coins, fragments_collected]
+	results.get_node("VBoxContainer/Summary").text = "Arven melewati gerbang luar. Koin: %d · Fragmen: %d/9.\nJalan menuju Hutan Goblin terbuka." % [coins, fragments_collected]
 	results.visible = true
 	_set_gameplay_controls(false)
 
