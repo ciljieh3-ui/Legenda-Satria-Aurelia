@@ -55,6 +55,7 @@ var interact_control: Button
 var root_gate_body: StaticBody2D
 var root_gate_collision: CollisionShape2D
 var root_gate_visual: Sprite2D
+var root_switch_visual: Sprite2D
 var root_switch_position := Vector2(1780.0, 170.0)
 var root_gate_open := false
 
@@ -179,17 +180,17 @@ func _build_root_gate() -> void:
 	root_gate_visual.z_index = 1
 	add_child(root_gate_visual)
 
-	var switch_visual := Sprite2D.new()
+	root_switch_visual = Sprite2D.new()
 	var switch_texture := AtlasTexture.new()
 	switch_texture.atlas = load("res://assets/goblin_forest_props.svg")
 	switch_texture.region = Rect2(192.0, 0.0, 40.0, 52.0)
-	switch_visual.texture = switch_texture
-	switch_visual.position = root_switch_position
-	switch_visual.scale = Vector2(1.25, 1.25)
-	switch_visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	switch_visual.z_index = 1
-	switch_visual.visible = not root_gate_open
-	add_child(switch_visual)
+	root_switch_visual.texture = switch_texture
+	root_switch_visual.position = root_switch_position
+	root_switch_visual.scale = Vector2(1.25, 1.25)
+	root_switch_visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	root_switch_visual.z_index = 1
+	root_switch_visual.visible = not root_gate_open
+	add_child(root_switch_visual)
 
 func _activate_root_switch() -> void:
 	if game_state != "playing" or root_gate_open:
@@ -200,12 +201,14 @@ func _activate_root_switch() -> void:
 		return
 	root_gate_open = true
 	root_gate_collision.set_deferred("disabled", true)
-	root_gate_visual.visible = false
-	for child in get_children():
-		if child is Sprite2D and child.texture is AtlasTexture:
-			var atlas := child.texture as AtlasTexture
-			if atlas.region == Rect2(96.0, 0.0, 32.0, 52.0):
-				child.visible = false
+	var opening := create_tween()
+	opening.set_parallel(true)
+	opening.tween_property(root_gate_visual, "position:y", root_gate_visual.position.y - 150.0, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	opening.tween_property(root_gate_visual, "modulate:a", 0.0, 0.7)
+	opening.chain().tween_callback(func():
+		root_gate_visual.visible = false
+		root_switch_visual.visible = false
+	)
 	progression.grant_experience(30)
 	_save_progression()
 	level_notice = "MEKANISME AKAR TERBUKA  ·  JALAN MENUJU GERBANG TERBUKA"
