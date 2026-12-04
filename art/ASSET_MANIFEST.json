@@ -95,6 +95,14 @@
       "source": "Original project code authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
       "status": "implemented; Godot runtime visual review pending"
+    },
+    {
+      "path": "scripts/game.gd",
+      "role": "three decorative unarmed civilian silhouettes for the opening city route",
+      "format": "Godot GDScript pixel geometry",
+      "source": "Original project code authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "implemented; Godot runtime visual review pending"
     }
   ],
   "external_candidates": [
