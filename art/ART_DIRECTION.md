@@ -64,3 +64,8 @@ The opening Aurelia route now has a dedicated camera-following backdrop layer. M
 ## Architecture detail pass
 
 The Aurelia city facade pass adds restrained stone jointing, framed amber windows, tower crenellations, and a small number of heraldic banners. Detail density stays concentrated on readable landmarks; the existing collision and traversal geometry is unchanged. This is authored in-engine pixel geometry and still requires Godot runtime review at native viewport size.
+
+
+## Street population pass
+
+Three distinct unarmed civilian silhouettes now occupy selected points along the opening city route. Their scale, robe palette, headwear, and shadow are intentionally varied to make the city feel inhabited without competing with Arven or changing collision/gameplay behavior. The silhouettes are authored project geometry and require a native-size Godot visual review.
