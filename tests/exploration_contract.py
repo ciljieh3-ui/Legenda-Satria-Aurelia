@@ -42,4 +42,11 @@ assert "func _activate_root_switch() -> void:" in game
 assert "root_gate_collision.set_deferred(\"disabled\", true)" in game
 assert "interact_control.visible = not root_gate_open" in game
 
-print("PASS: persistent exploration, checkpoint restore, and interactive root gate puzzle")
+print("PASS: persistent exploration, checkpoint restore, and animated root gate puzzle")
+
+assert "var root_switch_visual: Sprite2D" in game
+assert "root_switch_visual.texture = switch_texture" in game
+assert "root_switch_visual.visible = false" in game
+assert 'opening.tween_property(root_gate_visual, "position:y"' in game
+assert 'opening.tween_property(root_gate_visual, "modulate:a"' in game
+assert "Rect2(96.0, 0.0, 32.0, 52.0)" not in game
