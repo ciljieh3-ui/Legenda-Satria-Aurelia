@@ -106,3 +106,9 @@ assert "[1075.0, 112.0, 72.0]" in game
 assert "[1180.0, 142.0, 70.0]" in game
 assert "[1260.0, 126.0, 58.0]" in game
 assert "draw_colored_polygon(PackedVector2Array([" in game
+
+assert "_draw_canopy_wind()" in game
+assert "func _draw_canopy_wind() -> void:" in game
+assert "for index in range(8):" in game
+assert "fposmod(clock * (52.0 + float(index % 3) * 13.0)" in game
+assert "draw_colored_polygon(leaf" in game
