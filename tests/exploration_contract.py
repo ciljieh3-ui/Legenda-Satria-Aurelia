@@ -47,7 +47,7 @@ assert "root_switch_visual.texture = switch_texture" in game
 assert "root_switch_visual.visible = false" in game
 assert 'opening.tween_property(root_gate_visual, "position:y"' in game
 assert 'opening.tween_property(root_gate_visual, "modulate:a"' in game
-assert "Rect2(96.0, 0.0, 32.0, 52.0)" not in game
+assert "switch_texture.region = Rect2(192.0, 0.0, 40.0, 52.0)" in game
 
 
 
@@ -62,6 +62,7 @@ assert "[1565.0, 160.0, 60.0]" in game
 assert "[1605.0, 130.0, 58.0]" in game
 assert "[1650.0, 108.0, 92.0]" in game
 
+assert "_build_spring_mushrooms()" in game
 assert "func _build_spring_mushrooms() -> void:" in game
 assert 'texture.atlas = load("res://assets/goblin_forest_props.svg")' in game
 assert "Rect2(96.0, 0.0, 32.0, 52.0)" in game
@@ -70,4 +71,4 @@ assert "func _on_spring_mushroom_body_entered(body: Node2D) -> void:" in game
 assert "player.velocity.y = -390.0" in game
 assert "bounce_zone.body_entered.connect(_on_spring_mushroom_body_entered)" in game
 
-print("PASS: persistent exploration, checkpoint restore, root gate, and secret canopy route and source-atlas spring mushrooms")
+print("PASS: persistent exploration, checkpoint restore, root gate, canopy route, and source-atlas spring mushrooms")
