@@ -112,3 +112,9 @@ assert "func _draw_canopy_wind() -> void:" in game
 assert "for index in range(8):" in game
 assert "fposmod(clock * (52.0 + float(index % 3) * 13.0)" in game
 assert "draw_colored_polygon(leaf" in game
+
+assert "var swaying_trees: Array[Node2D] = []" in forest
+assert "for index in range(swaying_trees.size()):" in forest
+assert 'tree.rotation = breeze * amplitude' in forest
+assert '"sway": true' in forest
+assert "pivot.add_child(sprite)" in forest
