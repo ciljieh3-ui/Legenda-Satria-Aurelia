@@ -99,3 +99,12 @@ for contract in (
     "fly.position = origin + Vector2", "sprite.rotation = sin",
 ):
     assert contract in living_forest, f"Missing living forest scene contract: {contract}"
+
+assert "FOREST_ENVIRONMENT" in living_forest
+assert "FOREST_FOREGROUND" in living_forest
+for contract in (
+    "func _build_stream()", "func _build_mist()", "Line2D.new()",
+    "Polygon2D.new()", "stream_ripples.append(ripple)",
+    "mist_bands.append(mist)", "canopy.rotation = sin",
+):
+    assert contract in living_forest, f"Missing forest environment contract: {contract}"
