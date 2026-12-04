@@ -4,9 +4,6 @@ extends Node2D
 const MIDGROUND := preload("res://assets/source/karsiori/woods_background_layer_1.png")
 const CANOPY := preload("res://assets/source/karsiori/woods_background_layer_3.png")
 const FOREGROUND := preload("res://assets/source/karsiori/woods_foreground_layer_6.png")
-const PROPS := preload("res://assets/goblin_forest_props.svg")
-const FOREST_ENVIRONMENT := preload("res://assets/goblin_forest_environment.svg")
-const FOREST_FOREGROUND := preload("res://assets/goblin_forest_foreground.svg")
 
 var elapsed := 0.0
 var foliage: Array[Sprite2D] = []
@@ -18,7 +15,6 @@ var canopy_sprites: Array[Sprite2D] = []
 
 func _ready() -> void:
 	_build_forest_layers()
-	_build_understory()
 	_build_stream()
 	_build_mist()
 	_build_ambient_life()
@@ -55,27 +51,10 @@ func _process(delta: float) -> void:
 		ripple.position = origin + Vector2(sin(elapsed * 1.8 + float(index)) * 5.0, sin(elapsed * 2.6 + float(index)) * 1.2)
 
 func _build_forest_layers() -> void:
-	_add_region_layer(FOREST_ENVIRONMENT, Rect2(1260, 0, 1020, 270), Vector2(1260, 0), -5, Color.WHITE)
-	_add_region_layer(FOREST_FOREGROUND, Rect2(1260, 0, 1020, 270), Vector2(1260, 0), 3, Color.WHITE)
-	for x in [1390.0, 1902.0]:
-		_add_layer(MIDGROUND, Vector2(x, -8.0), -4, Color("#78938a"))
-		_add_layer(CANOPY, Vector2(x, -8.0), -3, Color("#82968a"))
-	for x in [1450.0, 1962.0]:
-		var canopy := _add_layer(FOREGROUND, Vector2(x, -8.0), -1, Color("#a2a18a"))
-		canopy_sprites.append(canopy)
-
-func _add_region_layer(texture: Texture2D, region: Rect2, at: Vector2, depth: int, tint: Color) -> Sprite2D:
-	var layer := Sprite2D.new()
-	layer.texture = texture
-	layer.region_enabled = true
-	layer.region_rect = region
-	layer.centered = false
-	layer.position = at
-	layer.z_index = depth
-	layer.modulate = tint
-	layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(layer)
-	return layer
+	for x in [1260.0, 1772.0]:
+		_add_layer(MIDGROUND, Vector2(x, -8.0), -5, Color("#b5c5a7"))
+		_add_layer(CANOPY, Vector2(x, -8.0), -4, Color("#c4d0b4"))
+		_add_layer(FOREGROUND, Vector2(x, -8.0), 2, Color("#d7dfc1"))
 
 func _add_layer(texture: Texture2D, at: Vector2, depth: int, tint: Color) -> Sprite2D:
 	var layer := Sprite2D.new()
@@ -87,45 +66,6 @@ func _add_layer(texture: Texture2D, at: Vector2, depth: int, tint: Color) -> Spr
 	layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(layer)
 	return layer
-
-func _build_understory() -> void:
-	var shrub_regions := [
-		Rect2(0, 0, 48, 64), Rect2(48, 0, 48, 64),
-		Rect2(192, 0, 48, 64), Rect2(0, 64, 64, 64)
-	]
-	var shrub_positions := [
-		Vector2(1510, 190), Vector2(1625, 198), Vector2(1770, 194),
-		Vector2(1870, 201), Vector2(2050, 192), Vector2(2180, 198)
-	]
-	for index in range(shrub_positions.size()):
-		var shrub := _atlas_sprite(shrub_regions[index % shrub_regions.size()], shrub_positions[index], 2)
-		shrub.scale = Vector2(1.25, 1.25)
-		foliage.append(shrub)
-	var detail_regions := [
-		Rect2(96, 0, 48, 64), Rect2(144, 0, 48, 64),
-		Rect2(64, 64, 64, 64), Rect2(128, 64, 64, 64),
-		Rect2(192, 64, 64, 64)
-	]
-	var detail_positions := [
-		Vector2(1570, 205), Vector2(1695, 207), Vector2(1815, 207),
-		Vector2(1995, 207), Vector2(2125, 206)
-	]
-	for index in range(detail_positions.size()):
-		var detail := _atlas_sprite(detail_regions[index], detail_positions[index], 2)
-		detail.scale = Vector2(1.1, 1.1)
-
-func _atlas_sprite(region: Rect2, at: Vector2, depth: int) -> Sprite2D:
-	var sprite := Sprite2D.new()
-	sprite.texture = PROPS
-	sprite.region_enabled = true
-	sprite.region_rect = region
-	sprite.centered = false
-	sprite.position = at
-	sprite.z_index = depth
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(sprite)
-	return sprite
-
 
 func _build_stream() -> void:
 	var water := Polygon2D.new()
@@ -147,10 +87,6 @@ func _build_stream() -> void:
 		ripple.z_index = 5
 		add_child(ripple)
 		stream_ripples.append(ripple)
-	for index in range(5):
-		var stone := _atlas_sprite(Rect2(64, 64, 64, 64), Vector2(1685 + index * 57, 207 + (index % 2) * 5), 6)
-		stone.scale = Vector2(0.55, 0.35)
-		stone.modulate = Color("#a3a08a")
 
 func _build_mist() -> void:
 	for index in range(5):
