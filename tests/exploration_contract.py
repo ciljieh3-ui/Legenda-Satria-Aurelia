@@ -126,3 +126,10 @@ assert "canopy_wind_strength = sin(gust_phase) * 42.0" in game
 assert "player.environmental_wind.x = canopy_wind_strength" in game
 assert "var direction := signf(canopy_wind_strength)" in game
 assert "end_x + direction * 6.0" in game
+
+assert "var living_forest: Node2D" in game
+assert 'living_forest.set("wind_strength", canopy_wind_strength)' in game
+assert "var wind_strength := 0.0" in forest
+assert "wind_strength * 0.12" in forest
+assert "wind_strength * 0.2" in forest
+assert "wind_strength / 42.0 * 0.42" in forest
