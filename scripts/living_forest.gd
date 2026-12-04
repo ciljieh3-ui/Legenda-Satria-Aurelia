@@ -51,7 +51,8 @@ func _process(delta: float) -> void:
 		mist.modulate.a = 0.12 + (sin(elapsed * 0.16 + phase) + 1.0) * 0.07
 	for index in range(stream_ripples.size()):
 		var ripple := stream_ripples[index]
-		ripple.position.x = fposmod(elapsed * (12.0 + float(index) * 2.0), 42.0) - 21.0
+		var origin: Vector2 = ripple.get_meta("origin")
+		ripple.position = origin + Vector2(sin(elapsed * 1.8 + float(index)) * 5.0, sin(elapsed * 2.6 + float(index)) * 1.2)
 
 func _build_forest_layers() -> void:
 	_add_region_layer(FOREST_ENVIRONMENT, Rect2(1260, 0, 1020, 270), Vector2(1260, 0), -5, Color.WHITE)
@@ -142,6 +143,7 @@ func _build_stream() -> void:
 		ripple.default_color = Color("#a8d6bd", 0.72)
 		ripple.points = PackedVector2Array([Vector2(0, 0), Vector2(18, -1), Vector2(36, 0)])
 		ripple.position = Vector2(1680 + index * 68, 222 + (index % 2) * 6)
+		ripple.set_meta("origin", ripple.position)
 		ripple.z_index = 0
 		add_child(ripple)
 		stream_ripples.append(ripple)
