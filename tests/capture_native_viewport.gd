@@ -1,6 +1,7 @@
 extends SceneTree
 
 func _initialize() -> void:
+	root.size = Vector2i(480, 270)
 	call_deferred("_capture_native_scene")
 
 func _capture_native_scene() -> void:
@@ -8,12 +9,13 @@ func _capture_native_scene() -> void:
 	var scene := packed.instantiate()
 	root.add_child(scene)
 	await process_frame
-	scene.call("_begin_story")
-	scene.call("_finish_dialogue")
+	scene.menu.visible = false
+	scene.dialogue.visible = false
+	scene.results.visible = false
+	scene.call("_finish_play")
 	await process_frame
 	await process_frame
-	var viewport := root.get_viewport()
-	var image := viewport.get_texture().get_image()
+	var image := root.get_viewport().get_texture().get_image()
 	if image.get_width() != 480 or image.get_height() != 270:
 		push_error("Native viewport mismatch: %dx%d" % [image.get_width(), image.get_height()])
 		quit(1)

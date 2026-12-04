@@ -145,6 +145,7 @@ func _spawn_enemy(x: float, is_slime: bool, is_boss: bool = false) -> void:
 		enemy.speed = 42.0
 		region_boss = enemy
 	var sprite := Sprite2D.new()
+	sprite.name = "Sprite2D"
 	sprite.texture = load("res://assets/gorgul.svg") if is_boss else load("res://assets/slime.svg" if is_slime else "res://assets/goblin.svg")
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	enemy.add_child(sprite)
