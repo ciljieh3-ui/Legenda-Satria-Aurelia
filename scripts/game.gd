@@ -56,6 +56,7 @@ var root_gate_body: StaticBody2D
 var root_gate_collision: CollisionShape2D
 var root_gate_visual: Sprite2D
 var root_switch_visual: Sprite2D
+var secret_altar_visual: Sprite2D
 var root_switch_position := Vector2(1780.0, 170.0)
 var root_gate_open := false
 
@@ -101,12 +102,14 @@ func _build_world() -> void:
 		{"id": 4, "x": 1100.0, "y": 202.0, "taken": save_manager.has_fragment(4)},
 		{"id": 5, "x": 1280.0, "y": 118.0, "taken": save_manager.has_fragment(5)},
 		{"id": 6, "x": 1650.0, "y": 202.0, "taken": save_manager.has_fragment(6)},
-		{"id": 7, "x": 1900.0, "y": 118.0, "taken": save_manager.has_fragment(7)}
+		{"id": 7, "x": 1900.0, "y": 118.0, "taken": save_manager.has_fragment(7)},
+		{"id": 8, "x": 1650.0, "y": 82.0, "taken": save_manager.has_fragment(8)}
 	]
 	fragments_collected = _count_collected_fragments()
 	landmarks = [
 		{"id": "old_root_gate", "x": 1390.0, "y": 204.0, "title": "Gerbang Akar Tua", "discovered": save_manager.has_discovery("old_root_gate")},
 		{"id": "moss_archive", "x": 1740.0, "y": 204.0, "title": "Arsip Lumut", "discovered": save_manager.has_discovery("moss_archive")},
+		{"id": "canopy_archive", "x": 1650.0, "y": 106.0, "title": "Arsip Kanopi", "discovered": save_manager.has_discovery("canopy_archive")},
 		{"id": "moonwell", "x": 2110.0, "y": 204.0, "title": "Sumur Bulan", "discovered": save_manager.has_discovery("moonwell")}
 	]
 
@@ -144,6 +147,7 @@ func _build_world() -> void:
 	living_forest.z_index = 0
 	add_child(living_forest)
 	_build_root_gate()
+	_build_secret_canopy_route()
 
 	var parallax_backdrop := Node2D.new()
 	parallax_backdrop.set_script(BACKDROP_SCRIPT)
@@ -216,6 +220,20 @@ func _activate_root_switch() -> void:
 	if is_instance_valid(interact_control):
 		interact_control.visible = false
 	_refresh_hud()
+
+func _build_secret_canopy_route() -> void:
+	var altar_texture := AtlasTexture.new()
+	altar_texture.atlas = load("res://assets/goblin_forest_props.svg")
+	altar_texture.region = Rect2(64.0, 64.0, 48.0, 48.0)
+	secret_altar_visual = Sprite2D.new()
+	secret_altar_visual.name = "CanopyArchiveAltar"
+	secret_altar_visual.texture = altar_texture
+	secret_altar_visual.position = Vector2(1650.0, 90.0)
+	secret_altar_visual.scale = Vector2(1.15, 1.15)
+	secret_altar_visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	secret_altar_visual.z_index = 1
+	secret_altar_visual.visible = not save_manager.has_discovery("canopy_archive")
+	add_child(secret_altar_visual)
 
 func _route_platforms() -> Array:
 	return [
@@ -701,7 +719,7 @@ func _refresh_hud() -> void:
 		return
 	hud.text = "ARVEN  ·  BAB I / EP 01     ◈ %d" % coins
 	health_hud.text = "HP  %d / %d" % [player.health, player.max_health]
-	objective_hud.text = "SEGEL %d/8  ·  TEMUAN %d/3" % [fragments_collected, _count_discovered_landmarks()]
+	objective_hud.text = "SEGEL %d/9  ·  TEMUAN %d/4" % [fragments_collected, _count_discovered_landmarks()]
 	if level_notice_time > 0.0:
 		progress_hud.text = level_notice
 	else:
@@ -735,6 +753,8 @@ func _physics_process(_delta: float) -> void:
 		if not bool(landmark["discovered"]) and player.global_position.distance_to(Vector2(float(landmark["x"]), float(landmark["y"]))) < 34.0:
 			landmark["discovered"] = true
 			if save_manager.discover_landmark(str(landmark["id"])):
+				if str(landmark["id"]) == "canopy_archive" and is_instance_valid(secret_altar_visual):
+					secret_altar_visual.visible = false
 				progression.grant_experience(18)
 				_save_progression()
 				level_notice = "LOKASI DITEMUKAN  ·  " + str(landmark["title"]).to_upper()
