@@ -18,6 +18,7 @@ checks = {
     "boss encounter uses boss AI": "enemy.is_boss = true" in game and "enemy.health = 140" in game,
     "defeat restores current max health": "player.health = player.max_health" in game,
     "player has scalable stats": "var max_health := 100" in player and "var attack_damage := 18" in player,
+    "starting a new run preserves saved progression": "progression.reset()" not in game and "player.max_health = 100 + ((progression.level - 1) * 5)" in game and "player.attack_damage = 18 + (progression.level - 1)" in game,
 }
 failed = [name for name, passed in checks.items() if not passed]
 for name, passed in checks.items():
