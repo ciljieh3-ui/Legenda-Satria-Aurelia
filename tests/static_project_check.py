@@ -95,7 +95,7 @@ for contract in (
     "func _build_forest_layers()", "func _build_ambient_life()",
     "Sprite2D.new()", "Polygon2D.new()",
     "MIDGROUND", "CANOPY", "FOREGROUND",
-    "Vector2(x, -8.0)", "Color(\"#b5c5a7\")",
+    "Vector2(x, -8.0)", "Color(\"#78916b\")", "Color(\"#405b48\")",
     "fly.position = origin + Vector2",
 ):
     assert contract in living_forest, f"Missing living forest scene contract: {contract}"
@@ -104,11 +104,10 @@ assert "FOREST_ENVIRONMENT" not in living_forest
 assert "FOREST_FOREGROUND" not in living_forest
 assert "PROPS" not in living_forest
 assert "for x in [1260.0, 1772.0]:" in living_forest
+assert "func _build_stream()" not in living_forest
+assert "Line2D.new()" not in living_forest
 for contract in (
-    "func _build_stream()", "func _build_mist()", "Line2D.new()",
-    "water.z_index = 4", "ripple.z_index = 5",
-    "Polygon2D.new()", "stream_ripples.append(ripple)",
-    "mist_bands.append(mist)",
-    "ripple.set_meta(\"origin\", ripple.position)", "ripple.get_meta(\"origin\")",
+    "func _build_mist()", "func _build_ambient_life()",
+    "Polygon2D.new()", "mist_bands.append(mist)",
 ):
     assert contract in living_forest, f"Missing forest environment contract: {contract}"
