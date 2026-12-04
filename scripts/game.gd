@@ -6,6 +6,7 @@ const STORY = preload("res://scripts/story_data.gd")
 const SAVE_SCRIPT = preload("res://scripts/save_manager.gd")
 const PROGRESSION_SCRIPT = preload("res://scripts/progression.gd")
 const BACKDROP_SCRIPT = preload("res://scripts/parallax_backdrop.gd")
+const LIVING_FOREST_SCRIPT = preload("res://scripts/living_forest.gd")
 const AURELIA_ENVIRONMENT = preload("res://assets/aurelia_environment.svg")
 const AURELIA_FOREGROUND = preload("res://assets/aurelia_foreground.svg")
 const WOODS_MIDGROUND = preload("res://assets/source/karsiori/woods_background_layer_1.png")
@@ -121,6 +122,11 @@ func _build_world() -> void:
 	camera.limit_bottom = 270
 	player.add_child(camera)
 	camera.make_current()
+
+	var living_forest := Node2D.new()
+	living_forest.set_script(LIVING_FOREST_SCRIPT)
+	living_forest.z_index = -1
+	add_child(living_forest)
 
 	var parallax_backdrop := Node2D.new()
 	parallax_backdrop.set_script(BACKDROP_SCRIPT)
@@ -672,7 +678,6 @@ func _draw_boss_health() -> void:
 func _draw_city() -> void:
 	draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
 	draw_texture_rect(AURELIA_FOREGROUND, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
-	_draw_eastern_woods_transition()
 
 func _draw_eastern_woods_transition() -> void:
 	# Keep the authored woodland behind the player, but in front of the city foreground at the eastern edge.
