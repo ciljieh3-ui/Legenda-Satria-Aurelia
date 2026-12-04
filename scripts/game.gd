@@ -536,7 +536,7 @@ func _draw_city() -> void:
 		Vector2(0, 230)
 	]), Color("#1b3545"))
 	_draw_roofed_building(82.0, 104.0, 137.0, Color("#6d5b4c"), Color("#563d40"))
-	_draw_banner(466.0, 93.0, 25.0, Color("#8b4d4b"))
+	_draw_banner(466.0, 125.0, 25.0, Color("#8b4d4b"))
 	_draw_watchtower(278.0, 105.0, 52.0, Color("#526170"), Color("#69484a"))
 	_draw_roofed_building(418.0, 118.0, 151.0, Color("#806a54"), Color("#49383e"))
 	_draw_watchtower(644.0, 91.0, 62.0, Color("#5b6870"), Color("#594044"))
