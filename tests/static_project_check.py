@@ -88,3 +88,14 @@ for script in (ROOT / "scripts").glob("*.gd"):
     assert "TODO" not in source
 
 print("PASS: project entry, SVG assets, environment integration, player movement/animation, enemy AI/animation contracts")
+
+assert 'preload("res://scripts/living_forest.gd")' in game
+assert "living_forest.set_script(LIVING_FOREST_SCRIPT)" in game
+living_forest = (ROOT / "scripts/living_forest.gd").read_text(encoding="utf-8")
+for contract in (
+    "func _build_forest_layers()", "func _build_understory()",
+    "func _build_ambient_life()", "Sprite2D.new()", "Polygon2D.new()",
+    "MIDGROUND", "CANOPY", "FOREGROUND", "PROPS",
+    "fly.position = origin + Vector2", "sprite.rotation = sin",
+):
+    assert contract in living_forest, f"Missing living forest scene contract: {contract}"
