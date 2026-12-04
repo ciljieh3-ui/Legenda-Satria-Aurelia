@@ -30,7 +30,7 @@ assert 'fposmod(elapsed * 2.2' in backdrop
 for contract in (
     "GROUND_ACCELERATION", "GROUND_FRICTION", "AIR_ACCELERATION",
     "jump_buffer", "coyote_time", "landing_time", "attack_time",
-    "func _update_visual(", "RUN_TEXTURE_ALT", "RUN_TEXTURE_THIRD", "run_frame", "ATTACK_TEXTURE",
+    "func _update_visual(", "RUN_TEXTURE_ALT", "RUN_TEXTURE_THIRD", "run_step", "run_frame", "ATTACK_TEXTURE",
 ):
     assert contract in player, f"Missing player movement/animation contract: {contract}"
 assert "move_and_slide()" in player
@@ -42,6 +42,7 @@ for contract in (
     "VERTICAL_TOLERANCE", "func _patrol(", "func _chase(",
     "func _perform_attack(", "func _update_visual(", "phase_two",
     "SLIME_MOVE_TEXTURE", "SLIME_MOVE_THIRD", "GOBLIN_MOVE_TEXTURE", "GOBLIN_MOVE_THIRD", "GORGUL_ATTACK_TEXTURE", "GORGUL_MOVE_TEXTURE", "GORGUL_MOVE_THIRD",
+    "frame_step", "locomotion_frame",
 ):
     assert contract in enemy, f"Missing enemy AI/animation contract: {contract}"
 assert 'sprite.texture = GORGUL_ATTACK_TEXTURE' in enemy
