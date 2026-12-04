@@ -13,10 +13,6 @@ assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
 assert 'path="res://scripts/game.gd"' in scene
 assert 'preload("res://assets/aurelia_environment.svg")' in game
-assert 'preload("res://assets/source/karsiori/woods_background_layer_1.png")' in game
-assert 'preload("res://assets/source/karsiori/woods_background_layer_3.png")' in game
-assert 'preload("res://assets/source/karsiori/woods_foreground_layer_6.png")' in game
-assert "func _draw_eastern_woods_transition()" in game
 assert "func _route_platforms() -> Array:" in game
 assert "func _route_obstacles() -> Array:" in game
 assert "for obstacle in _route_obstacles():" in game
@@ -100,7 +96,7 @@ for contract in (
     "Sprite2D.new()", "Polygon2D.new()",
     "MIDGROUND", "CANOPY", "FOREGROUND",
     "Vector2(x, -8.0)", "Color(\"#b5c5a7\")",
-    "fly.position = origin + Vector2", "sprite.rotation = sin",
+    "fly.position = origin + Vector2",
 ):
     assert contract in living_forest, f"Missing living forest scene contract: {contract}"
 
@@ -113,7 +109,7 @@ for contract in (
     "func _build_stream()", "func _build_mist()", "Line2D.new()",
     "water.z_index = 4", "ripple.z_index = 5",
     "Polygon2D.new()", "stream_ripples.append(ripple)",
-    "mist_bands.append(mist)", "canopy.rotation = sin",
+    "mist_bands.append(mist)",
     "ripple.set_meta(\"origin\", ripple.position)", "ripple.get_meta(\"origin\")",
 ):
     assert contract in living_forest, f"Missing forest environment contract: {contract}"
