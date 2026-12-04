@@ -54,9 +54,9 @@ var level_notice_time := 0.0
 var interact_control: Button
 var root_gate_body: StaticBody2D
 var root_gate_collision: CollisionShape2D
-var root_gate_visual: Sprite2D
-var root_switch_visual: Sprite2D
-var secret_altar_visual: Sprite2D
+var root_gate_visual: Node2D
+var root_switch_visual: Node2D
+var secret_altar_visual: Node2D
 var root_switch_position := Vector2(1780.0, 170.0)
 var root_gate_open := false
 var canopy_lift: AnimatableBody2D
@@ -188,29 +188,62 @@ func _build_root_gate() -> void:
 	root_gate_body.add_child(root_gate_collision)
 	add_child(root_gate_body)
 
-	root_gate_visual = Sprite2D.new()
-	var gate_texture := AtlasTexture.new()
-	gate_texture.atlas = load("res://assets/goblin_forest_props.svg")
-	gate_texture.region = Rect2(128.0, 64.0, 40.0, 64.0)
-	root_gate_visual.texture = gate_texture
+	root_gate_visual = Node2D.new()
+	root_gate_visual.name = "AncientRootGateVisual"
 	root_gate_visual.position = Vector2(1940.0, 125.0)
-	root_gate_visual.scale = Vector2(2.8, 2.8)
-	root_gate_visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	root_gate_visual.visible = not root_gate_open
 	root_gate_visual.z_index = 1
+	var gate_trunk := Polygon2D.new()
+	gate_trunk.polygon = PackedVector2Array([
+		Vector2(-15, 110), Vector2(-13, -102), Vector2(-7, -110),
+		Vector2(1, -101), Vector2(5, 110)
+	])
+	gate_trunk.color = Color("#514033")
+	root_gate_visual.add_child(gate_trunk)
+	for index in range(5):
+		var root_bar := Polygon2D.new()
+		var y := -88.0 + float(index) * 42.0
+		root_bar.polygon = PackedVector2Array([
+			Vector2(-13, y), Vector2(-31, y - 11), Vector2(-35, y - 5),
+			Vector2(-15, y + 7), Vector2(14, y + 5), Vector2(31, y - 8),
+			Vector2(27, y - 14), Vector2(8, y - 2)
+		])
+		root_bar.color = Color("#6b543c") if index % 2 == 0 else Color("#795e40")
+		root_gate_visual.add_child(root_bar)
+	var gate_vine := Line2D.new()
+	gate_vine.points = PackedVector2Array([Vector2(-19, 88), Vector2(7, 54), Vector2(-9, 17), Vector2(13, -18), Vector2(-5, -55), Vector2(12, -93)])
+	gate_vine.width = 3.0
+	gate_vine.default_color = Color("#84915a")
+	root_gate_visual.add_child(gate_vine)
 	add_child(root_gate_visual)
+	root_gate_visual.visible = not root_gate_open
 
-	root_switch_visual = Sprite2D.new()
-	var switch_texture := AtlasTexture.new()
-	switch_texture.atlas = load("res://assets/goblin_forest_props.svg")
-	switch_texture.region = Rect2(192.0, 0.0, 40.0, 52.0)
-	root_switch_visual.texture = switch_texture
+	root_switch_visual = Node2D.new()
+	root_switch_visual.name = "RootRuneSwitchVisual"
 	root_switch_visual.position = root_switch_position
-	root_switch_visual.scale = Vector2(1.25, 1.25)
-	root_switch_visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	root_switch_visual.z_index = 1
-	root_switch_visual.visible = not root_gate_open
+	var rune_stone := Polygon2D.new()
+	rune_stone.polygon = PackedVector2Array([
+		Vector2(-17, 18), Vector2(-13, -13), Vector2(-5, -20),
+		Vector2(9, -18), Vector2(17, -7), Vector2(14, 18)
+	])
+	rune_stone.color = Color("#59614a")
+	root_switch_visual.add_child(rune_stone)
+	var rune_mark := Polygon2D.new()
+	rune_mark.polygon = PackedVector2Array([
+		Vector2(0, -13), Vector2(7, -3), Vector2(2, 2),
+		Vector2(7, 10), Vector2(-1, 14), Vector2(-6, 4),
+		Vector2(-1, -1), Vector2(-6, -8)
+	])
+	rune_mark.color = Color("#e5ca7c")
+	root_switch_visual.add_child(rune_mark)
+	var rune_glow := Polygon2D.new()
+	rune_glow.polygon = PackedVector2Array([
+		Vector2(-3, -25), Vector2(3, -25), Vector2(3, -20), Vector2(-3, -20)
+	])
+	rune_glow.color = Color("#f1d994")
+	root_switch_visual.add_child(rune_glow)
 	add_child(root_switch_visual)
+	root_switch_visual.visible = not root_gate_open
 
 func _activate_root_switch() -> void:
 	if game_state != "playing" or root_gate_open:
@@ -224,7 +257,7 @@ func _activate_root_switch() -> void:
 	var opening := create_tween()
 	opening.set_parallel(true)
 	opening.tween_property(root_gate_visual, "position:y", root_gate_visual.position.y - 150.0, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	opening.tween_property(root_gate_visual, "modulate:a", 0.0, 0.7)
+	opening.tween_property(root_gate_visual, "scale", Vector2(0.12, 0.12), 0.7)
 	opening.chain().tween_callback(func():
 		root_gate_visual.visible = false
 		root_switch_visual.visible = false
@@ -238,26 +271,40 @@ func _activate_root_switch() -> void:
 	_refresh_hud()
 
 func _build_spring_mushrooms() -> void:
-	# Reuse the two mushroom frames already present in the project's forest props atlas.
-	var placements := [
-		{"position": Vector2(1350.0, 178.0), "region": Rect2(96.0, 0.0, 32.0, 52.0)},
-		{"position": Vector2(1840.0, 178.0), "region": Rect2(144.0, 0.0, 32.0, 52.0)}
-	]
-	for placement in placements:
-		var mushroom := Sprite2D.new()
-		var texture := AtlasTexture.new()
-		texture.atlas = load("res://assets/goblin_forest_props.svg")
-		texture.region = placement["region"]
-		mushroom.texture = texture
-		mushroom.position = placement["position"]
-		mushroom.scale = Vector2(1.15, 1.0)
-		mushroom.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var placements := [Vector2(1350.0, 178.0), Vector2(1840.0, 178.0)]
+	for index in range(placements.size()):
+		var mushroom := Node2D.new()
+		mushroom.name = "SpringMushroomVisual"
+		mushroom.position = placements[index]
 		mushroom.z_index = 1
+		var stem := Polygon2D.new()
+		stem.polygon = PackedVector2Array([
+			Vector2(-5, 2), Vector2(5, 2), Vector2(7, 25),
+			Vector2(2, 29), Vector2(-4, 27)
+		])
+		stem.color = Color("#d8c69a")
+		mushroom.add_child(stem)
+		var cap := Polygon2D.new()
+		cap.polygon = PackedVector2Array([
+			Vector2(-19, 1), Vector2(-17, -8), Vector2(-10, -16),
+			Vector2(0, -20), Vector2(11, -16), Vector2(18, -8),
+			Vector2(20, 0), Vector2(12, 4), Vector2(-12, 4)
+		])
+		cap.color = Color("#b56b55") if index == 0 else Color("#c28b59")
+		mushroom.add_child(cap)
+		for spot_position in [Vector2(-9, -8), Vector2(2, -13), Vector2(11, -6)]:
+			var spot := Polygon2D.new()
+			spot.polygon = PackedVector2Array([
+				spot_position + Vector2(-2, -2), spot_position + Vector2(2, -2),
+				spot_position + Vector2(2, 2), spot_position + Vector2(-2, 2)
+			])
+			spot.color = Color("#ead7a3")
+			mushroom.add_child(spot)
 		add_child(mushroom)
 
 		var bounce_zone := Area2D.new()
 		bounce_zone.name = "SpringMushroomZone"
-		bounce_zone.position = Vector2(placement["position"].x, 222.0)
+		bounce_zone.position = Vector2(placements[index].x, 222.0)
 		bounce_zone.collision_layer = 0
 		bounce_zone.collision_mask = 1
 		var zone_shape := CollisionShape2D.new()
@@ -447,16 +494,36 @@ func _update_falling_root_shelf(delta: float) -> void:
 		falling_shelf_timer = 0.0
 
 func _build_secret_canopy_route() -> void:
-	var altar_texture := AtlasTexture.new()
-	altar_texture.atlas = load("res://assets/goblin_forest_props.svg")
-	altar_texture.region = Rect2(64.0, 64.0, 48.0, 48.0)
-	secret_altar_visual = Sprite2D.new()
+	secret_altar_visual = Node2D.new()
 	secret_altar_visual.name = "CanopyArchiveAltar"
-	secret_altar_visual.texture = altar_texture
 	secret_altar_visual.position = Vector2(1650.0, 90.0)
-	secret_altar_visual.scale = Vector2(1.15, 1.15)
-	secret_altar_visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	secret_altar_visual.z_index = 1
+	var altar_base := Polygon2D.new()
+	altar_base.polygon = PackedVector2Array([
+		Vector2(-25, 18), Vector2(-20, 7), Vector2(20, 7),
+		Vector2(26, 18), Vector2(20, 24), Vector2(-20, 24)
+	])
+	altar_base.color = Color("#514b3d")
+	secret_altar_visual.add_child(altar_base)
+	var altar_pillar := Polygon2D.new()
+	altar_pillar.polygon = PackedVector2Array([
+		Vector2(-17, 7), Vector2(-13, -22), Vector2(-8, -27),
+		Vector2(10, -27), Vector2(15, -20), Vector2(18, 7)
+	])
+	altar_pillar.color = Color("#77745b")
+	secret_altar_visual.add_child(altar_pillar)
+	var altar_face := Polygon2D.new()
+	altar_face.polygon = PackedVector2Array([
+		Vector2(0, -22), Vector2(9, -10), Vector2(0, 2), Vector2(-9, -10)
+	])
+	altar_face.color = Color("#d8c27d")
+	secret_altar_visual.add_child(altar_face)
+	var altar_crystal := Polygon2D.new()
+	altar_crystal.polygon = PackedVector2Array([
+		Vector2(0, -43), Vector2(8, -31), Vector2(0, -20), Vector2(-8, -31)
+	])
+	altar_crystal.color = Color("#a9c58b")
+	secret_altar_visual.add_child(altar_crystal)
 	secret_altar_visual.visible = not save_manager.has_discovery("canopy_archive")
 	add_child(secret_altar_visual)
 
