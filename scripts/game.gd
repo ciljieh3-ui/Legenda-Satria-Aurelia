@@ -935,7 +935,7 @@ func _physics_process(_delta: float) -> void:
 	living_forest.set("wind_strength", canopy_wind_strength)
 	canopy_lift.position.y = 150.0 - (canopy_wind_strength / 42.0) * 27.0
 	_update_falling_root_shelf(_delta)
-	if player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
+	if player.global_position.x >= 1320.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
 		player.environmental_wind.x = canopy_wind_strength
 	if is_instance_valid(interact_control):
 		interact_control.visible = not root_gate_open and player.global_position.distance_to(root_switch_position) <= 58.0
