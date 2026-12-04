@@ -135,7 +135,7 @@ func _build_stream() -> void:
 		Vector2(1970, 224), Vector2(1970, 239), Vector2(1665, 239)
 	])
 	water.color = Color("#477f83", 0.88)
-	water.z_index = -1
+	water.z_index = 4
 	add_child(water)
 	for index in range(4):
 		var ripple := Line2D.new()
@@ -144,11 +144,11 @@ func _build_stream() -> void:
 		ripple.points = PackedVector2Array([Vector2(0, 0), Vector2(18, -1), Vector2(36, 0)])
 		ripple.position = Vector2(1680 + index * 68, 222 + (index % 2) * 6)
 		ripple.set_meta("origin", ripple.position)
-		ripple.z_index = 0
+		ripple.z_index = 5
 		add_child(ripple)
 		stream_ripples.append(ripple)
 	for index in range(5):
-		var stone := _atlas_sprite(Rect2(64, 64, 64, 64), Vector2(1685 + index * 57, 207 + (index % 2) * 5), 1)
+		var stone := _atlas_sprite(Rect2(64, 64, 64, 64), Vector2(1685 + index * 57, 207 + (index % 2) * 5), 6)
 		stone.scale = Vector2(0.55, 0.35)
 		stone.modulate = Color("#a3a08a")
 
