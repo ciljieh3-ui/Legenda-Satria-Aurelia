@@ -13,6 +13,7 @@
 - Approve one representative character/environment style target at native gameplay scale before expanding the asset family.
 - Build assets as coherent families (player, enemies, bosses, tiles, props, UI) and validate them together in a real scene.
 - Use licensed assets only when the license and source are recorded. Prefer original art; never reuse assets from the legacy HTML project.
+- **No generative-AI game art.** Every imported asset must have a verifiable human creator, source URL, exact version/hash, and preserved license. Record intended usage and inspect visual compatibility before integrating it into a shipped scene. Do not claim the whole project is AI-free until every existing asset has been audited.
 
 ## Engineering rules
 - Keep scenes composable and scripts typed. Gameplay state must have one source of truth.

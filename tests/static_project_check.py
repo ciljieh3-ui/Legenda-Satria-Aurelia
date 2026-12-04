@@ -13,6 +13,10 @@ assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
 assert 'path="res://scripts/game.gd"' in scene
 assert 'preload("res://assets/aurelia_environment.svg")' in game
+assert 'preload("res://assets/source/karsiori/woods_background_layer_1.png")' in game
+assert 'preload("res://assets/source/karsiori/woods_background_layer_3.png")' in game
+assert 'preload("res://assets/source/karsiori/woods_foreground_layer_6.png")' in game
+assert "func _draw_eastern_woods_transition()" in game
 assert 'draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)' in game
 assert 'hero_sprite.name = "Sprite2D"' in game
 assert 'sprite.name = "Sprite2D"' in game
