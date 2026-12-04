@@ -30,6 +30,7 @@ var state: BrainState = BrainState.PATROL
 var state_time := 0.0
 var attack_cooldown := 0.0
 var hit_flash := 0.0
+var attack_pose_time := 0.0
 var patrol_half_width := 52.0
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -44,6 +45,7 @@ func _physics_process(delta: float) -> void:
 	animation_clock += delta
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	hit_flash = maxf(0.0, hit_flash - delta)
+	attack_pose_time = maxf(0.0, attack_pose_time - delta)
 	state_time = maxf(0.0, state_time - delta)
 
 	var offset := target.global_position - global_position
@@ -98,6 +100,7 @@ func _chase(horizontal_offset: float, delta: float) -> void:
 
 func _perform_attack() -> void:
 	var offset := target.global_position - global_position
+	attack_pose_time = 0.19
 	if absf(offset.x) <= ATTACK_RANGE and absf(offset.y) <= VERTICAL_TOLERANCE:
 		var damage := 18 if is_boss and phase_two else (14 if is_boss else 8)
 		target.take_damage(damage, global_position.x)
@@ -119,13 +122,16 @@ func _update_visual() -> void:
 	var gait := sin(phase)
 	var squash := Vector2.ONE
 	var offset_y := 0.0
+	var offset_x := 0.0
 	var tilt := 0.0
 
 	match creature_kind:
 		"slime":
 			sprite.texture = SLIME_MOVE_TEXTURE if moving and int(animation_clock * 8.0) % 2 == 1 else SLIME_BASE_TEXTURE
 			if state == BrainState.WINDUP:
-				squash = Vector2(1.16, 0.78)
+				var charge := 1.0 - clampf(state_time / 0.22, 0.0, 1.0)
+				squash = Vector2(1.12 + charge * 0.08, 0.84 - charge * 0.10)
+				offset_y = 1.5 + charge * 1.5
 			elif state == BrainState.RECOVER or state == BrainState.STAGGER:
 				squash = Vector2(1.12, 0.88)
 			elif moving:
@@ -136,9 +142,10 @@ func _update_visual() -> void:
 		"goblin":
 			sprite.texture = GOBLIN_MOVE_TEXTURE if moving and int(animation_clock * 8.0) % 2 == 1 else GOBLIN_BASE_TEXTURE
 			if state == BrainState.WINDUP:
-				squash = Vector2(1.06, 0.92)
-				offset_y = 2.0
-				tilt = -0.07 * direction
+				var charge := 1.0 - clampf(state_time / 0.22, 0.0, 1.0)
+				squash = Vector2(1.04 + charge * 0.05, 0.96 - charge * 0.08)
+				offset_y = 1.0 + charge * 2.0
+				tilt = -0.045 * direction - charge * 0.035 * direction
 			elif moving:
 				offset_y = -absf(gait) * 1.3
 				tilt = gait * 0.035 * direction
@@ -148,14 +155,24 @@ func _update_visual() -> void:
 		"boss":
 			sprite.texture = GORGUL_MOVE_TEXTURE if state == BrainState.WINDUP or (moving and int(animation_clock * 7.0) % 2 == 1) else GORGUL_BASE_TEXTURE
 			if state == BrainState.WINDUP:
-				squash = Vector2(1.10, 0.88)
-				offset_y = 2.0
-				tilt = -0.045 * direction
+				var charge := 1.0 - clampf(state_time / 0.32, 0.0, 1.0)
+				squash = Vector2(1.06 + charge * 0.07, 0.94 - charge * 0.10)
+				offset_y = 1.0 + charge * 2.5
+				tilt = -0.035 * direction - charge * 0.025 * direction
 			elif moving:
 				squash = Vector2(1.0 + absf(gait) * 0.035, 1.0 - absf(gait) * 0.045)
 				offset_y = -absf(gait) * 1.2
 
-	sprite.position.y = offset_y
+	if attack_pose_time > 0.0:
+		var strike := 1.0 - attack_pose_time / 0.19
+		var impact := sin(clampf(strike, 0.0, 1.0) * PI)
+		offset_x = direction * impact * (5.0 if is_boss else 3.0)
+		squash.x += impact * (0.10 if creature_kind == "slime" else 0.035)
+		squash.y -= impact * (0.12 if creature_kind == "slime" else 0.045)
+		offset_y -= impact * 1.5
+		tilt += direction * impact * 0.035
+
+	sprite.position = Vector2(offset_x, offset_y)
 	sprite.scale = squash
 	sprite.rotation = tilt
 	sprite.modulate = Color("#ffb5a5") if hit_flash > 0.0 else Color.WHITE
