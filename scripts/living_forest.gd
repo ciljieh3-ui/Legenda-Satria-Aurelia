@@ -10,6 +10,7 @@ var elapsed := 0.0
 var fireflies: Array[Polygon2D] = []
 var motes: Array[Polygon2D] = []
 var mist_bands: Array[Polygon2D] = []
+var swaying_trees: Array[Node2D] = []
 
 func _ready() -> void:
 	_build_forest_layers()
@@ -36,6 +37,13 @@ func _process(delta: float) -> void:
 		var phase: float = mist.get_meta("phase")
 		mist.position = origin + Vector2(sin(elapsed * 0.12 + phase) * 26.0, sin(elapsed * 0.2 + phase) * 2.0)
 		mist.modulate.a = 0.12 + (sin(elapsed * 0.16 + phase) + 1.0) * 0.07
+	for index in range(swaying_trees.size()):
+		var tree := swaying_trees[index]
+		var phase: float = tree.get_meta("phase")
+		var amplitude: float = tree.get_meta("amplitude")
+		var breeze := sin(elapsed * 0.72 + phase) + sin(elapsed * 1.13 + phase * 0.6) * 0.28
+		tree.rotation = breeze * amplitude
+		tree.position.x = float(tree.get_meta("origin_x")) + sin(elapsed * 0.48 + phase) * 1.2
 
 func _build_forest_layers() -> void:
 	# Three licensed source layers create depth without generated or primitive tree silhouettes.
@@ -101,8 +109,8 @@ func _build_ambient_life() -> void:
 
 func _build_forest_props() -> void:
 	var props := [
-		{"region": Rect2(0, 0, 40, 56), "position": Vector2(1300, 174), "depth": -1},
-		{"region": Rect2(48, 0, 40, 56), "position": Vector2(1580, 174), "depth": -1},
+		{"region": Rect2(0, 0, 40, 56), "position": Vector2(1300, 174), "depth": -1, "sway": true},
+		{"region": Rect2(48, 0, 40, 56), "position": Vector2(1580, 174), "depth": -1, "sway": true},
 		{"region": Rect2(96, 0, 32, 52), "position": Vector2(1400, 178), "depth": 1},
 		{"region": Rect2(144, 0, 32, 52), "position": Vector2(1450, 178), "depth": 1},
 		{"region": Rect2(192, 0, 40, 52), "position": Vector2(1640, 178), "depth": -1},
@@ -115,8 +123,19 @@ func _build_forest_props() -> void:
 		atlas_texture.region = prop["region"]
 		var sprite := Sprite2D.new()
 		sprite.texture = atlas_texture
-		sprite.centered = false
-		sprite.position = prop["position"]
+		sprite.centered = true
 		sprite.z_index = int(prop["depth"])
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		add_child(sprite)
+		if bool(prop.get("sway", false)):
+			var pivot := Node2D.new()
+			var prop_size: Vector2 = prop["region"].size
+			pivot.position = prop["position"] + prop_size * 0.5
+			pivot.set_meta("phase", float(swaying_trees.size()) * 1.9)
+			pivot.set_meta("amplitude", 0.025 if float(prop["position"].x) < 1500.0 else 0.045)
+			pivot.set_meta("origin_x", pivot.position.x)
+			pivot.add_child(sprite)
+			add_child(pivot)
+			swaying_trees.append(pivot)
+		else:
+			sprite.position = prop["position"] + prop["region"].size * 0.5
+			add_child(sprite)
