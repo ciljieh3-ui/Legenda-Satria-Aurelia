@@ -1,0 +1,47 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
+player = (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
+enemy = (ROOT / "scripts/enemy.gd").read_text(encoding="utf-8")
+progression = (ROOT / "scripts/progression.gd").read_text(encoding="utf-8")
+save_manager = (ROOT / "scripts/save_manager.gd").read_text(encoding="utf-8")
+
+checks = {
+    "progression module is connected": 'preload("res://scripts/progression.gd")' in game,
+    "XP thresholds scale with level": "return 60 + ((level - 1) * 35)" in progression,
+    "normal enemies award XP": "progression.grant_experience(60 if defeated_enemy.is_boss else 12)" in game,
+    "boss grants a larger reward": "coins += 24 if defeated_enemy.is_boss else 4" in game,
+    "level-up applies saved health and movement growth": "player.max_health = progression.get_max_health()" in game and "player.run_speed = progression.get_run_speed()" in game,
+    "player damage uses upgraded attack stat": "enemy.receive_hit(player.attack_damage)" in game,
+    "progression is serialized": '"progression": {"level": 1, "experience": 0}' in save_manager and '"experience": experience' in progression,
+    "boss gates episode completion": "if boss_defeated:" in game and "Penjaga Gorgul masih menguasai gerbang" in game,
+    "boss encounter uses boss AI": "enemy.is_boss = true" in game and "enemy.health = 140" in game,
+    "defeat restores current max health": "player.health = player.max_health" in game,
+    "player has scalable stats": "var max_health := 100" in player and "var attack_damage := 18" in player,
+    "starting a new run restores saved progression": "progression.reset()" not in game and "player.max_health = progression.get_max_health()" in game and "player.run_speed = progression.get_run_speed()" in game,
+    "jump input has a short buffer": "jump_buffer = 0.12" in player and "jump_buffer > 0.0 and coyote_time > 0.0" in player,
+    "dash cooldown is frame-driven": "dash_cooldown = maxf(0.0, dash_cooldown - delta)" in player,
+    "landing has a visual impact response": "landing_time = 0.12" in player and "sprite.scale = Vector2(1.0 + impact * 0.07, 1.0 - impact * 0.10)" in player,
+    "player attack animation uses a frame timer": "attack_time = maxf(0.0, attack_time - delta)" in player and "attack_time = 0.16" in player,
+    "enemy telegraphs attacks before damage": "attack_windup = 0.2 if is_boss else 0.14" in enemy,
+    "enemy hit reactions apply stun and flash": "hit_stun = 0.16" in enemy and "hit_flash = 0.12" in enemy,
+    "enemies patrol outside aggro range": "patrol_target := home_x + direction * 42.0" in enemy,
+    "boss escalates at low health": "if is_boss and health <= 50:" in enemy and "18 if is_boss and phase_two" in enemy,
+    "level-ups award a spendable skill point": "skill_points += 1" in progression and "var skill_points: int = 0" in progression,
+    "vitality upgrades max health": "vitality_rank * 15" in progression and "get_max_health()" in progression,
+    "agility upgrades movement speed": "agility_rank * 3.0" in progression and "get_run_speed()" in progression and "axis * run_speed" in player,
+    "skill ranks persist in save data": '"vitality_rank": vitality_rank' in progression and '"agility_rank": agility_rank' in progression,
+    "progression has a visible XP bar": "xp_bar = ProgressBar.new()" in game and "xp_bar.value = progression.experience" in game,
+    "player can open a skill allocation panel": "_open_progression" in game and "_spend_progression_point" in game,
+    "exploration fragments grant persistent XP": "progression.grant_experience(10)" in game and "fragments_collected += 1" in game and "_save_progression()" in game,
+    "exploration objective is visible": "FRAGMEN SEGEL" in game and "objective_hud" in game,
+}
+failed = [name for name, passed in checks.items() if not passed]
+for name, passed in checks.items():
+    print(("PASS" if passed else "FAIL") + ": " + name)
+assert not failed, "Game contract failed: " + ", ".join(failed)
+print(f"PASS: {len(checks)} game contracts")
+
+assert "window/handheld/orientation=0" in (ROOT / "project.godot").read_text(encoding="utf-8"), "Android should launch in landscape for the 16:9 game viewport"
+assert "GORGUL  ·  PENJAGA GERBANG" in game, "Boss encounter should have an in-range nameplate"

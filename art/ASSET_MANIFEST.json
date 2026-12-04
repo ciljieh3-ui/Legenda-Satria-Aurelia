@@ -1,0 +1,240 @@
+{
+  "project": "Legenda Satria Aurelia",
+  "art_direction": "art/ART_DIRECTION.md",
+  "engine": "Godot 4.7",
+  "viewport": [
+    480,
+    270
+  ],
+  "filter": "nearest",
+  "assets": [
+    {
+      "path": "assets/aurelia_environment.svg",
+      "role": "opening Aurelia city environment family; transparent 2280x230 panorama",
+      "canvas": [
+        2280,
+        230
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "integrated in opening scene; runtime visual review pending"
+    },
+    {
+      "path": "assets/goblin_forest_environment.svg",
+      "role": "Hutan Goblin region environment concept; canopy, old-growth trees, ruins, shrine and forest floor",
+      "canvas": [
+        2280,
+        270
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "art direction asset; not yet connected to a playable region"
+    },
+    {
+      "path": "assets/goblin_forest_props.svg",
+      "role": "cohesive Hutan Goblin props atlas: trees, mushrooms, rocks, roots and ruin details",
+      "canvas": [
+        256,
+        128
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "art direction asset; atlas import and scene placement pending"
+    },
+    {
+      "path": "assets/arven_idle.svg",
+      "role": "player idle pose",
+      "canvas": [
+        48,
+        64
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "existing; runtime visual review pending"
+    },
+    {
+      "path": "assets/arven_run.svg",
+      "role": "player run pose",
+      "canvas": [
+        48,
+        64
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "existing; animation family expansion pending"
+    },
+    {
+      "path": "assets/arven_attack.svg",
+      "role": "player action pose",
+      "canvas": [
+        56,
+        64
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "existing; runtime visual review pending"
+    },
+    {
+      "path": "assets/slime.svg",
+      "role": "slime creature",
+      "canvas": [
+        40,
+        32
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "existing; animation family expansion pending"
+    },
+    {
+      "path": "assets/goblin.svg",
+      "role": "goblin creature",
+      "canvas": [
+        40,
+        52
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "existing; animation family expansion pending"
+    },
+    {
+      "path": "assets/gorgul.svg",
+      "role": "Gorgul boss creature",
+      "canvas": [
+        96,
+        80
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "existing; animation family expansion pending"
+    },
+    {
+      "path": "assets/aurelia_sky.svg",
+      "role": "dusk atmosphere and distant mountain layers",
+      "canvas": [
+        480,
+        270
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "existing; runtime visual review pending"
+    },
+    {
+      "path": "scripts/parallax_backdrop.gd",
+      "role": "camera-following distant mountain, spire and cloud depth layer",
+      "format": "Godot GDScript",
+      "source": "Original project code authored for this repository",
+      "license": "Project-original",
+      "status": "existing; runtime visual review pending"
+    },
+    {
+      "path": "scripts/game.gd",
+      "role": "opening Aurelia environment integration and gameplay rendering",
+      "format": "Godot GDScript",
+      "source": "Original project code authored for this repository",
+      "license": "Project-original",
+      "status": "updated; static and Godot validation pending"
+    },
+    {
+      "path": "assets/arven_run_alt.svg",
+      "role": "alternate Arven running frame on the existing 48x64 character canvas",
+      "canvas": [
+        48,
+        64
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated into two-frame run cycle; native runtime review pending"
+    },
+    {
+      "path": "assets/slime_move.svg",
+      "role": "alternate compressed slime movement frame",
+      "canvas": [
+        40,
+        32
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated into two-frame movement cycle; native runtime review pending"
+    },
+    {
+      "path": "assets/goblin_run.svg",
+      "role": "alternate goblin stride frame",
+      "canvas": [
+        40,
+        52
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated into two-frame movement cycle; native runtime review pending"
+    },
+    {
+      "path": "assets/gorgul_attack.svg",
+      "role": "alternate Gorgul movement/action frame",
+      "canvas": [
+        96,
+        80
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated into two-frame movement cycle; native runtime review pending"
+    },
+    {
+      "path": "assets/aurelia_foreground.svg",
+      "role": "opening Aurelia foreground props: market stalls, street lamps, crates, carts, civilians and banners",
+      "canvas": [
+        2280,
+        230
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated as foreground environment layer; runtime review pending"
+    },
+    {
+      "path": "assets/goblin_forest_foreground.svg",
+      "role": "Hutan Goblin foreground props: roots, fallen timber, fungi, stones, broken bridge and shrine",
+      "canvas": [
+        2280,
+        270
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "art direction layer; not yet connected to a playable region"
+    }
+  ],
+  "external_candidates": [
+    {
+      "name": "Ancient Forest - Environment Asset",
+      "creator": "Sismodyn",
+      "url": "https://sismodyn.itch.io/ancientforest",
+      "status": "reviewed candidate; not downloaded or integrated"
+    },
+    {
+      "name": "Medieval Village - Pixel Art Tileset",
+      "creator": "unTied Games",
+      "url": "https://untiedgames.itch.io/medieval-village-pixel-art-tileset",
+      "status": "reviewed candidate; not purchased or integrated"
+    },
+    {
+      "name": "Forest Lite Pixel Art Tileset",
+      "creator": "sanctumpixel",
+      "url": "https://sanctumpixel.itch.io/forest-lite-pixel-art-tileset",
+      "status": "reviewed candidate; not integrated"
+    }
+  ]
+}
