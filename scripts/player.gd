@@ -37,7 +37,6 @@ var touch_right := false
 var touch_jump := false
 var touch_attack := false
 var touch_dash := false
-var jump_started := false
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -80,12 +79,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") or touch_jump:
 		jump_buffer = 0.13
 		touch_jump = false
-	jump_started = false
 	if jump_buffer > 0.0 and coyote_time > 0.0:
 		velocity.y = JUMP_VELOCITY
 		jump_buffer = 0.0
 		coyote_time = 0.0
-		jump_started = true
 		landing_time = 0.0
 
 	if (Input.is_action_just_pressed("dash") or touch_dash) and dash_unlocked:
