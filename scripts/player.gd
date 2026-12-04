@@ -44,6 +44,7 @@ var touch_right := false
 var touch_jump := false
 var touch_attack := false
 var touch_dash := false
+var environmental_wind := Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -72,7 +73,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = facing * 340.0
 	else:
 		var acceleration := GROUND_ACCELERATION if is_on_floor() else AIR_ACCELERATION
-		var target_speed := axis * run_speed
+		var target_speed := clampf(axis * run_speed + environmental_wind.x, -run_speed * 1.5, run_speed * 1.5)
 		if axis == 0.0 and is_on_floor():
 			velocity.x = move_toward(velocity.x, 0.0, GROUND_FRICTION * delta)
 		else:
