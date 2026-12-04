@@ -44,6 +44,9 @@ for contract in (
     "SLIME_MOVE_TEXTURE", "SLIME_MOVE_THIRD", "GOBLIN_MOVE_TEXTURE", "GOBLIN_MOVE_THIRD", "GORGUL_ATTACK_TEXTURE", "GORGUL_MOVE_TEXTURE", "GORGUL_MOVE_THIRD",
 ):
     assert contract in enemy, f"Missing enemy AI/animation contract: {contract}"
+assert 'sprite.texture = GORGUL_ATTACK_TEXTURE' in enemy
+assert 'sprite.texture = GORGUL_MOVE_TEXTURE' in enemy
+assert 'sprite.texture = GORGUL_MOVE_THIRD' in enemy
 assert "target.take_damage(damage, global_position.x)" in enemy
 assert "defeated.emit()" in enemy
 
