@@ -37,6 +37,7 @@ var state_time := 0.0
 var attack_cooldown := 0.0
 var hit_flash := 0.0
 var attack_pose_time := 0.0
+var windup_duration := 0.22
 var patrol_half_width := 52.0
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -70,7 +71,8 @@ func _physics_process(delta: float) -> void:
 				_change_state(BrainState.PATROL, 0.0)
 			elif vertically_aligned and horizontal_distance <= ATTACK_RANGE and attack_cooldown <= 0.0:
 				velocity.x = move_toward(velocity.x, 0.0, 700.0 * delta)
-				_change_state(BrainState.WINDUP, 0.32 if is_boss else 0.22)
+				var windup := 0.32 if is_boss else (0.34 if creature_kind == "slime" else 0.18)
+				_change_state(BrainState.WINDUP, windup)
 			else:
 				_chase(offset.x, delta)
 		BrainState.WINDUP:
@@ -108,14 +110,17 @@ func _perform_attack() -> void:
 	var offset := target.global_position - global_position
 	attack_pose_time = 0.19
 	if absf(offset.x) <= ATTACK_RANGE and absf(offset.y) <= VERTICAL_TOLERANCE:
-		var damage := 18 if is_boss and phase_two else (14 if is_boss else 8)
+		var damage := 18 if is_boss and phase_two else (14 if is_boss else (6 if creature_kind == "slime" else 10))
 		target.take_damage(damage, global_position.x)
-	attack_cooldown = 1.0 if is_boss else 1.25
-	_change_state(BrainState.RECOVER, 0.38 if is_boss else 0.28)
+	attack_cooldown = 1.0 if is_boss else (1.35 if creature_kind == "slime" else 0.95)
+	var recovery := 0.38 if is_boss else (0.34 if creature_kind == "slime" else 0.22)
+	_change_state(BrainState.RECOVER, recovery)
 
 func _change_state(next_state: BrainState, duration: float) -> void:
 	state = next_state
 	state_time = duration
+	if next_state == BrainState.WINDUP:
+		windup_duration = maxf(duration, 0.01)
 
 func _update_visual() -> void:
 	if sprite == null:
@@ -141,7 +146,7 @@ func _update_visual() -> void:
 			else:
 				sprite.texture = SLIME_BASE_TEXTURE if not moving or locomotion_frame == 0 else (SLIME_MOVE_TEXTURE if locomotion_frame == 1 else SLIME_MOVE_THIRD)
 			if state == BrainState.WINDUP:
-				var charge := 1.0 - clampf(state_time / 0.22, 0.0, 1.0)
+				var charge := 1.0 - clampf(state_time / windup_duration, 0.0, 1.0)
 				squash = Vector2(1.12 + charge * 0.08, 0.84 - charge * 0.10)
 				offset_y = 1.5 + charge * 1.5
 			elif state == BrainState.RECOVER or state == BrainState.STAGGER:
@@ -182,7 +187,7 @@ func _update_visual() -> void:
 			else:
 				sprite.texture = GORGUL_BASE_TEXTURE
 			if state == BrainState.WINDUP:
-				var charge := 1.0 - clampf(state_time / 0.32, 0.0, 1.0)
+				var charge := 1.0 - clampf(state_time / windup_duration, 0.0, 1.0)
 				squash = Vector2(1.06 + charge * 0.07, 0.94 - charge * 0.10)
 				offset_y = 1.0 + charge * 2.5
 				tilt = -0.035 * direction - charge * 0.025 * direction
@@ -222,9 +227,11 @@ func receive_hit(amount: int) -> void:
 		return
 	health = maxi(0, health - amount)
 	hit_flash = 0.12
-	velocity.x = -direction * (92.0 if is_boss else 68.0)
-	velocity.y = -48.0
-	_change_state(BrainState.STAGGER, 0.16)
+	var recoil_speed := 110.0 if is_boss else (58.0 if creature_kind == "slime" else 82.0)
+	velocity.x = -direction * recoil_speed
+	velocity.y = -48.0 if creature_kind == "slime" else -62.0
+	var stagger_duration := 0.20 if is_boss else (0.22 if creature_kind == "slime" else 0.15)
+	_change_state(BrainState.STAGGER, stagger_duration)
 	if is_boss and health <= 50:
 		phase_two = true
 	if health <= 0:
