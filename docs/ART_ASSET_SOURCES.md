@@ -13,6 +13,13 @@
 - Intended usage: transition from the outer city edge into the Goblin Forest direction. Pixel content is unmodified; tinting and placement happen in Godot.
 - No character or combat art is taken from this pack.
 
+## Removed generated artwork
+
+- `assets/goblin_forest_props.svg` was identified by the project owner as AI-generated and has been removed from the playable branch.
+- Its former tree, mushroom, gate, rune, and altar regions are no longer loaded or referenced by runtime scripts.
+- Tree and canopy imagery uses only the documented, unmodified Karisori Studio CC0 source layers. Small spring mushrooms, gate mechanisms, rune markings, altar details, and understory accents are native Godot geometry; they are not presented as third-party source artwork.
+- The former atlas is intentionally not retained as a fallback or hidden dependency.
+
 ## Policy
 
 - Do not create game art with generative image models.
