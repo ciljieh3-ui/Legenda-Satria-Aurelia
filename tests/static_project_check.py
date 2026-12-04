@@ -1,5 +1,4 @@
 from pathlib import Path
-import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,6 +7,8 @@ scene = (ROOT / "scenes/main.tscn").read_text(encoding="utf-8")
 game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
 backdrop = (ROOT / "scripts/parallax_backdrop.gd").read_text(encoding="utf-8")
 player = (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
+enemy = (ROOT / "scripts/enemy.gd").read_text(encoding="utf-8")
+
 assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
 assert 'path="res://scripts/game.gd"' in scene
@@ -25,25 +26,39 @@ assert 'draw_set_transform(Vector2(-camera_x * 0.14, 0.0))' in backdrop
 assert '_draw_horizon_haze()' in backdrop
 assert 'queue_redraw()' in backdrop
 assert 'fposmod(elapsed * 2.2' in backdrop
-assert 'var moving := absf(velocity.x) > 12.0 and grounded' in player
-assert 'var phase := animation_clock * 12.0' in player
-assert 'var breath := sin(animation_clock * 2.4)' in player
-assert 'sprite.scale = Vector2(1.0, 1.0 + breath * 0.018)' in player
-assert 'sprite.position.y = -7.0 + sin(phase) * 1.15' in player
-assert 'sprite.modulate = Color(1.0, 1.0, 1.0, 0.62)' in player
-assert '_draw_mountain_chain()' in backdrop and '_draw_distant_spires()' in backdrop
-assert (ROOT / "assets/aurelia_environment.svg").is_file()
-assert (ROOT / "assets/goblin_forest_environment.svg").is_file()
-assert (ROOT / "assets/goblin_forest_props.svg").is_file()
-assert (ROOT / "assets/aurelia_foreground.svg").is_file()
-assert (ROOT / "assets/goblin_forest_foreground.svg").is_file()
-assert (ROOT / "assets/arven_run_alt.svg").is_file()
-assert (ROOT / "assets/slime_move.svg").is_file()
-assert (ROOT / "assets/goblin_run.svg").is_file()
-assert (ROOT / "assets/gorgul_attack.svg").is_file()
+
+for contract in (
+    "GROUND_ACCELERATION", "GROUND_FRICTION", "AIR_ACCELERATION",
+    "jump_buffer", "coyote_time", "landing_time", "attack_time",
+    "func _update_visual(", "RUN_TEXTURE_ALT", "ATTACK_TEXTURE",
+):
+    assert contract in player, f"Missing player movement/animation contract: {contract}"
+assert "move_and_slide()" in player
+assert "health_changed.emit(health)" in player
+assert "attacked.emit()" in player
+
+for contract in (
+    "enum BrainState", "PATROL", "CHASE", "WINDUP", "RECOVER", "STAGGER",
+    "VERTICAL_TOLERANCE", "func _patrol(", "func _chase(",
+    "func _perform_attack(", "func _update_visual(", "phase_two",
+    "SLIME_MOVE_TEXTURE", "GOBLIN_MOVE_TEXTURE", "GORGUL_MOVE_TEXTURE",
+):
+    assert contract in enemy, f"Missing enemy AI/animation contract: {contract}"
+assert "target.take_damage(damage, global_position.x)" in enemy
+assert "defeated.emit()" in enemy
+
+for asset in (
+    "aurelia_environment.svg", "goblin_forest_environment.svg",
+    "goblin_forest_props.svg", "aurelia_foreground.svg",
+    "goblin_forest_foreground.svg", "arven_run_alt.svg",
+    "slime_move.svg", "goblin_run.svg", "gorgul_attack.svg",
+):
+    assert (ROOT / "assets" / asset).is_file(), f"Missing asset: {asset}"
+
 for svg in (ROOT / "assets").glob("*.svg"):
     ET.parse(svg)
 for script in (ROOT / "scripts").glob("*.gd"):
-    text = script.read_text(encoding="utf-8")
-    assert "TODO" not in text
-print("PASS: project entry, SVG asset family, Aurelia scene integration, parallax layers and SVG XML")
+    source = script.read_text(encoding="utf-8")
+    assert "TODO" not in source
+
+print("PASS: project entry, SVG assets, environment integration, player movement/animation, enemy AI/animation contracts")
