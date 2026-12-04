@@ -122,8 +122,11 @@ func _update_visual() -> void:
 		direction = signf(velocity.x)
 	sprite.flip_h = direction < 0.0
 	var moving := absf(velocity.x) > 5.0
-	var phase := animation_clock * (9.0 if creature_kind == "slime" else 7.0)
+	var animation_rate := 8.0 if creature_kind == "slime" or creature_kind == "goblin" else 6.5
+	var frame_step := animation_clock * animation_rate
+	var phase := frame_step * TAU / 3.0
 	var gait := sin(phase)
+	var locomotion_frame := int(frame_step) % 3
 	var squash := Vector2.ONE
 	var offset_y := 0.0
 	var offset_x := 0.0
@@ -131,8 +134,7 @@ func _update_visual() -> void:
 
 	match creature_kind:
 		"slime":
-			var slime_frame := int(animation_clock * 8.0) % 3
-			sprite.texture = SLIME_BASE_TEXTURE if not moving or slime_frame == 0 else (SLIME_MOVE_TEXTURE if slime_frame == 1 else SLIME_MOVE_THIRD)
+			sprite.texture = SLIME_BASE_TEXTURE if not moving or locomotion_frame == 0 else (SLIME_MOVE_TEXTURE if locomotion_frame == 1 else SLIME_MOVE_THIRD)
 			if state == BrainState.WINDUP:
 				var charge := 1.0 - clampf(state_time / 0.22, 0.0, 1.0)
 				squash = Vector2(1.12 + charge * 0.08, 0.84 - charge * 0.10)
@@ -145,8 +147,7 @@ func _update_visual() -> void:
 			else:
 				squash = Vector2(1.0 + sin(phase * 0.45) * 0.035, 1.0 - sin(phase * 0.45) * 0.035)
 		"goblin":
-			var goblin_frame := int(animation_clock * 8.0) % 3
-			sprite.texture = GOBLIN_BASE_TEXTURE if not moving or goblin_frame == 0 else (GOBLIN_MOVE_TEXTURE if goblin_frame == 1 else GOBLIN_MOVE_THIRD)
+			sprite.texture = GOBLIN_BASE_TEXTURE if not moving or locomotion_frame == 0 else (GOBLIN_MOVE_TEXTURE if locomotion_frame == 1 else GOBLIN_MOVE_THIRD)
 			if state == BrainState.WINDUP:
 				var charge := 1.0 - clampf(state_time / 0.22, 0.0, 1.0)
 				squash = Vector2(1.04 + charge * 0.05, 0.96 - charge * 0.08)
@@ -159,12 +160,11 @@ func _update_visual() -> void:
 			elif state == BrainState.STAGGER:
 				tilt = -0.12 * direction
 		"boss":
-			var boss_frame := int(animation_clock * 6.5) % 3
 			if state == BrainState.WINDUP:
 				sprite.texture = GORGUL_ATTACK_TEXTURE
-			elif moving and boss_frame == 1:
+			elif moving and locomotion_frame == 1:
 				sprite.texture = GORGUL_MOVE_TEXTURE
-			elif moving and boss_frame == 2:
+			elif moving and locomotion_frame == 2:
 				sprite.texture = GORGUL_MOVE_THIRD
 			else:
 				sprite.texture = GORGUL_BASE_TEXTURE
