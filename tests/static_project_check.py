@@ -30,7 +30,7 @@ assert 'fposmod(elapsed * 2.2' in backdrop
 for contract in (
     "GROUND_ACCELERATION", "GROUND_FRICTION", "AIR_ACCELERATION",
     "jump_buffer", "coyote_time", "landing_time", "attack_time",
-    "func _update_visual(", "RUN_TEXTURE_ALT", "RUN_TEXTURE_THIRD", "JUMP_TEXTURE", "FALL_TEXTURE", "LAND_TEXTURE", "run_step", "run_frame", "ATTACK_TEXTURE",
+    "func _update_visual(", "RUN_TEXTURE_ALT", "RUN_TEXTURE_THIRD", "JUMP_TEXTURE", "FALL_TEXTURE", "LAND_TEXTURE", "run_step", "run_frame", "ATTACK_READY_TEXTURE", "ATTACK_TEXTURE", "ATTACK_FOLLOW_TEXTURE",
 ):
     assert contract in player, f"Missing player movement/animation contract: {contract}"
 assert "move_and_slide()" in player
@@ -38,6 +38,8 @@ assert "health_changed.emit(health)" in player
 assert "sprite.texture = JUMP_TEXTURE" in player
 assert "sprite.texture = FALL_TEXTURE" in player
 assert "sprite.texture = LAND_TEXTURE" in player
+assert "sprite.texture = ATTACK_READY_TEXTURE" in player
+assert "sprite.texture = ATTACK_FOLLOW_TEXTURE" in player
 assert "attacked.emit()" in player
 
 for contract in (
@@ -62,7 +64,7 @@ for asset in (
     "aurelia_environment.svg", "goblin_forest_environment.svg",
     "arven_run_3.svg", "goblin_run_3.svg", "slime_move_3.svg", "gorgul_move_2.svg", "gorgul_move_3.svg",
     "goblin_forest_props.svg", "aurelia_foreground.svg",
-    "goblin_forest_foreground.svg", "arven_run_alt.svg", "arven_jump.svg", "arven_fall.svg", "arven_land.svg", "goblin_attack.svg", "slime_attack.svg",
+    "goblin_forest_foreground.svg", "arven_run_alt.svg", "arven_jump.svg", "arven_fall.svg", "arven_land.svg", "arven_attack_ready.svg", "arven_attack_follow.svg", "goblin_attack.svg", "slime_attack.svg",
     "slime_move.svg", "goblin_run.svg", "gorgul_attack.svg",
 ):
     assert (ROOT / "assets" / asset).is_file(), f"Missing asset: {asset}"
