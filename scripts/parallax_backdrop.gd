@@ -1,20 +1,36 @@
 extends Node2D
-## Layered distant scenery for Aurelia's side-scrolling world.
-## Geometry is intentionally sparse at this depth so the player and landmarks stay readable.
+## Layered dusk scenery with independent depth rates for a long side-scrolling route.
 
 const WORLD_WIDTH := 2280.0
 
 var follow_camera: Camera2D
+var camera_x := 0.0
+var elapsed := 0.0
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	elapsed += delta
 	if is_instance_valid(follow_camera):
-		position.x = follow_camera.global_position.x * 0.66
+		camera_x = follow_camera.global_position.x
+		position.x = camera_x * 0.66
+	queue_redraw()
 
 func _draw() -> void:
+	_draw_horizon_haze()
+	draw_set_transform(Vector2(-camera_x * 0.31, 0.0))
 	_draw_far_ridge()
 	_draw_mountain_chain()
+	draw_set_transform(Vector2(-camera_x * 0.14, 0.0))
 	_draw_distant_spires()
+	draw_set_transform(Vector2.ZERO)
 	_draw_cloud_bands()
+
+func _draw_horizon_haze() -> void:
+	draw_rect(Rect2(0.0, 118.0, WORLD_WIDTH, 42.0), Color("#b17a69", 0.075))
+	draw_rect(Rect2(0.0, 153.0, WORLD_WIDTH, 26.0), Color("#8c6a67", 0.07))
+	draw_rect(Rect2(0.0, 178.0, WORLD_WIDTH, 18.0), Color("#65717a", 0.055))
+	for x in range(70, int(WORLD_WIDTH), 240):
+		var pulse := 0.035 + (sin(elapsed * 0.42 + float(x) * 0.013) + 1.0) * 0.012
+		draw_rect(Rect2(float(x), 137.0 + sin(float(x) * 0.021) * 4.0, 68.0, 2.0), Color(0.84, 0.62, 0.49, pulse))
 
 func _draw_far_ridge() -> void:
 	_draw_polygon([
@@ -73,7 +89,7 @@ func _draw_cloud_bands() -> void:
 		[760.0, 68.0, 48.0], [1110.0, 48.0, 64.0],
 		[1510.0, 61.0, 58.0], [1900.0, 39.0, 76.0]
 	]:
-		var x: float = cloud[0]
+		var x: float = cloud[0] + fposmod(elapsed * 2.2 + float(cloud[0]) * 0.03, 46.0) - 23.0
 		var y: float = cloud[1]
 		var width: float = cloud[2]
 		var shade := Color("#506072", 0.26)
