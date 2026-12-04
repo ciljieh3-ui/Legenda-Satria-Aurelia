@@ -25,4 +25,12 @@ assert "func _build_forest_props() -> void:" in forest
 assert "AtlasTexture.new()" in forest
 assert "atlas_texture.region = prop[\"region\"]" in forest
 
-print("PASS: three persistent landmarks, one-time discovery rewards, HUD count, and source-atlas forest props")
+assert '"checkpoint_x": 90.0' in save
+assert "func save_checkpoint(position_x: float) -> void:" in save
+assert "if next_checkpoint <= float(data[\"checkpoint_x\"]):" in save
+assert "func collect_fragment(fragment_id: int) -> void:" in save
+assert "if fragment_id < 0 or has_fragment(fragment_id):" in save
+assert "checkpoint = float(save_manager.data.get(\"checkpoint_x\", 90.0))" in game
+assert "player.position = Vector2(checkpoint, 170.0)" in game
+
+print("PASS: persistent landmarks, fragments, forward-only checkpoint restore, HUD count, and source-atlas forest props")
