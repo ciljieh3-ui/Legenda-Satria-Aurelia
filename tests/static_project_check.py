@@ -104,6 +104,7 @@ assert "FOREST_ENVIRONMENT" in living_forest
 assert "FOREST_FOREGROUND" in living_forest
 for contract in (
     "func _build_stream()", "func _build_mist()", "Line2D.new()",
+    "water.z_index = 4", "ripple.z_index = 5",
     "Polygon2D.new()", "stream_ripples.append(ripple)",
     "mist_bands.append(mist)", "canopy.rotation = sin",
     "ripple.set_meta(\"origin\", ripple.position)", "ripple.get_meta(\"origin\")",
