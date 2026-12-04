@@ -87,6 +87,14 @@
       "source": "Original project code authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
       "status": "implemented; Godot runtime visual review pending"
+    },
+    {
+      "path": "scripts/game.gd",
+      "role": "Aurelia city facade details: masonry joints, lit windows, crenellations, banners",
+      "format": "Godot GDScript pixel geometry",
+      "source": "Original project code authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "implemented; Godot runtime visual review pending"
     }
   ],
   "external_candidates": [
