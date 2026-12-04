@@ -103,6 +103,14 @@
       "source": "Original project code authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
       "status": "implemented; Godot runtime visual review pending"
+    },
+    {
+      "path": "scripts/player.gd",
+      "role": "Arven grounded, airborne, idle, action, and damage visual state feedback",
+      "format": "Godot GDScript Sprite2D animation control",
+      "source": "Original project code authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "implemented; Godot runtime animation review pending"
     }
   ],
   "external_candidates": [
