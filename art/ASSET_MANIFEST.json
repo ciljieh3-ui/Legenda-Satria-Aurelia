@@ -1,0 +1,63 @@
+{
+  "project": "Legenda Satria Aurelia",
+  "art_direction": "art/ART_DIRECTION.md",
+  "engine": "Godot 4.7",
+  "viewport": [480, 270],
+  "filter": "nearest",
+  "assets": [
+    {
+      "path": "assets/arven_idle.svg",
+      "role": "player idle pose",
+      "canvas": [48, 64],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "updated; runtime visual review pending"
+    },
+    {
+      "path": "assets/arven_run.svg",
+      "role": "player run pose",
+      "canvas": [48, 64],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "updated; runtime visual review pending"
+    },
+    {
+      "path": "assets/arven_attack.svg",
+      "role": "player action pose",
+      "canvas": [56, 64],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "updated; runtime visual review pending"
+    },
+    {
+      "path": "assets/slime.svg",
+      "role": "slime creature",
+      "canvas": [40, 32],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "updated; runtime visual review pending"
+    },
+    {
+      "path": "assets/goblin.svg",
+      "role": "goblin creature",
+      "canvas": [40, 52],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "updated; runtime visual review pending"
+    },
+    {
+      "path": "assets/aurelia_sky.svg",
+      "role": "dusk atmosphere and distant mountain layers",
+      "canvas": [480, 270],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "updated; runtime visual review pending"
+    }
+  ]
+}
