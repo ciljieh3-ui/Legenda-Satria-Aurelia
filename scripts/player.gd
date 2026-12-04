@@ -30,6 +30,7 @@ var attack_time := 0.0
 var jump_buffer := 0.0
 var coyote_time := 0.0
 var landing_time := 0.0
+var hit_reaction_time := 0.0
 var was_on_floor := false
 var animation_clock := 0.0
 var touch_left := false
@@ -49,6 +50,7 @@ func _physics_process(delta: float) -> void:
 	dash_time = maxf(0.0, dash_time - delta)
 	dash_cooldown = maxf(0.0, dash_cooldown - delta)
 	landing_time = maxf(0.0, landing_time - delta)
+	hit_reaction_time = maxf(0.0, hit_reaction_time - delta)
 	jump_buffer = maxf(0.0, jump_buffer - delta)
 
 	var axis := Input.get_axis("move_left", "move_right")
@@ -124,6 +126,20 @@ func _update_visual(axis: float) -> void:
 		offset_x = float(facing) * (anticipation * -2.0 + strike * 5.0 + follow_through * 1.5)
 		offset_y += anticipation * 1.5 - strike * 1.5 + follow_through * 0.8
 		tilt = float(facing) * (-anticipation * 0.055 + strike * 0.075 - follow_through * 0.025)
+	elif hit_reaction_time > 0.0:
+		sprite.texture = IDLE_TEXTURE
+		var recoil := hit_reaction_time / 0.22
+		stretch = Vector2(1.0 + recoil * 0.10, 1.0 - recoil * 0.12)
+		offset_x = -float(facing) * recoil * 3.0
+		offset_y -= recoil * 1.5
+		tilt = -float(facing) * recoil * 0.06
+	elif dash_time > 0.0:
+		sprite.texture = RUN_TEXTURE
+		var dash_progress := dash_time / 0.18
+		stretch = Vector2(1.18 + dash_progress * 0.08, 0.82 - dash_progress * 0.06)
+		offset_x = float(facing) * 2.0
+		offset_y = -5.0
+		tilt = float(facing) * 0.10
 	elif landing_time > 0.0:
 		sprite.texture = RUN_TEXTURE
 		var impact := landing_time / 0.15
@@ -172,6 +188,7 @@ func take_damage(amount: int, source_x: float) -> void:
 	if invulnerable > 0.0:
 		return
 	health = maxi(0, health - amount)
+	hit_reaction_time = 0.22
 	invulnerable = 0.65
 	velocity.x = -signf(source_x - global_position.x) * 115.0
 	velocity.y = -115.0
