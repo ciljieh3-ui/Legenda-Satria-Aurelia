@@ -59,6 +59,8 @@ var root_switch_visual: Sprite2D
 var secret_altar_visual: Sprite2D
 var root_switch_position := Vector2(1780.0, 170.0)
 var root_gate_open := false
+var canopy_lift: AnimatableBody2D
+var canopy_lift_elapsed := 0.0
 
 func _ready() -> void:
 	save_manager = Node.new()
@@ -149,6 +151,7 @@ func _build_world() -> void:
 	_build_root_gate()
 	_build_secret_canopy_route()
 	_build_spring_mushrooms()
+	_build_canopy_lift()
 
 	var parallax_backdrop := Node2D.new()
 	parallax_backdrop.set_script(BACKDROP_SCRIPT)
@@ -266,6 +269,41 @@ func _on_spring_mushroom_body_entered(body: Node2D) -> void:
 	level_notice = "JAMUR PANTUL  ·  LOMPAT LEBIH TINGGI"
 	level_notice_time = 1.8
 	_refresh_hud()
+
+
+func _build_canopy_lift() -> void:
+	canopy_lift = AnimatableBody2D.new()
+	canopy_lift.name = "CanopyRootLift"
+	canopy_lift.position = Vector2(1355.0, 150.0)
+	canopy_lift.sync_to_physics = true
+	var lift_collision := CollisionShape2D.new()
+	var lift_shape := RectangleShape2D.new()
+	lift_shape.size = Vector2(54.0, 10.0)
+	lift_collision.shape = lift_shape
+	canopy_lift.add_child(lift_collision)
+
+	var stone_base := Polygon2D.new()
+	stone_base.polygon = PackedVector2Array([
+		Vector2(-27.0, -4.0), Vector2(27.0, -4.0),
+		Vector2(23.0, 8.0), Vector2(-23.0, 8.0)
+	])
+	stone_base.color = Color("#384438")
+	canopy_lift.add_child(stone_base)
+	var moss_cap := Polygon2D.new()
+	moss_cap.polygon = PackedVector2Array([
+		Vector2(-27.0, -6.0), Vector2(27.0, -6.0),
+		Vector2(23.0, -1.0), Vector2(-23.0, -1.0)
+	])
+	moss_cap.color = Color("#91a36a")
+	canopy_lift.add_child(moss_cap)
+	var root_mark := Polygon2D.new()
+	root_mark.polygon = PackedVector2Array([
+		Vector2(-5.0, -5.0), Vector2(0.0, -9.0),
+		Vector2(5.0, -5.0), Vector2(0.0, -2.0)
+	])
+	root_mark.color = Color("#d8c28d")
+	canopy_lift.add_child(root_mark)
+	add_child(canopy_lift)
 
 func _build_secret_canopy_route() -> void:
 	var altar_texture := AtlasTexture.new()
@@ -784,6 +822,8 @@ func _physics_process(_delta: float) -> void:
 	boss_hud.visible = game_state == "playing" and is_instance_valid(region_boss) and player.global_position.distance_to(region_boss.global_position) < 480.0
 	if game_state != "playing":
 		return
+	canopy_lift_elapsed += _delta * 1.1
+	canopy_lift.position.y = 150.0 + sin(canopy_lift_elapsed) * 27.0
 	player.environmental_wind = Vector2.ZERO
 	if player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
 		var gust_phase := float(Time.get_ticks_msec()) * 0.0018
