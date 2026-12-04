@@ -20,9 +20,10 @@ func _initialize() -> void:
 	assert(not first.unlock_root_gate())
 
 	first.collect_fragment(4)
+	first.collect_fragment(8)
 	first.collect_fragment(4)
 	assert(first.has_fragment(4))
-	assert(first.data["fragments"].size() == 1)
+	assert(first.data["fragments"].size() == 2)
 
 	first.save_checkpoint(1450.0)
 	first.save_checkpoint(820.0)
@@ -34,7 +35,8 @@ func _initialize() -> void:
 	assert(restored.has_discovery("old_root_gate"))
 	assert(restored.data["discoveries"].size() == 1)
 	assert(restored.has_fragment(4))
-	assert(restored.data["fragments"].size() == 1)
+	assert(restored.data["fragments"].size() == 2)
+	assert(restored.has_fragment(8))
 	assert(is_equal_approx(float(restored.data["checkpoint_x"]), 1450.0))
 	assert(restored.is_root_gate_open())
 
