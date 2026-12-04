@@ -19,7 +19,7 @@ assert 'path="res://scripts/game.gd"' in scene
 assert 'res://assets/' in game
 assert 'preload("res://scripts/parallax_backdrop.gd")' in game
 assert 'parallax_backdrop.set_script(BACKDROP_SCRIPT)' in game
-assert 'follow_camera.global_position.x * 0.34' in backdrop
+assert 'follow_camera.global_position.x * 0.66' in backdrop
 assert '_draw_mountain_chain()' in backdrop and '_draw_distant_spires()' in backdrop
 assert not re.search(r'ATLAS_PNG|BG_SKY|BG_TOWN|lsa_world|house-a\.png|house-b\.png|house-c\.png', game)
 for svg in (ROOT / "assets").glob("*.svg"):
