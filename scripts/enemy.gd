@@ -13,9 +13,11 @@ const VERTICAL_TOLERANCE := 48.0
 const SLIME_BASE_TEXTURE = preload("res://assets/slime.svg")
 const SLIME_MOVE_TEXTURE = preload("res://assets/slime_move.svg")
 const SLIME_MOVE_THIRD = preload("res://assets/slime_move_3.svg")
+const SLIME_ATTACK_TEXTURE = preload("res://assets/slime_attack.svg")
 const GOBLIN_BASE_TEXTURE = preload("res://assets/goblin.svg")
 const GOBLIN_MOVE_TEXTURE = preload("res://assets/goblin_run.svg")
 const GOBLIN_MOVE_THIRD = preload("res://assets/goblin_run_3.svg")
+const GOBLIN_ATTACK_TEXTURE = preload("res://assets/goblin_attack.svg")
 const GORGUL_BASE_TEXTURE = preload("res://assets/gorgul.svg")
 const GORGUL_ATTACK_TEXTURE = preload("res://assets/gorgul_attack.svg")
 const GORGUL_MOVE_TEXTURE = preload("res://assets/gorgul_move_2.svg")
@@ -134,7 +136,10 @@ func _update_visual() -> void:
 
 	match creature_kind:
 		"slime":
-			sprite.texture = SLIME_BASE_TEXTURE if not moving or locomotion_frame == 0 else (SLIME_MOVE_TEXTURE if locomotion_frame == 1 else SLIME_MOVE_THIRD)
+			if state == BrainState.WINDUP:
+				sprite.texture = SLIME_ATTACK_TEXTURE
+			else:
+				sprite.texture = SLIME_BASE_TEXTURE if not moving or locomotion_frame == 0 else (SLIME_MOVE_TEXTURE if locomotion_frame == 1 else SLIME_MOVE_THIRD)
 			if state == BrainState.WINDUP:
 				var charge := 1.0 - clampf(state_time / 0.22, 0.0, 1.0)
 				squash = Vector2(1.12 + charge * 0.08, 0.84 - charge * 0.10)
@@ -147,7 +152,10 @@ func _update_visual() -> void:
 			else:
 				squash = Vector2(1.0 + sin(phase * 0.45) * 0.035, 1.0 - sin(phase * 0.45) * 0.035)
 		"goblin":
-			sprite.texture = GOBLIN_BASE_TEXTURE if not moving or locomotion_frame == 0 else (GOBLIN_MOVE_TEXTURE if locomotion_frame == 1 else GOBLIN_MOVE_THIRD)
+			if state == BrainState.WINDUP:
+				sprite.texture = GOBLIN_ATTACK_TEXTURE
+			else:
+				sprite.texture = GOBLIN_BASE_TEXTURE if not moving or locomotion_frame == 0 else (GOBLIN_MOVE_TEXTURE if locomotion_frame == 1 else GOBLIN_MOVE_THIRD)
 			if state == BrainState.WINDUP:
 				var charge := 1.0 - clampf(state_time / 0.22, 0.0, 1.0)
 				squash = Vector2(1.04 + charge * 0.05, 0.96 - charge * 0.08)
