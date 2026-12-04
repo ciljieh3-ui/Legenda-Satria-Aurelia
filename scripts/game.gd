@@ -550,6 +550,8 @@ func _draw_city() -> void:
 	_draw_watchtower(1978.0, 98.0, 64.0, Color("#5a6871"), Color("#604246"))
 	for x in [246.0, 588.0, 1352.0, 1810.0]:
 		_draw_tree(x)
+	_draw_market_stall(535.0, Color("#8b4d4b"), Color("#d1a76a"))
+	_draw_market_stall(1450.0, Color("#3e596b"), Color("#c9b47b"))
 
 func _draw_roofed_building(x: float, width: float, top: float, wall: Color, roof: Color) -> void:
 	draw_rect(Rect2(x, top + 19.0, width, 211.0 - top), Color("#182c3b"))
@@ -629,6 +631,29 @@ func _draw_ground() -> void:
 		draw_rect(Rect2(x - 7, 160, 19, 7), Color("#9a784c"))
 		draw_rect(Rect2(x - 3, 143, 11, 17), Color("#e4b85f"))
 		draw_rect(Rect2(x, 146, 5, 11), Color("#fff0b2"))
+
+
+func _draw_market_stall(x: float, canopy: Color, trim: Color) -> void:
+	draw_rect(Rect2(x + 3.0, 181.0, 3.0, 49.0), Color("#493c35"))
+	draw_rect(Rect2(x + 65.0, 181.0, 3.0, 49.0), Color("#493c35"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(x - 3.0, 183.0), Vector2(x + 14.0, 161.0),
+		Vector2(x + 58.0, 161.0), Vector2(x + 75.0, 183.0)
+	]), canopy)
+	draw_rect(Rect2(x + 5.0, 179.0, 62.0, 4.0), trim)
+	for stripe in range(3):
+		var stripe_x := x + 13.0 + stripe * 19.0
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(stripe_x, 163.0), Vector2(stripe_x + 8.0, 163.0),
+			Vector2(stripe_x + 13.0, 180.0), Vector2(stripe_x - 5.0, 180.0)
+		]), trim.darkened(0.12))
+	draw_rect(Rect2(x, 198.0, 74.0, 8.0), Color("#634a3a"))
+	draw_rect(Rect2(x - 2.0, 194.0, 78.0, 5.0), Color("#b18b5b"))
+	draw_rect(Rect2(x + 9.0, 187.0, 13.0, 7.0), Color("#b77c4e"))
+	draw_rect(Rect2(x + 28.0, 186.0, 12.0, 8.0), Color("#8e9b67"))
+	draw_rect(Rect2(x + 48.0, 187.0, 14.0, 7.0), Color("#b8a16d"))
+	draw_rect(Rect2(x + 11.0, 208.0, 9.0, 13.0), Color("#79583f"))
+	draw_rect(Rect2(x + 12.0, 210.0, 7.0, 2.0), Color("#b18b5b"))
 
 func _draw_tree(x: float) -> void:
 	draw_rect(Rect2(x - 3, 207, 8, 23), Color("#493a32"))
