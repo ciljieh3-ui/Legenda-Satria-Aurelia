@@ -74,3 +74,8 @@ Three distinct unarmed civilian silhouettes now occupy selected points along the
 ## Player motion feedback pass
 
 Arven now distinguishes grounded movement, airborne travel, idle breathing, and active action with small whole-pixel offsets. Temporary damage protection also has a restrained visibility cue. The animation uses the existing sprite family and preserves the original character design; final motion quality must be reviewed in Godot at native scale.
+
+
+## Aurelia dusk depth and street life
+
+The backdrop separates distant ridge, mountain, and spire movement into independent camera rates. Low-opacity horizon bands and slow cloud drift add atmospheric motion without full-screen particle systems. Two market stalls add readable street-life landmarks to the opening city route. These are authored Godot pixel-geometry details, not imported third-party art; native-resolution in-engine review remains pending.
