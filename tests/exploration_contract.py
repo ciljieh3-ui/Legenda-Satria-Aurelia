@@ -20,10 +20,10 @@ assert "progression.grant_experience(18)" in game
 assert "_count_discovered_landmarks()" in game
 assert '"SEGEL %d/9  ·  TEMUAN %d/4"' in game
 assert "func _draw_landmark_signals() -> void:" in game
-assert "const FOREST_PROPS := preload(\"res://assets/goblin_forest_props.svg\")" in forest
-assert "func _build_forest_props() -> void:" in forest
-assert "AtlasTexture.new()" in forest
-assert "atlas_texture.region = prop[\"region\"]" in forest
+assert "const FOREST_PROPS" not in forest
+assert "func _build_understory() -> void:" in forest
+assert "var swaying_plants: Array[Node2D] = []" in forest
+assert "Tree silhouettes remain the unmodified CC0 Karisori source layers above." in forest
 
 assert '"checkpoint_x": 90.0' in save
 assert "func save_checkpoint(position_x: float) -> void:" in save
@@ -42,20 +42,21 @@ assert "func _activate_root_switch() -> void:" in game
 assert "root_gate_collision.set_deferred(\"disabled\", true)" in game
 assert "interact_control.visible = not root_gate_open" in game
 
-assert "var root_switch_visual: Sprite2D" in game
-assert "root_switch_visual.texture = switch_texture" in game
+assert "var root_switch_visual: Node2D" in game
+assert 'root_switch_visual.name = "RootRuneSwitchVisual"' in game
+assert 'rune_mark.color = Color("#e5ca7c")' in game
 assert "root_switch_visual.visible = false" in game
 assert 'opening.tween_property(root_gate_visual, "position:y"' in game
-assert 'opening.tween_property(root_gate_visual, "modulate:a"' in game
-assert "switch_texture.region = Rect2(192.0, 0.0, 40.0, 52.0)" in game
+assert 'opening.tween_property(root_gate_visual, "scale"' in game
+assert 'root_gate_visual.name = "AncientRootGateVisual"' in game
 
 
 
 assert '{"id": 8, "x": 1650.0, "y": 82.0, "taken": save_manager.has_fragment(8)}' in game
 assert '"SEGEL %d/9  ·  TEMUAN %d/4"' in game
 assert "func _build_secret_canopy_route() -> void:" in game
-assert 'altar_texture.atlas = load("res://assets/goblin_forest_props.svg")' in game
-assert 'altar_texture.region = Rect2(64.0, 64.0, 48.0, 48.0)' in game
+assert 'secret_altar_visual.name = "CanopyArchiveAltar"' in game
+assert 'altar_crystal.color = Color("#a9c58b")' in game
 assert "secret_altar_visual.visible = not save_manager.has_discovery(\"canopy_archive\")" in game
 assert 'str(landmark["id"]) == "canopy_archive"' in game
 assert "[1565.0, 160.0, 60.0]" in game
@@ -64,9 +65,9 @@ assert "[1650.0, 108.0, 92.0]" in game
 
 assert "_build_spring_mushrooms()" in game
 assert "func _build_spring_mushrooms() -> void:" in game
-assert 'texture.atlas = load("res://assets/goblin_forest_props.svg")' in game
-assert "Rect2(96.0, 0.0, 32.0, 52.0)" in game
-assert "Rect2(144.0, 0.0, 32.0, 52.0)" in game
+assert 'mushroom.name = "SpringMushroomVisual"' in game
+assert 'cap.color = Color("#b56b55") if index == 0 else Color("#c28b59")' in game
+assert 'spot.color = Color("#ead7a3")' in game
 assert "func _on_spring_mushroom_body_entered(body: Node2D) -> void:" in game
 assert "player.velocity.y = -390.0" in game
 assert "bounce_zone.body_entered.connect(_on_spring_mushroom_body_entered)" in game
