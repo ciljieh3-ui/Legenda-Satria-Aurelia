@@ -8,7 +8,7 @@ var follow_camera: Camera2D
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(follow_camera):
-		position.x = -follow_camera.global_position.x * 0.34
+		position.x = follow_camera.global_position.x * 0.66
 
 func _draw() -> void:
 	_draw_far_ridge()
