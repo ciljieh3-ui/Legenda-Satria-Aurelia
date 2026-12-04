@@ -24,3 +24,6 @@ for name, passed in checks.items():
     print(("PASS" if passed else "FAIL") + ": " + name)
 assert not failed, "Progression contract failed: " + ", ".join(failed)
 print(f"PASS: {len(checks)} progression contracts")
+
+assert "window/handheld/orientation=0" in (ROOT / "project.godot").read_text(encoding="utf-8"), "Android should launch in landscape for the 16:9 game viewport"
+assert "GORGUL  ·  PENJAGA GERBANG" in game, "Boss encounter should have an in-range nameplate"

@@ -16,6 +16,7 @@ var camera: Camera2D
 var save_manager: Node
 var progression: CharacterProgression
 var progress_hud: Label
+var boss_hud: Label
 var ui: CanvasLayer
 var hud: Label
 var health_hud: Label
@@ -148,6 +149,11 @@ func _build_interface() -> void:
 	hud = _label(root, Vector2(12, 8), 11, Color("#f2e5c4"))
 	health_hud = _label(root, Vector2(12, 23), 10, Color("#eaa19a"))
 	progress_hud = _label(root, Vector2(12, 37), 9, Color("#d8c28d"))
+	boss_hud = _label(root, Vector2(165, 8), 9, Color("#e8c978"))
+	boss_hud.size = Vector2(150, 16)
+	boss_hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_hud.text = "GORGUL  ·  PENJAGA GERBANG"
+	boss_hud.visible = false
 	_make_controls(root)
 	_make_dialogue(root)
 	_make_menu(root)
@@ -310,6 +316,7 @@ func _show_menu() -> void:
 	menu.visible = true
 	results.visible = false
 	dialogue.visible = false
+	boss_hud.visible = false
 	player.set_physics_process(false)
 	_set_gameplay_controls(false)
 	for enemy in enemies:
@@ -455,6 +462,7 @@ func _physics_process(_delta: float) -> void:
 		level_notice_time = maxf(0.0, level_notice_time - _delta)
 		if level_notice_time == 0.0:
 			_refresh_hud()
+	boss_hud.visible = game_state == "playing" and is_instance_valid(region_boss) and player.global_position.distance_to(region_boss.global_position) < 480.0
 	if game_state != "playing":
 		return
 	for item in items:
