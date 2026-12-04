@@ -13,6 +13,8 @@ assert 'run/main_scene="res://scenes/main.tscn"' in project
 assert 'path="res://scripts/game.gd"' in scene
 assert 'preload("res://assets/aurelia_environment.svg")' in game
 assert 'draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)' in game
+assert 'hero_sprite.name = "Sprite2D"' in game
+assert 'sprite.name = "Sprite2D"' in game
 assert '_draw_city()' in game
 assert "func _draw_gate(" not in game
 assert "func _draw_market_stall(" not in game

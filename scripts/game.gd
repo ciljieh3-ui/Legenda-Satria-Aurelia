@@ -89,6 +89,7 @@ func _build_world() -> void:
 	player = PLAYER_SCRIPT.new()
 	player.position = Vector2(90, 170)
 	var hero_sprite := Sprite2D.new()
+	hero_sprite.name = "Sprite2D"
 	hero_sprite.texture = load("res://assets/arven_idle.svg")
 	hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	hero_sprite.position.y = -7.0

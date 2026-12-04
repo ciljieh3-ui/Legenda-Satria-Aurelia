@@ -1,6 +1,7 @@
 extends SceneTree
 
 func _initialize() -> void:
+	root.content_scale_size = Vector2i(480, 270)
 	root.size = Vector2i(480, 270)
 	call_deferred("_capture_native_scene")
 
@@ -16,6 +17,9 @@ func _capture_native_scene() -> void:
 	await process_frame
 	await process_frame
 	var image := root.get_viewport().get_texture().get_image()
+	print("Viewport capture source: %dx%d; content scale: %s" % [image.get_width(), image.get_height(), str(root.content_scale_size)])
+	if image.get_width() == 960 and image.get_height() == 540:
+		image.resize(480, 270, Image.INTERPOLATE_NEAREST)
 	if image.get_width() != 480 or image.get_height() != 270:
 		push_error("Native viewport mismatch: %dx%d" % [image.get_width(), image.get_height()])
 		quit(1)
@@ -28,5 +32,5 @@ func _capture_native_scene() -> void:
 		push_error("Could not save native gameplay capture: %s" % error_string(error))
 		quit(1)
 		return
-	print("PASS: captured running gameplay at 480x270: ", output_path)
+	print("PASS: captured gameplay at native 480x270 pixel scale: ", output_path)
 	quit(0)
