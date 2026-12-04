@@ -31,6 +31,10 @@ assert '_draw_horizon_haze()' in backdrop
 assert 'queue_redraw()' in backdrop
 assert 'fposmod(elapsed * 2.2' in backdrop
 assert 'var moving := absf(velocity.x) > 12.0 and grounded' in player
+assert 'var phase := animation_clock * 12.0' in player
+assert 'var breath := sin(animation_clock * 2.4)' in player
+assert 'sprite.scale = Vector2(1.0, 1.0 + breath * 0.018)' in player
+assert 'sprite.rotation = sin(animation_clock * 1.2) * 0.008' in player
 assert 'sprite.position.y = -8.0 if run_frame == 0 else -6.0' in player
 assert 'sprite.modulate = Color(1.0, 1.0, 1.0, 0.62)' in player
 assert '_draw_mountain_chain()' in backdrop and '_draw_distant_spires()' in backdrop
