@@ -9,6 +9,7 @@ const JUMP_VELOCITY := -300.0
 const GRAVITY := 820.0
 const IDLE_TEXTURE := preload("res://assets/arven_idle.svg")
 const RUN_TEXTURE := preload("res://assets/arven_run.svg")
+const RUN_TEXTURE_ALT := preload("res://assets/arven_run_alt.svg")
 const ATTACK_TEXTURE := preload("res://assets/arven_attack.svg")
 var max_health := 100
 var attack_damage := 18
@@ -109,7 +110,7 @@ func _update_visual() -> void:
 		sprite.rotation = -0.035 * float(facing)
 	elif moving:
 		var run_frame := int(animation_clock * 10.0) % 2
-		sprite.texture = RUN_TEXTURE if run_frame == 0 else IDLE_TEXTURE
+		sprite.texture = RUN_TEXTURE if run_frame == 0 else RUN_TEXTURE_ALT
 		sprite.position.y = -7.0 + sin(phase) * 1.15
 		var stride := absf(sin(phase))
 		sprite.scale = Vector2(1.0 + stride * 0.025, 1.0 - stride * 0.03)

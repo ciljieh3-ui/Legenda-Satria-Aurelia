@@ -143,6 +143,54 @@
       "source": "Original project code authored for this repository",
       "license": "Project-original",
       "status": "updated; static and Godot validation pending"
+    },
+    {
+      "path": "assets/arven_run_alt.svg",
+      "role": "alternate Arven running frame on the existing 48x64 character canvas",
+      "canvas": [
+        48,
+        64
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated into two-frame run cycle; native runtime review pending"
+    },
+    {
+      "path": "assets/slime_move.svg",
+      "role": "alternate compressed slime movement frame",
+      "canvas": [
+        40,
+        32
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated into two-frame movement cycle; native runtime review pending"
+    },
+    {
+      "path": "assets/goblin_run.svg",
+      "role": "alternate goblin stride frame",
+      "canvas": [
+        40,
+        52
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated into two-frame movement cycle; native runtime review pending"
+    },
+    {
+      "path": "assets/gorgul_attack.svg",
+      "role": "alternate Gorgul movement/action frame",
+      "canvas": [
+        96,
+        80
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated into two-frame movement cycle; native runtime review pending"
     }
   ],
   "external_candidates": [

@@ -139,6 +139,7 @@ func _spawn_enemy(x: float, is_slime: bool, is_boss: bool = false) -> void:
 	var enemy: SlimeEnemy = ENEMY_SCRIPT.new()
 	enemy.position = Vector2(x, GROUND_Y - (34.0 if is_boss else 24.0))
 	enemy.target = player
+	enemy.creature_kind = "boss" if is_boss else ("slime" if is_slime else "goblin")
 	enemy.set_physics_process(false)
 	if is_boss:
 		enemy.is_boss = true

@@ -4,6 +4,12 @@ class_name SlimeEnemy
 signal defeated
 
 const GRAVITY := 820.0
+const SLIME_BASE_TEXTURE := preload("res://assets/slime.svg")
+const SLIME_MOVE_TEXTURE := preload("res://assets/slime_move.svg")
+const GOBLIN_BASE_TEXTURE := preload("res://assets/goblin.svg")
+const GOBLIN_MOVE_TEXTURE := preload("res://assets/goblin_run.svg")
+const GORGUL_BASE_TEXTURE := preload("res://assets/gorgul.svg")
+const GORGUL_MOVE_TEXTURE := preload("res://assets/gorgul_attack.svg")
 var health := 32
 var speed := 34.0
 var direction := -1.0
@@ -13,6 +19,7 @@ var attack_windup := 0.0
 var hit_stun := 0.0
 var hit_flash := 0.0
 var is_boss := false
+var creature_kind := "slime"
 var phase_two := false
 var home_x := 0.0
 var animation_clock := 0.0
@@ -58,6 +65,15 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	if sprite:
 		sprite.flip_h = direction < 0.0
+		var moving := absf(velocity.x) > 5.0
+		var frame := int(animation_clock * (8.0 if moving else 2.5)) % 2
+		match creature_kind:
+			"slime":
+				sprite.texture = SLIME_MOVE_TEXTURE if moving and frame == 1 else SLIME_BASE_TEXTURE
+			"goblin":
+				sprite.texture = GOBLIN_MOVE_TEXTURE if moving and frame == 1 else GOBLIN_BASE_TEXTURE
+			"boss":
+				sprite.texture = GORGUL_MOVE_TEXTURE if moving and frame == 1 else GORGUL_BASE_TEXTURE
 		var bob := sin(animation_clock * (8.0 if is_boss else 10.0))
 		sprite.scale = Vector2(1.0 + absf(bob) * 0.035, 1.0 - absf(bob) * 0.045)
 		sprite.modulate = Color("#ffb5a5") if hit_flash > 0.0 else Color.WHITE

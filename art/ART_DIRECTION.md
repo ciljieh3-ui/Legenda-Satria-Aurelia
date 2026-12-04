@@ -92,3 +92,10 @@ Arven retains the established 48x64 pixel-art silhouette and navy/steel/gold pal
 - Hutan Goblin has a distinct 2280 × 270 concept environment in a deep-canopy palette: overlapping old-growth trunks, root silhouettes, mossy ruins, fungi, hanging vines, and a single stone shrine landmark. It is an art-direction asset for the next region, not yet a playable level.
 - A 256 × 128 forest prop sheet groups trees, mushrooms, rocks, roots, and ruin details on a consistent 48 px cell rhythm. Props remain original project artwork; no external pack is redistributed.
 - Review remains pending until the assets are imported and inspected in a running Godot scene at 480 × 270. SVG source dimensions do not substitute for runtime visual approval.
+
+
+## Character and creature animation family pass
+
+- Arven's run cycle alternates two distinct leg poses on the same 48 × 64 canvas; idle and action remain separate states.
+- Slime, goblin, and Gorgul each have a second authored pose on the same canvas as their base sprite. The enemy controller selects frames by creature type and movement state, rather than relying on scale-only bobbing.
+- These are two-frame movement cycles, not a claim of full production animation coverage. Dedicated hit, attack, death, and richer idle frames remain future work and require native-scale review.
