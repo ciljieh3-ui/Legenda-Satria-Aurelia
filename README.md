@@ -35,7 +35,7 @@
 
 ## Kebijakan dan sumber aset
 
-- Tidak ada gambar AI yang digunakan dalam cabang ini.
+- Perubahan ini tidak menambahkan gambar AI. Atlas hutan yang telah diidentifikasi sebagai hasil AI sudah dihapus; audit terhadap seluruh aset lama lain masih harus diselesaikan sebelum proyek dapat diklaim sepenuhnya bebas aset AI.
 - Aset gambar pihak ketiga yang tercatat: Pixel Art Woods oleh Karisori Studio, CC0 1.0, pada `assets/source/karsiori/`; detail sumber dan lisensi ada di `docs/ART_ASSET_SOURCES.md`.
 - Atlas `assets/goblin_forest_props.svg` yang diidentifikasi pemilik proyek sebagai hasil AI telah dihapus. Pengganti mekanisme, jamur, altar, dan aksen tanaman dibuat sebagai geometri runtime Godot, bukan diklaim sebagai aset gambar pihak ketiga.
 
