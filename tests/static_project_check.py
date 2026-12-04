@@ -12,6 +12,8 @@ assert 'func _draw_masonry_seams(' in game
 assert 'func _draw_banner(' in game
 assert '_draw_masonry_seams(x + 7.0' in game
 assert '_draw_banner(1164.0' in game
+assert 'func _draw_citizens()' in game and 'func _draw_citizen(' in game
+assert game.count('_draw_citizen(') >= 4
 
 assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
