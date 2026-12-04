@@ -20,6 +20,18 @@
 - Tree and canopy imagery uses only the documented, unmodified Karisori Studio CC0 source layers. Small spring mushrooms, gate mechanisms, rune markings, altar details, and understory accents are native Godot geometry; they are not presented as third-party source artwork.
 - The former atlas is intentionally not retained as a fallback or hidden dependency.
 
+## Legacy artwork still awaiting replacement
+
+The following SVGs are still referenced by gameplay code but do not have creator/license provenance records in this repository. The project owner has stated that the unprovenanced legacy artwork was AI-generated. They are **not** part of the verified source-art set and must be replaced in a later migration before the game can be described as fully source-art-only:
+
+- Arven: `arven_idle.svg`, `arven_run.svg`, `arven_run_alt.svg`, `arven_run_3.svg`, `arven_jump.svg`, `arven_fall.svg`, `arven_land.svg`, `arven_attack_ready.svg`, `arven_attack.svg`, `arven_attack_follow.svg`.
+- Slime: `slime.svg`, `slime_move.svg`, `slime_move_3.svg`, `slime_attack.svg`, `slime_hit.svg`.
+- Goblin: `goblin.svg`, `goblin_run.svg`, `goblin_run_3.svg`, `goblin_attack.svg`, `goblin_hit.svg`.
+- Gorgul: `gorgul.svg`, `gorgul_attack.svg`, `gorgul_move_2.svg`, `gorgul_move_3.svg`, `gorgul_hit.svg`.
+- Aurelia presentation: `aurelia_environment.svg`, `aurelia_foreground.svg`, `aurelia_sky.svg`, `aurelia_logo.svg`.
+
+This inventory is a replacement queue, not a claim that these files have already been removed. Keep their current runtime references intact until compatible, provenance-verified replacements and animation mappings are ready; do not silently substitute unrelated sprites.
+
 ## Policy
 
 - Do not create game art with generative image models.
