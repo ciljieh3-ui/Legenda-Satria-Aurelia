@@ -6,12 +6,10 @@ const CANOPY := preload("res://assets/source/karsiori/woods_background_layer_3.p
 const FOREGROUND := preload("res://assets/source/karsiori/woods_foreground_layer_6.png")
 
 var elapsed := 0.0
-var foliage: Array[Sprite2D] = []
 var fireflies: Array[Polygon2D] = []
 var motes: Array[Polygon2D] = []
 var mist_bands: Array[Polygon2D] = []
 var stream_ripples: Array[Line2D] = []
-var canopy_sprites: Array[Sprite2D] = []
 
 func _ready() -> void:
 	_build_forest_layers()
@@ -21,12 +19,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	elapsed += delta
-	for index in range(foliage.size()):
-		var sprite := foliage[index]
-		sprite.rotation = sin(elapsed * (0.8 + float(index % 3) * 0.13) + float(index)) * 0.025
-	for index in range(canopy_sprites.size()):
-		var canopy := canopy_sprites[index]
-		canopy.rotation = sin(elapsed * 0.22 + float(index) * 1.8) * 0.006
 	for index in range(fireflies.size()):
 		var fly := fireflies[index]
 		var origin: Vector2 = fly.get_meta("origin")
