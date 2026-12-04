@@ -21,6 +21,8 @@
 - Koin, pos pemeriksaan, kondisi menang/kalah, dan pengulangan bab.
 - Pengalaman (XP), level karakter, peningkatan HP dan kekuatan serangan.
 - Penyimpanan progres karakter secara lokal di perangkat.
+- Tiga landmark pada jalur hutan pembuka dengan status penemuan dan hadiah XP yang tersimpan satu kali.
+- Properti hutan dari atlas sumber proyek, dengan kabut dan partikel lingkungan yang bergerak.
 
 ## Kontrol
 
@@ -45,6 +47,8 @@ GitHub Actions pada cabang `development/godot-rebuild` menjalankan:
 - `tests/static_project_check.py`
 - `tests/story_contract.py`
 - `tests/progression_contract.py`
+- `tests/exploration_contract.py`
+- Tes runtime simpan-muat progres dan penemuan landmark menggunakan Godot 4.7.
 - Impor dan parse proyek menggunakan Godot 4.7 dalam mode headless.
 
 Validasi ini memeriksa struktur dan pemuatan proyek. Validasi belum menggantikan pengujian gameplay langsung maupun pengujian ekspor pada perangkat Android.
