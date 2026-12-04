@@ -7,6 +7,7 @@ project = (ROOT / "project.godot").read_text(encoding="utf-8")
 scene = (ROOT / "scenes/main.tscn").read_text(encoding="utf-8")
 game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
 backdrop = (ROOT / "scripts/parallax_backdrop.gd").read_text(encoding="utf-8")
+player = (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 assert 'func _draw_window(' in game
 assert 'func _draw_masonry_seams(' in game
 assert 'func _draw_banner(' in game
@@ -22,6 +23,9 @@ assert 'res://assets/' in game
 assert 'preload("res://scripts/parallax_backdrop.gd")' in game
 assert 'parallax_backdrop.set_script(BACKDROP_SCRIPT)' in game
 assert 'follow_camera.global_position.x * 0.66' in backdrop
+assert 'var moving := absf(velocity.x) > 12.0 and grounded' in player
+assert 'sprite.position.y = -8.0 if run_frame == 0 else -6.0' in player
+assert 'sprite.modulate = Color(1.0, 1.0, 1.0, 0.62)' in player
 assert '_draw_mountain_chain()' in backdrop and '_draw_distant_spires()' in backdrop
 assert not re.search(r'ATLAS_PNG|BG_SKY|BG_TOWN|lsa_world|house-a\.png|house-b\.png|house-c\.png', game)
 for svg in (ROOT / "assets").glob("*.svg"):
