@@ -131,7 +131,7 @@ func _update_visual() -> void:
 		direction = signf(velocity.x)
 	sprite.flip_h = direction < 0.0
 	var moving := absf(velocity.x) > 5.0
-	var animation_rate := 8.0 if creature_kind == "slime" or creature_kind == "goblin" else 6.5
+	var animation_rate := 8.4 if creature_kind == "slime" else (7.2 if creature_kind == "goblin" else 6.5)
 	var frame_step := animation_clock * animation_rate
 	var phase := frame_step * TAU / 3.0
 	var gait := sin(phase)
