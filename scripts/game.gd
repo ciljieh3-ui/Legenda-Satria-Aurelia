@@ -535,14 +535,17 @@ func _draw_city() -> void:
 		Vector2(0, 230)
 	]), Color("#1b3545"))
 	_draw_roofed_building(82.0, 104.0, 137.0, Color("#6d5b4c"), Color("#563d40"))
+	_draw_banner(466.0, 93.0, 25.0, Color("#8b4d4b"))
 	_draw_watchtower(278.0, 105.0, 52.0, Color("#526170"), Color("#69484a"))
 	_draw_roofed_building(418.0, 118.0, 151.0, Color("#806a54"), Color("#49383e"))
 	_draw_watchtower(644.0, 91.0, 62.0, Color("#5b6870"), Color("#594044"))
 	_draw_roofed_building(790.0, 126.0, 143.0, Color("#77624e"), Color("#634447"))
 	_draw_keep(1040.0)
+	_draw_banner(1164.0, 43.0, 34.0, Color("#8b4d4b"))
 	_draw_roofed_building(1374.0, 112.0, 148.0, Color("#76634f"), Color("#4d3b43"))
 	_draw_watchtower(1586.0, 112.0, 58.0, Color("#52616b"), Color("#6a4746"))
 	_draw_roofed_building(1742.0, 124.0, 145.0, Color("#806c56"), Color("#563c40"))
+	_draw_banner(1804.0, 98.0, 24.0, Color("#4c647c"))
 	_draw_watchtower(1978.0, 98.0, 64.0, Color("#5a6871"), Color("#604246"))
 	for x in [246.0, 588.0, 1352.0, 1810.0]:
 		_draw_tree(x)
@@ -555,10 +558,12 @@ func _draw_roofed_building(x: float, width: float, top: float, wall: Color, roof
 		Vector2(x + width + 9.0, top + 22.0)
 	]), roof)
 	draw_line(Vector2(x - 5.0, top + 22.0), Vector2(x + width * 0.5, top - 11.0), Color("#b18a61"), 2.0)
-	draw_rect(Rect2(x + 13.0, top + 42.0, 12.0, 18.0), Color("#d9b978"))
-	draw_rect(Rect2(x + width - 28.0, top + 42.0, 12.0, 18.0), Color("#d9b978"))
-	draw_rect(Rect2(x + 17.0, top + 46.0, 4.0, 10.0), Color("#344b5a"))
-	draw_rect(Rect2(x + width - 24.0, top + 46.0, 4.0, 10.0), Color("#344b5a"))
+	draw_line(Vector2(x + 7.0, top + 24.0), Vector2(x + width - 7.0, top + 24.0), Color("#c0a078"), 2.0)
+	_draw_window(x + 13.0, top + 42.0, 12.0, 18.0)
+	_draw_window(x + width - 28.0, top + 42.0, 12.0, 18.0)
+	_draw_masonry_seams(x + 7.0, top + 69.0, width - 14.0, 205.0, Color("#493d38", 0.48))
+	draw_rect(Rect2(x + 7.0, top + 29.0, 4.0, 176.0), Color("#b18b62", 0.55))
+	draw_rect(Rect2(x + width - 11.0, top + 29.0, 4.0, 176.0), Color("#3d3c40", 0.48))
 	draw_rect(Rect2(x + width * 0.5 - 9.0, 190.0, 18.0, 40.0), Color("#302d35"))
 	draw_rect(Rect2(x + width * 0.5 - 2.0, 195.0, 4.0, 5.0), Color("#d9b978"))
 
@@ -570,11 +575,11 @@ func _draw_watchtower(x: float, top: float, width: float, wall: Color, roof: Col
 		Vector2(x - 7.0, top + 14.0), Vector2(x + width * 0.5, top - 26.0),
 		Vector2(x + width + 7.0, top + 14.0)
 	]), roof)
-	draw_rect(Rect2(x + width * 0.5 - 8.0, top + 39.0, 16.0, 23.0), Color("#d8b879"))
-	draw_rect(Rect2(x + width * 0.5 - 4.0, top + 43.0, 8.0, 15.0), Color("#344b5b"))
+	_draw_window(x + width * 0.5 - 5.0, top + 39.0, 10.0, 23.0)
+	_draw_masonry_seams(x + 10.0, top + 70.0, width - 20.0, 205.0, Color("#35424b", 0.58))
+	for battlement in range(1, 4):
+		draw_rect(Rect2(x + battlement * (width - 10.0) / 4.0, top + 7.0, 5.0, 7.0), Color("#c3a36c"))
 	draw_rect(Rect2(x + 14.0, 190.0, width - 28.0, 40.0), Color("#293b49"))
-	draw_rect(Rect2(x + 3.0, top + 17.0, 5.0, 10.0), Color("#c3a36c"))
-	draw_rect(Rect2(x + width - 8.0, top + 17.0, 5.0, 10.0), Color("#c3a36c"))
 
 func _draw_keep(x: float) -> void:
 	draw_rect(Rect2(x + 20.0, 105.0, 210.0, 125.0), Color("#1a2e3d"))
@@ -582,6 +587,8 @@ func _draw_keep(x: float) -> void:
 	draw_rect(Rect2(x + 48.0, 126.0, 154.0, 104.0), Color("#8a7159"))
 	draw_rect(Rect2(x + 82.0, 91.0, 86.0, 139.0), Color("#9b805e"))
 	draw_rect(Rect2(x + 89.0, 98.0, 72.0, 132.0), Color("#77634f"))
+	_draw_masonry_seams(x + 31.0, 142.0, 188.0, 225.0, Color("#3d4142", 0.48))
+	_draw_masonry_seams(x + 91.0, 111.0, 68.0, 224.0, Color("#3d4142", 0.48))
 	for tower_x in [x, x + 188.0]:
 		draw_rect(Rect2(tower_x, 88.0, 42.0, 142.0), Color("#8a755b"))
 		draw_rect(Rect2(tower_x - 5.0, 81.0, 52.0, 9.0), Color("#c1a06b"))
@@ -589,7 +596,9 @@ func _draw_keep(x: float) -> void:
 			Vector2(tower_x - 4.0, 82.0), Vector2(tower_x + 21.0, 48.0),
 			Vector2(tower_x + 46.0, 82.0)
 		]), Color("#563d43"))
-		draw_rect(Rect2(tower_x + 16.0, 111.0, 10.0, 19.0), Color("#e0bd78"))
+		_draw_window(tower_x + 16.0, 111.0, 10.0, 19.0)
+		for notch in range(3):
+			draw_rect(Rect2(tower_x + 5.0 + notch * 14.0, 84.0, 7.0, 6.0), Color("#c1a06b"))
 	draw_rect(Rect2(x + 108.0, 164.0, 32.0, 66.0), Color("#2b3039"))
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(x + 105.0, 166.0), Vector2(x + 124.0, 143.0), Vector2(x + 143.0, 166.0)
@@ -648,6 +657,33 @@ func _draw_gate() -> void:
 		draw_line(Vector2(x + 29 + offset, 164), Vector2(x + 29 + offset, 229), Color("#765c47"), 2.0)
 	draw_rect(Rect2(x + 40, 132, 12, 19), Color("#e0b96e"))
 	draw_rect(Rect2(x + 43, 135, 6, 13), Color("#395365"))
+	_draw_masonry_seams(x - 10.0, 128.0, 112.0, 225.0, Color("#3f4244", 0.55))
+	for hinge_y in [177.0, 202.0]:
+		draw_rect(Rect2(x + 26.0, hinge_y, 4.0, 5.0), Color("#c3a36c"))
+		draw_rect(Rect2(x + 62.0, hinge_y, 4.0, 5.0), Color("#c3a36c"))
+
+func _draw_window(x: float, y: float, width: float, height: float) -> void:
+	draw_rect(Rect2(x - 2.0, y - 2.0, width + 4.0, height + 4.0), Color("#352f34"))
+	draw_rect(Rect2(x, y, width, height), Color("#e3bd76"))
+	draw_rect(Rect2(x + 2.0, y + 2.0, width - 4.0, height - 4.0), Color("#f1d99a"))
+	draw_rect(Rect2(x + width * 0.5 - 1.0, y + 1.0, 2.0, height - 2.0), Color("#5a4c43"))
+	draw_rect(Rect2(x + 1.0, y + height * 0.55, width - 2.0, 2.0), Color("#5a4c43"))
+
+func _draw_masonry_seams(x: float, top: float, width: float, bottom: float, tint: Color) -> void:
+	for row in range(int(top), int(bottom), 15):
+		draw_line(Vector2(x, row), Vector2(x + width, row), tint, 1.0)
+		var stagger := 10 if int(row / 15.0) % 2 == 0 else 25
+		for joint_x in range(int(x + stagger), int(x + width), 31):
+			draw_line(Vector2(joint_x, row + 1), Vector2(joint_x, row + 7), tint, 1.0)
+
+func _draw_banner(x: float, y: float, height: float, cloth: Color) -> void:
+	draw_rect(Rect2(x, y, 2.0, height + 5.0), Color("#c4ad82"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(x + 2.0, y + 2.0), Vector2(x + 18.0, y + 5.0),
+		Vector2(x + 15.0, y + height * 0.55), Vector2(x + 9.0, y + height),
+		Vector2(x + 2.0, y + height * 0.78)
+	]), cloth)
+	draw_line(Vector2(x + 4.0, y + 5.0), Vector2(x + 4.0, y + height * 0.7), Color("#d9b978", 0.65), 1.0)
 
 func _draw_collectibles() -> void:
 	for item in items:
