@@ -99,3 +99,10 @@ Arven retains the established 48x64 pixel-art silhouette and navy/steel/gold pal
 - Arven's run cycle alternates two distinct leg poses on the same 48 × 64 canvas; idle and action remain separate states.
 - Slime, goblin, and Gorgul each have a second authored pose on the same canvas as their base sprite. The enemy controller selects frames by creature type and movement state, rather than relying on scale-only bobbing.
 - These are two-frame movement cycles, not a claim of full production animation coverage. Dedicated hit, attack, death, and richer idle frames remain future work and require native-scale review.
+
+
+## Landmark and foreground prop pass
+
+- Aurelia's foreground layer now groups street lamps, market counters, crates, carts, civilian silhouettes, and heraldic cloth on the same 2280 × 230 world canvas as the city architecture.
+- Hutan Goblin receives a separate foreground layer with root masses, fallen timber, fungi, ground plants, a broken crossing, and a stone shrine. It remains a region design asset until the playable forest level is implemented.
+- Foreground and architecture layers share the same crisp-edge rendering, scale, and left-to-right scene coordinates.

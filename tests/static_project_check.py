@@ -35,6 +35,8 @@ assert '_draw_mountain_chain()' in backdrop and '_draw_distant_spires()' in back
 assert (ROOT / "assets/aurelia_environment.svg").is_file()
 assert (ROOT / "assets/goblin_forest_environment.svg").is_file()
 assert (ROOT / "assets/goblin_forest_props.svg").is_file()
+assert (ROOT / "assets/aurelia_foreground.svg").is_file()
+assert (ROOT / "assets/goblin_forest_foreground.svg").is_file()
 assert (ROOT / "assets/arven_run_alt.svg").is_file()
 assert (ROOT / "assets/slime_move.svg").is_file()
 assert (ROOT / "assets/goblin_run.svg").is_file()

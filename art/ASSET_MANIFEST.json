@@ -191,6 +191,30 @@
       "source": "Original project asset authored for this repository",
       "license": "Project-original",
       "status": "integrated into two-frame movement cycle; native runtime review pending"
+    },
+    {
+      "path": "assets/aurelia_foreground.svg",
+      "role": "opening Aurelia foreground props: market stalls, street lamps, crates, carts, civilians and banners",
+      "canvas": [
+        2280,
+        230
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "integrated as foreground environment layer; runtime review pending"
+    },
+    {
+      "path": "assets/goblin_forest_foreground.svg",
+      "role": "Hutan Goblin foreground props: roots, fallen timber, fungi, stones, broken bridge and shrine",
+      "canvas": [
+        2280,
+        270
+      ],
+      "format": "SVG",
+      "source": "Original project asset authored for this repository",
+      "license": "Project-original",
+      "status": "art direction layer; not yet connected to a playable region"
     }
   ],
   "external_candidates": [
