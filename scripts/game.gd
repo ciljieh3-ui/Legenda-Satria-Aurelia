@@ -5,6 +5,7 @@ const ENEMY_SCRIPT = preload("res://scripts/enemy.gd")
 const STORY = preload("res://scripts/story_data.gd")
 const SAVE_SCRIPT = preload("res://scripts/save_manager.gd")
 const PROGRESSION_SCRIPT = preload("res://scripts/progression.gd")
+const BACKDROP_SCRIPT = preload("res://scripts/parallax_backdrop.gd")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
 
@@ -101,6 +102,12 @@ func _build_world() -> void:
 	camera.limit_bottom = 270
 	player.add_child(camera)
 	camera.make_current()
+
+	var parallax_backdrop := Node2D.new()
+	parallax_backdrop.set_script(BACKDROP_SCRIPT)
+	parallax_backdrop.z_index = -2
+	parallax_backdrop.set("follow_camera", camera)
+	add_child(parallax_backdrop)
 
 	for index in range(7):
 		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
