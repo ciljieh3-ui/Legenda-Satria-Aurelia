@@ -14,14 +14,17 @@ const SLIME_BASE_TEXTURE = preload("res://assets/slime.svg")
 const SLIME_MOVE_TEXTURE = preload("res://assets/slime_move.svg")
 const SLIME_MOVE_THIRD = preload("res://assets/slime_move_3.svg")
 const SLIME_ATTACK_TEXTURE = preload("res://assets/slime_attack.svg")
+const SLIME_HIT_TEXTURE = preload("res://assets/slime_hit.svg")
 const GOBLIN_BASE_TEXTURE = preload("res://assets/goblin.svg")
 const GOBLIN_MOVE_TEXTURE = preload("res://assets/goblin_run.svg")
 const GOBLIN_MOVE_THIRD = preload("res://assets/goblin_run_3.svg")
 const GOBLIN_ATTACK_TEXTURE = preload("res://assets/goblin_attack.svg")
+const GOBLIN_HIT_TEXTURE = preload("res://assets/goblin_hit.svg")
 const GORGUL_BASE_TEXTURE = preload("res://assets/gorgul.svg")
 const GORGUL_ATTACK_TEXTURE = preload("res://assets/gorgul_attack.svg")
 const GORGUL_MOVE_TEXTURE = preload("res://assets/gorgul_move_2.svg")
 const GORGUL_MOVE_THIRD = preload("res://assets/gorgul_move_3.svg")
+const GORGUL_HIT_TEXTURE = preload("res://assets/gorgul_hit.svg")
 
 var health := 32
 var speed := 34.0
@@ -203,6 +206,7 @@ func _update_visual() -> void:
 				tilt = sin(animation_clock * 0.72) * 0.004 * direction
 
 	if state == BrainState.STAGGER:
+		sprite.texture = SLIME_HIT_TEXTURE if creature_kind == "slime" else (GOBLIN_HIT_TEXTURE if creature_kind == "goblin" else GORGUL_HIT_TEXTURE)
 		var recoil := clampf(state_time / maxf(stagger_duration, 0.01), 0.0, 1.0)
 		offset_x = -direction * recoil * (4.0 if is_boss else 2.5)
 		offset_y -= recoil * 1.5
