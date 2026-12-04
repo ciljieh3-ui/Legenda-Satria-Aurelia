@@ -98,3 +98,11 @@ assert "falling_shelf_timer >= 2.4" in game
 assert 'falling_shelf_state = "ready"' in game
 assert "_update_falling_root_shelf(_delta)" in game
 
+
+assert "for platform in _canopy_branch_platforms():" in game
+assert "func _canopy_branch_platforms() -> Array:" in game
+assert "[975.0, 145.0, 68.0]" in game
+assert "[1075.0, 112.0, 72.0]" in game
+assert "[1180.0, 142.0, 70.0]" in game
+assert "[1260.0, 126.0, 58.0]" in game
+assert "draw_colored_polygon(PackedVector2Array([" in game
