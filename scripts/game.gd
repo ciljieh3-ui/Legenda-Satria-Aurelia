@@ -62,6 +62,7 @@ var root_gate_open := false
 var canopy_lift: AnimatableBody2D
 var canopy_lift_elapsed := 0.0
 var canopy_wind_strength := 0.0
+var living_forest: Node2D
 var falling_shelf_body: StaticBody2D
 var falling_shelf_collision: CollisionShape2D
 var falling_shelf_visual: Node2D
@@ -153,7 +154,7 @@ func _build_world() -> void:
 	player.add_child(camera)
 	camera.make_current()
 
-	var living_forest := Node2D.new()
+	living_forest = Node2D.new()
 	living_forest.set_script(LIVING_FOREST_SCRIPT)
 	living_forest.z_index = 0
 	add_child(living_forest)
@@ -935,6 +936,7 @@ func _physics_process(_delta: float) -> void:
 	player.environmental_wind = Vector2.ZERO
 	var gust_phase := float(Time.get_ticks_msec()) * 0.00125
 	canopy_wind_strength = sin(gust_phase) * 42.0
+	living_forest.set("wind_strength", canopy_wind_strength)
 	if player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
 		player.environmental_wind.x = canopy_wind_strength
 	if is_instance_valid(interact_control):
