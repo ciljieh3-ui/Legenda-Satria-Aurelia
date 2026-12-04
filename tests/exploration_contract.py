@@ -72,10 +72,17 @@ assert "player.velocity.y = -390.0" in game
 assert "bounce_zone.body_entered.connect(_on_spring_mushroom_body_entered)" in game
 assert 'bounce_zone.position = Vector2(placement["position"].x, 222.0)' in game
 
+assert "_build_canopy_lift()" in game
+assert "func _build_canopy_lift() -> void:" in game
+assert 'canopy_lift.name = "CanopyRootLift"' in game
+assert "canopy_lift.sync_to_physics = true" in game
+assert "lift_shape.size = Vector2(54.0, 10.0)" in game
+assert "canopy_lift.position.y = 150.0 + sin(canopy_lift_elapsed) * 27.0" in game
+assert "canopy_lift_elapsed += _delta * 1.1" in game
 assert "player.environmental_wind = Vector2.ZERO" in game
 assert "player.environmental_wind.x = 24.0 + sin(gust_phase) * 18.0" in game
 assert "player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0" in game
 assert "var environmental_wind := Vector2.ZERO" in (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 assert "axis * run_speed + environmental_wind.x" in (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 
-print("PASS: persistent exploration, checkpoint restore, root gate, canopy route, and source-atlas spring mushrooms")
+print("PASS: persistent exploration, checkpoint restore, root gate, canopy route, spring mushrooms, and moving root lift")
