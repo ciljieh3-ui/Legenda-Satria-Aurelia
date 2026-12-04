@@ -31,7 +31,6 @@ var state_time := 0.0
 var attack_cooldown := 0.0
 var hit_flash := 0.0
 var patrol_half_width := 52.0
-var visual_scale := Vector2.ONE
 
 @onready var sprite: Sprite2D = $Sprite2D
 
