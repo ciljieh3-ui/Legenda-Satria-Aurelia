@@ -23,6 +23,7 @@
 - Penyimpanan progres karakter secara lokal di perangkat.
 - Tiga landmark pada jalur hutan pembuka dengan status penemuan dan hadiah XP yang tersimpan satu kali.
 - Properti hutan dari atlas sumber proyek, dengan kabut dan partikel lingkungan yang bergerak.
+- Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
 
 ## Kontrol
 
@@ -32,6 +33,7 @@
 | Melompat | Tombol atas | Spasi / W |
 | Pulse | Tombol ✧ | J |
 | Dash | Tombol ✦ setelah terbuka | K |
+| Interaksi mekanisme akar | Tombol AKSI saat dekat tuas | — |
 | Jeda | Tombol Ⅱ | Esc |
 
 ## Kisah dan cakupan dunia
@@ -48,7 +50,7 @@ GitHub Actions pada cabang `development/godot-rebuild` menjalankan:
 - `tests/story_contract.py`
 - `tests/progression_contract.py`
 - `tests/exploration_contract.py`
-- Tes runtime simpan-muat progres dan penemuan landmark menggunakan Godot 4.7.
+- Tes runtime simpan-muat progres, penemuan landmark, fragmen, checkpoint, dan status mekanisme akar menggunakan Godot 4.7.
 - Impor dan parse proyek menggunakan Godot 4.7 dalam mode headless.
 
 Validasi ini memeriksa struktur dan pemuatan proyek. Validasi belum menggantikan pengujian gameplay langsung maupun pengujian ekspor pada perangkat Android.
