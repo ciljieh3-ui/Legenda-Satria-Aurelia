@@ -35,6 +35,9 @@ for contract in (
     assert contract in player, f"Missing player movement/animation contract: {contract}"
 assert "move_and_slide()" in player
 assert "health_changed.emit(health)" in player
+assert "sprite.texture = JUMP_TEXTURE" in player
+assert "sprite.texture = FALL_TEXTURE" in player
+assert "sprite.texture = LAND_TEXTURE" in player
 assert "attacked.emit()" in player
 
 for contract in (
