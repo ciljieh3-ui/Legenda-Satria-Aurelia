@@ -41,7 +41,7 @@ for contract in (
     "enum BrainState", "PATROL", "CHASE", "WINDUP", "RECOVER", "STAGGER",
     "VERTICAL_TOLERANCE", "func _patrol(", "func _chase(",
     "func _perform_attack(", "func _update_visual(", "phase_two",
-    "SLIME_MOVE_TEXTURE", "SLIME_MOVE_THIRD", "GOBLIN_MOVE_TEXTURE", "GOBLIN_MOVE_THIRD", "GORGUL_MOVE_TEXTURE", "GORGUL_MOVE_THIRD",
+    "SLIME_MOVE_TEXTURE", "SLIME_MOVE_THIRD", "GOBLIN_MOVE_TEXTURE", "GOBLIN_MOVE_THIRD", "GORGUL_ATTACK_TEXTURE", "GORGUL_MOVE_TEXTURE", "GORGUL_MOVE_THIRD",
 ):
     assert contract in enemy, f"Missing enemy AI/animation contract: {contract}"
 assert "target.take_damage(damage, global_position.x)" in enemy
@@ -49,7 +49,7 @@ assert "defeated.emit()" in enemy
 
 for asset in (
     "aurelia_environment.svg", "goblin_forest_environment.svg",
-    "arven_run_3.svg", "goblin_run_3.svg", "slime_move_3.svg", "gorgul_move_3.svg",
+    "arven_run_3.svg", "goblin_run_3.svg", "slime_move_3.svg", "gorgul_move_2.svg", "gorgul_move_3.svg",
     "goblin_forest_props.svg", "aurelia_foreground.svg",
     "goblin_forest_foreground.svg", "arven_run_alt.svg",
     "slime_move.svg", "goblin_run.svg", "gorgul_attack.svg",
