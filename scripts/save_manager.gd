@@ -15,6 +15,7 @@ var data: Dictionary = {
 	"progression": {"level": 1, "experience": 0},
 	"fragments": [],
 	"discoveries": [],
+	"root_gate_open": false,
 	"checkpoint_x": 90.0
 }
 
@@ -57,6 +58,7 @@ func load_save() -> void:
 		data["letters"] = []
 	if not data["progression"] is Dictionary:
 		data["progression"] = {"level": 1, "experience": 0}
+	data["root_gate_open"] = bool(data.get("root_gate_open", false))
 	data["checkpoint_x"] = clampf(float(data.get("checkpoint_x", 90.0)), 90.0, 2200.0)
 	data["coins"] = maxi(0, int(data.get("coins", 0)))
 
@@ -111,5 +113,16 @@ func discover_landmark(discovery_id: String) -> bool:
 		return false
 	data["discoveries"].append(discovery_id)
 	data["discoveries"].sort()
+	write_save()
+	return true
+
+
+func is_root_gate_open() -> bool:
+	return bool(data.get("root_gate_open", false))
+
+func unlock_root_gate() -> bool:
+	if is_root_gate_open():
+		return false
+	data["root_gate_open"] = true
 	write_save()
 	return true
