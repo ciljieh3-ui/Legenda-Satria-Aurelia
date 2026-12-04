@@ -79,3 +79,8 @@ Arven now distinguishes grounded movement, airborne travel, idle breathing, and 
 ## Aurelia dusk depth and street life
 
 The backdrop separates distant ridge, mountain, and spire movement into independent camera rates. Low-opacity horizon bands and slow cloud drift add atmospheric motion without full-screen particle systems. Two market stalls add readable street-life landmarks to the opening city route. These are authored Godot pixel-geometry details, not imported third-party art; native-resolution in-engine review remains pending.
+
+
+## Arven motion polish
+
+Arven retains the established 48x64 pixel-art silhouette and navy/steel/gold palette. Motion response adds restrained idle breathing, run-cycle bob and squash/stretch, and distinct airborne/attack stances through Sprite2D transforms. Effects are deliberately subtle at the 480x270 logical resolution to avoid noisy movement on mobile.
