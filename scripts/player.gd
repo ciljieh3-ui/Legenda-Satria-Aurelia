@@ -70,12 +70,23 @@ func _physics_process(delta: float) -> void:
 func _update_visual() -> void:
 	if sprite == null:
 		return
+	var grounded := is_on_floor()
+	var moving := absf(velocity.x) > 12.0 and grounded
 	if attack_active:
 		sprite.texture = ATTACK_TEXTURE
-	elif absf(velocity.x) > 12.0:
-		sprite.texture = RUN_TEXTURE if int(animation_clock * 7.0) % 2 == 0 else IDLE_TEXTURE
+		sprite.position.y = -7.0
+	elif not grounded:
+		sprite.texture = RUN_TEXTURE
+		sprite.position.y = -8.0
+	elif moving:
+		var run_frame := int(animation_clock * 10.0) % 2
+		sprite.texture = RUN_TEXTURE if run_frame == 0 else IDLE_TEXTURE
+		sprite.position.y = -8.0 if run_frame == 0 else -6.0
 	else:
 		sprite.texture = IDLE_TEXTURE
+		sprite.position.y = -7.0 if int(animation_clock * 2.0) % 4 != 0 else -6.0
+	sprite.position.x = float(facing * 2) if attack_active else 0.0
+	sprite.modulate = Color(1.0, 1.0, 1.0, 0.62) if invulnerable > 0.0 and int(animation_clock * 18.0) % 2 == 0 else Color.WHITE
 
 func attack() -> void:
 	if attack_cooldown > 0.0:
