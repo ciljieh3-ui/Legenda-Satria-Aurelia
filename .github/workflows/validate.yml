@@ -1,0 +1,26 @@
+name: Project validation
+
+on:
+  push:
+    branches:
+      - development/godot-rebuild
+  pull_request:
+    branches:
+      - development/godot-rebuild
+
+jobs:
+  static-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate project structure and SVG assets
+        run: python tests/static_project_check.py
+      - name: Validate story continuity
+        run: python tests/story_contract.py
+      - name: Validate progression and boss flow
+        run: python tests/progression_contract.py
