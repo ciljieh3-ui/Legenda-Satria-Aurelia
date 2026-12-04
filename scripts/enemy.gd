@@ -159,6 +159,11 @@ func _update_visual() -> void:
 				squash = Vector2(1.0 + absf(gait) * 0.025, 1.0 - absf(gait) * 0.025)
 			elif state == BrainState.STAGGER:
 				tilt = -0.12 * direction
+			else:
+				var idle_breath := sin(animation_clock * 2.1 + 0.4)
+				squash = Vector2(1.0 + idle_breath * 0.012, 1.0 - idle_breath * 0.016)
+				offset_y = idle_breath * 0.45
+				tilt = sin(animation_clock * 0.9) * 0.006 * direction
 		"boss":
 			if state == BrainState.WINDUP:
 				sprite.texture = GORGUL_ATTACK_TEXTURE
@@ -176,6 +181,11 @@ func _update_visual() -> void:
 			elif moving:
 				squash = Vector2(1.0 + absf(gait) * 0.035, 1.0 - absf(gait) * 0.045)
 				offset_y = -absf(gait) * 1.2
+			else:
+				var idle_breath := sin(animation_clock * 1.55)
+				squash = Vector2(1.0 + idle_breath * 0.009, 1.0 - idle_breath * 0.012)
+				offset_y = idle_breath * 0.35
+				tilt = sin(animation_clock * 0.72) * 0.004 * direction
 
 	if state == BrainState.STAGGER:
 		var recoil := clampf(state_time / 0.16, 0.0, 1.0)
