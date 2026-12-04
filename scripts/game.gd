@@ -359,6 +359,7 @@ func _refresh_hud() -> void:
 	health_hud.text = "HP  %d / 100" % player.health
 
 func _physics_process(_delta: float) -> void:
+	slash_time = maxf(0.0, slash_time - _delta)
 	if game_state != "playing":
 		return
 	for item in items:
