@@ -162,6 +162,36 @@ func _button(parent: Control, text_value: String, at: Vector2, dimensions: Vecto
 	parent.add_child(button)
 	return button
 
+func _panel_style() -> StyleBoxFlat:
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#101c30")
+	panel_style.border_color = Color("#9b8152")
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(5)
+	panel_style.content_margin_left = 10.0
+	panel_style.content_margin_right = 10.0
+	panel_style.content_margin_top = 8.0
+	panel_style.content_margin_bottom = 8.0
+	return panel_style
+
+func _style_action_button(button: Button) -> void:
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("#26364a")
+	normal.border_color = Color("#b18a57")
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(4)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("#344b61")
+	hover.border_color = Color("#e0bd78")
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color("#17283d")
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_color_override("font_color", Color("#f2e5c4"))
+	button.add_theme_color_override("font_hover_color", Color("#fff0c4"))
+	button.add_theme_color_override("font_pressed_color", Color("#d8b86a"))
+
 func _make_controls(root: Control) -> void:
 	_button(root, "Ⅱ", Vector2(440, 8), Vector2(30, 25), 12).pressed.connect(_pause)
 	var left := _button(root, "◀", Vector2(16, 204), Vector2(38, 38), 17)
@@ -182,6 +212,7 @@ func _make_dialogue(root: Control) -> void:
 	dialogue.size = Vector2(356, 104)
 	dialogue.visible = false
 	root.add_child(dialogue)
+	dialogue.add_theme_stylebox_override("panel", _panel_style())
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 5)
 	dialogue.add_child(box)
@@ -194,6 +225,7 @@ func _make_dialogue(root: Control) -> void:
 	dialogue_action.custom_minimum_size = Vector2(90, 23)
 	dialogue_action.size_flags_horizontal = Control.SIZE_SHRINK_END
 	dialogue_action.pressed.connect(_advance_dialogue)
+	_style_action_button(dialogue_action)
 	box.add_child(dialogue_action)
 
 func _make_menu(root: Control) -> void:
@@ -202,6 +234,7 @@ func _make_menu(root: Control) -> void:
 	menu.position = Vector2(-140, -82)
 	menu.size = Vector2(280, 164)
 	root.add_child(menu)
+	menu.add_theme_stylebox_override("panel", _panel_style())
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 8)
@@ -219,6 +252,7 @@ func _make_menu(root: Control) -> void:
 	start.text = "MULAI PETUALANGAN"
 	start.custom_minimum_size = Vector2(190, 32)
 	start.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_style_action_button(start)
 	start.pressed.connect(_begin_story)
 	box.add_child(start)
 	var subtitle := _label(box, Vector2.ZERO, 8, Color("#b5a27c"))
@@ -232,6 +266,7 @@ func _make_results(root: Control) -> void:
 	results.size = Vector2(290, 140)
 	results.visible = false
 	root.add_child(results)
+	results.add_theme_stylebox_override("panel", _panel_style())
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 8)
@@ -246,6 +281,7 @@ func _make_results(root: Control) -> void:
 	var back := Button.new()
 	back.text = "KEMBALI KE MENU"
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_style_action_button(back)
 	back.pressed.connect(_show_menu)
 	box.add_child(back)
 
