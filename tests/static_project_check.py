@@ -103,8 +103,7 @@ for contract in (
 assert "FOREST_ENVIRONMENT" not in living_forest
 assert "FOREST_FOREGROUND" not in living_forest
 assert "PROPS" not in living_forest
-assert "Vector2(1260.0, -8.0)" in living_forest
-assert "Vector2(1772.0, -8.0)" in living_forest
+assert "for x in [1260.0, 1772.0]:" in living_forest
 for contract in (
     "func _build_stream()", "func _build_mist()", "Line2D.new()",
     "water.z_index = 4", "ripple.z_index = 5",
