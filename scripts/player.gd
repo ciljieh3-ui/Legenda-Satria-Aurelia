@@ -111,15 +111,19 @@ func _update_visual(axis: float) -> void:
 	var phase := animation_clock * (10.5 + absf(velocity.x) * 0.012)
 	var stretch := Vector2.ONE
 	var offset_y := -7.0
+	var offset_x := 0.0
 	var tilt := 0.0
 
 	if attack_active:
 		sprite.texture = ATTACK_TEXTURE
-		var progress := 1.0 - attack_time / 0.16
-		var hit_ease := sin(progress * PI)
-		stretch = Vector2(1.08 + hit_ease * 0.06, 0.94 - hit_ease * 0.05)
-		offset_y -= hit_ease * 1.5
-		tilt = 0.025 * float(facing)
+		var progress := clampf(1.0 - attack_time / 0.16, 0.0, 1.0)
+		var anticipation := 1.0 - clampf(progress / 0.25, 0.0, 1.0)
+		var strike := sin(clampf((progress - 0.25) / 0.43, 0.0, 1.0) * PI)
+		var follow_through := clampf((progress - 0.68) / 0.32, 0.0, 1.0)
+		stretch = Vector2(1.0 + anticipation * 0.07 + strike * 0.11 - follow_through * 0.035, 1.0 - anticipation * 0.08 - strike * 0.12 + follow_through * 0.04)
+		offset_x = float(facing) * (anticipation * -2.0 + strike * 5.0 + follow_through * 1.5)
+		offset_y += anticipation * 1.5 - strike * 1.5 + follow_through * 0.8
+		tilt = float(facing) * (-anticipation * 0.055 + strike * 0.075 - follow_through * 0.025)
 	elif landing_time > 0.0:
 		sprite.texture = RUN_TEXTURE
 		var impact := landing_time / 0.15
@@ -151,7 +155,7 @@ func _update_visual(axis: float) -> void:
 		stretch = Vector2(1.0, 1.0 + breath * 0.018)
 		tilt = sin(animation_clock * 1.2) * 0.008
 
-	sprite.position = Vector2(float(facing * 2) if attack_active else 0.0, offset_y)
+	sprite.position = Vector2(offset_x, offset_y)
 	sprite.scale = stretch
 	sprite.rotation = tilt
 	sprite.modulate = Color(1.0, 1.0, 1.0, 0.62) if invulnerable > 0.0 and int(animation_clock * 18.0) % 2 == 0 else Color.WHITE
