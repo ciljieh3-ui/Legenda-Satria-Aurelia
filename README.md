@@ -22,7 +22,7 @@
 - Pengalaman (XP), level karakter, peningkatan HP dan kekuatan serangan.
 - Penyimpanan progres karakter secara lokal di perangkat.
 - Empat landmark pada jalur hutan pembuka dengan status penemuan dan hadiah XP yang tersimpan satu kali.
-- Properti hutan dari atlas sumber proyek, dengan kabut dan partikel lingkungan yang bergerak.
+- Properti hutan dari atlas sumber proyek, dengan kabut dan partikel lingkungan yang bergerak. Dua pohon atlas sumber juga bergoyang lembut pada poros batang dengan fase berbeda, tanpa mengubah collider atau memakai aset baru.
 - Sembilan fragmen dan empat landmark, termasuk jalur rahasia kanopi dengan tiga pijakan bertingkat, altar dari atlas sumber, serta penemuan Arsip Kanopi yang tersimpan.
 - Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
 - Dua jamur pantul interaktif di jalur hutan, memakai frame jamur dari atlas source proyek untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
