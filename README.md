@@ -23,6 +23,7 @@
 - Penyimpanan progres karakter secara lokal di perangkat.
 - Tiga landmark pada jalur hutan pembuka dengan status penemuan dan hadiah XP yang tersimpan satu kali.
 - Properti hutan dari atlas sumber proyek, dengan kabut dan partikel lingkungan yang bergerak.
+- Jalur rahasia kanopi dengan tiga pijakan bertingkat, altar dari atlas sumber, satu fragmen tambahan, dan penemuan Arsip Kanopi yang tersimpan.
 - Mekanisme akar kuno yang harus diaktifkan pemain untuk membuka gerbang penghalang; status gerbang tersimpan dan tetap terbuka setelah game dimulai ulang.
 
 ## Kontrol
@@ -34,7 +35,7 @@
 | Pulse | Tombol ✧ | J |
 | Dash | Tombol ✦ setelah terbuka | K |
 | Interaksi mekanisme akar | Tombol AKSI saat dekat batu rune | — |
-| Jalur rahasia kanopi | Lompatan bertahap melalui tiga pijakan tersembunyi | Fragmen 9 dan Arsip Kanopi tersimpan |
+| Jalur rahasia kanopi | Lompatan bertahap melalui tiga pijakan tersembunyi | — |
 | Jeda | Tombol Ⅱ | Esc |
 
 ## Kisah dan cakupan dunia
