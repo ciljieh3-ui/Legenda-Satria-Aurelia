@@ -784,6 +784,10 @@ func _physics_process(_delta: float) -> void:
 	boss_hud.visible = game_state == "playing" and is_instance_valid(region_boss) and player.global_position.distance_to(region_boss.global_position) < 480.0
 	if game_state != "playing":
 		return
+	player.environmental_wind = Vector2.ZERO
+	if player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
+		var gust_phase := float(Time.get_ticks_msec()) * 0.0018
+		player.environmental_wind.x = 24.0 + sin(gust_phase) * 18.0
 	if is_instance_valid(interact_control):
 		interact_control.visible = not root_gate_open and player.global_position.distance_to(root_switch_position) <= 58.0
 	for item in items:
