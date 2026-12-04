@@ -34,6 +34,7 @@
 | Pulse | Tombol ✧ | J |
 | Dash | Tombol ✦ setelah terbuka | K |
 | Interaksi mekanisme akar | Tombol AKSI saat dekat batu rune | — |
+| Jalur rahasia kanopi | Lompatan bertahap melalui tiga pijakan tersembunyi | Fragmen 9 dan Arsip Kanopi tersimpan |
 | Jeda | Tombol Ⅱ | Esc |
 
 ## Kisah dan cakupan dunia
