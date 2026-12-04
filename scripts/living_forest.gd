@@ -129,10 +129,11 @@ func _build_forest_props() -> void:
 		if bool(prop.get("sway", false)):
 			var pivot := Node2D.new()
 			var prop_size: Vector2 = prop["region"].size
-			pivot.position = prop["position"] + prop_size * 0.5
+			pivot.position = prop["position"] + Vector2(prop_size.x * 0.5, prop_size.y)
 			pivot.set_meta("phase", float(swaying_trees.size()) * 1.9)
 			pivot.set_meta("amplitude", 0.025 if float(prop["position"].x) < 1500.0 else 0.045)
 			pivot.set_meta("origin_x", pivot.position.x)
+			sprite.position = Vector2(0.0, -prop_size.y * 0.5)
 			pivot.add_child(sprite)
 			add_child(pivot)
 			swaying_trees.append(pivot)
