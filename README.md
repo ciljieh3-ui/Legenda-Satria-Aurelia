@@ -28,6 +28,7 @@
 - Dua jamur pantul interaktif di jalur hutan, memakai frame jamur dari atlas source proyek untuk memberi dorongan vertikal menuju lintasan yang lebih tinggi.
 - Angin kanopi berganti arah dalam siklus yang terlihat pada jejak daun; hembusan memengaruhi lompatan Arven mulai dari pendekatan lift akar hingga koridor kanopi. Kabut, partikel, pohon, dan lift memakai sumber kekuatan angin yang sama.
 - Lift akar di jalur masuk kanopi naik-turun mengikuti kekuatan hembusan angin yang sama dengan koridor kanopi; pemain harus membaca siklus angin untuk memilih waktu lompatan.
+- Dahan gantung di antara lift akar dan pijakan rapuh bergerak mendatar dan vertikal mengikuti fase angin yang tertunda; tabrakan memakai `AnimatableBody2D`, sedangkan bentuk dahan, lumut, serat akar, dan daun dibuat dari geometri Godot, bukan gambar generatif.
 - Satu pijakan akar rapuh di jalur kanopi memberi peringatan sebelum runtuh, menonaktifkan tabrakan sementara, lalu pulih otomatis agar rute tetap dapat dilalui.
 - Jalur alternatif kanopi bertingkat empat platform melompati rintangan darat dan menyambung kembali ke lintasan utama; visual batu dan lumut dirender dari geometri proyek.
 - Hembusan angin kanopi memiliki jejak visual berlapis dan serpihan daun kecil yang bergerak melintasi koridor; efek dirender ringan dari geometri, selaras dengan dorongan angin saat Arven berada di udara.
