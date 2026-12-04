@@ -51,6 +51,12 @@ var landmarks: Array[Dictionary] = []
 var slash_time := 0.0
 var level_notice := ""
 var level_notice_time := 0.0
+var interact_control: Button
+var root_gate_body: StaticBody2D
+var root_gate_collision: CollisionShape2D
+var root_gate_visual: Sprite2D
+var root_switch_position := Vector2(1780.0, 170.0)
+var root_gate_open := false
 
 func _ready() -> void:
 	save_manager = Node.new()
@@ -136,6 +142,7 @@ func _build_world() -> void:
 	living_forest.set_script(LIVING_FOREST_SCRIPT)
 	living_forest.z_index = 0
 	add_child(living_forest)
+	_build_root_gate()
 
 	var parallax_backdrop := Node2D.new()
 	parallax_backdrop.set_script(BACKDROP_SCRIPT)
@@ -146,6 +153,66 @@ func _build_world() -> void:
 	for index in range(7):
 		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
 	_spawn_enemy(2050.0, false, true)
+
+func _build_root_gate() -> void:
+	root_gate_open = save_manager.is_root_gate_open()
+	root_gate_body = StaticBody2D.new()
+	root_gate_body.name = "AncientRootGate"
+	root_gate_body.position = Vector2(1940.0, 125.0)
+	root_gate_collision = CollisionShape2D.new()
+	var gate_shape := RectangleShape2D.new()
+	gate_shape.size = Vector2(28.0, 220.0)
+	root_gate_collision.shape = gate_shape
+	root_gate_collision.disabled = root_gate_open
+	root_gate_body.add_child(root_gate_collision)
+	add_child(root_gate_body)
+
+	root_gate_visual = Sprite2D.new()
+	var gate_texture := AtlasTexture.new()
+	gate_texture.atlas = load("res://assets/goblin_forest_props.svg")
+	gate_texture.region = Rect2(128.0, 64.0, 40.0, 64.0)
+	root_gate_visual.texture = gate_texture
+	root_gate_visual.position = Vector2(1940.0, 125.0)
+	root_gate_visual.scale = Vector2(2.8, 2.8)
+	root_gate_visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	root_gate_visual.visible = not root_gate_open
+	root_gate_visual.z_index = 1
+	add_child(root_gate_visual)
+
+	var switch_visual := Sprite2D.new()
+	var switch_texture := AtlasTexture.new()
+	switch_texture.atlas = load("res://assets/goblin_forest_props.svg")
+	switch_texture.region = Rect2(96.0, 0.0, 32.0, 52.0)
+	switch_visual.texture = switch_texture
+	switch_visual.position = root_switch_position
+	switch_visual.scale = Vector2(1.25, 1.25)
+	switch_visual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	switch_visual.z_index = 1
+	switch_visual.visible = not root_gate_open
+	add_child(switch_visual)
+
+func _activate_root_switch() -> void:
+	if game_state != "playing" or root_gate_open:
+		return
+	if player.global_position.distance_to(root_switch_position) > 58.0:
+		return
+	if not save_manager.unlock_root_gate():
+		return
+	root_gate_open = true
+	root_gate_collision.set_deferred("disabled", true)
+	root_gate_visual.visible = false
+	for child in get_children():
+		if child is Sprite2D and child.texture is AtlasTexture:
+			var atlas := child.texture as AtlasTexture
+			if atlas.region == Rect2(96.0, 0.0, 32.0, 52.0):
+				child.visible = false
+	progression.grant_experience(30)
+	_save_progression()
+	level_notice = "MEKANISME AKAR TERBUKA  ·  JALAN MENUJU GERBANG TERBUKA"
+	level_notice_time = 3.5
+	if is_instance_valid(interact_control):
+		interact_control.visible = false
+	_refresh_hud()
 
 func _route_platforms() -> Array:
 	return [
@@ -312,6 +379,9 @@ func _make_controls(root: Control) -> void:
 	dash_control = _button(root, "✦", Vector2(326, 218), Vector2(32, 32), 14)
 	dash_control.button_down.connect(func(): player.touch_dash = true)
 	dash_control.visible = false
+	interact_control = _button(root, "AKSI", Vector2(258, 207), Vector2(58, 38), 9)
+	interact_control.pressed.connect(_activate_root_switch)
+	interact_control.visible = false
 
 func _make_dialogue(root: Control) -> void:
 	dialogue = PanelContainer.new()
@@ -551,6 +621,8 @@ func _set_gameplay_controls(visible_value: bool) -> void:
 		if child is Button:
 			child.visible = visible_value
 	dash_control.visible = visible_value and player.dash_unlocked
+	if is_instance_valid(interact_control):
+		interact_control.visible = false
 
 func _pause() -> void:
 	if game_state == "playing":
@@ -645,6 +717,8 @@ func _physics_process(_delta: float) -> void:
 	boss_hud.visible = game_state == "playing" and is_instance_valid(region_boss) and player.global_position.distance_to(region_boss.global_position) < 480.0
 	if game_state != "playing":
 		return
+	if is_instance_valid(interact_control):
+		interact_control.visible = not root_gate_open and player.global_position.distance_to(root_switch_position) <= 58.0
 	for item in items:
 		if not item["taken"] and player.global_position.distance_to(Vector2(item["x"], item["y"])) < 24.0:
 			item["taken"] = true
