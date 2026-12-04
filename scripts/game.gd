@@ -1,0 +1,465 @@
+extends Node2D
+
+const PLAYER_SCRIPT = preload("res://scripts/player.gd")
+const ENEMY_SCRIPT = preload("res://scripts/enemy.gd")
+const STORY = preload("res://scripts/story_data.gd")
+const SAVE_SCRIPT = preload("res://scripts/save_manager.gd")
+const WORLD_WIDTH := 2280.0
+const GROUND_Y := 230.0
+
+var player: ArvenPlayer
+var enemies: Array[SlimeEnemy] = []
+var camera: Camera2D
+var save_manager: Node
+var ui: CanvasLayer
+var hud: Label
+var health_hud: Label
+var dialogue: PanelContainer
+var speaker: Label
+var line_text: Label
+var dash_control: Button
+var dialogue_action: Button
+var menu: PanelContainer
+var results: PanelContainer
+var game_state := "menu"
+var dialogue_lines: Array = []
+var dialogue_index := 0
+var coins := 0
+var checkpoint := 90.0
+var items: Array[Dictionary] = []
+var slash_time := 0.0
+
+func _ready() -> void:
+	save_manager = Node.new()
+	save_manager.set_script(SAVE_SCRIPT)
+	add_child(save_manager)
+	_build_world()
+	_build_interface()
+	_show_menu()
+	queue_redraw()
+
+func _build_world() -> void:
+	var background_layer := CanvasLayer.new()
+	background_layer.layer = -1
+	add_child(background_layer)
+	var sky := TextureRect.new()
+	sky.texture = load("res://assets/aurelia_sky.svg")
+	sky.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sky.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sky.stretch_mode = TextureRect.STRETCH_SCALE
+	background_layer.add_child(sky)
+
+	_add_static_box(Vector2(WORLD_WIDTH * 0.5, GROUND_Y + 20.0), Vector2(WORLD_WIDTH, 40.0))
+	for platform in [[380.0, 190.0, 130.0], [620.0, 158.0, 110.0], [950.0, 184.0, 170.0], [1240.0, 150.0, 120.0], [1570.0, 182.0, 180.0], [1860.0, 150.0, 140.0]]:
+		_add_static_box(Vector2(platform[0], platform[1]), Vector2(platform[2], 14.0))
+
+	items = [
+		{"x": 270.0, "y": 202.0, "taken": false}, {"x": 405.0, "y": 158.0, "taken": false},
+		{"x": 660.0, "y": 125.0, "taken": false}, {"x": 905.0, "y": 202.0, "taken": false},
+		{"x": 1100.0, "y": 202.0, "taken": false}, {"x": 1280.0, "y": 118.0, "taken": false},
+		{"x": 1650.0, "y": 202.0, "taken": false}, {"x": 1900.0, "y": 118.0, "taken": false}
+	]
+
+	player = PLAYER_SCRIPT.new()
+	player.position = Vector2(90, 170)
+	var hero_sprite := Sprite2D.new()
+	hero_sprite.texture = load("res://assets/arven_idle.svg")
+	hero_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	hero_sprite.position.y = -7.0
+	player.add_child(hero_sprite)
+	var hero_hitbox := CollisionShape2D.new()
+	var hero_shape := CapsuleShape2D.new()
+	hero_shape.radius = 8.0
+	hero_shape.height = 34.0
+	hero_hitbox.shape = hero_shape
+	hero_hitbox.position.y = 7.0
+	player.add_child(hero_hitbox)
+	add_child(player)
+	player.attacked.connect(_on_player_attacked)
+	player.health_changed.connect(_on_health_changed)
+
+	camera = Camera2D.new()
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 6.0
+	camera.limit_left = 0
+	camera.limit_right = int(WORLD_WIDTH)
+	camera.limit_top = 0
+	camera.limit_bottom = 270
+	player.add_child(camera)
+	camera.make_current()
+
+	for index in range(7):
+		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
+
+func _add_static_box(at: Vector2, dimensions: Vector2) -> void:
+	var body := StaticBody2D.new()
+	body.position = at
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = dimensions
+	collision.shape = shape
+	body.add_child(collision)
+	add_child(body)
+
+func _spawn_enemy(x: float, is_slime: bool) -> void:
+	var enemy: SlimeEnemy = ENEMY_SCRIPT.new()
+	enemy.position = Vector2(x, GROUND_Y - 24.0)
+	enemy.target = player
+	enemy.set_physics_process(false)
+	var sprite := Sprite2D.new()
+	sprite.texture = load("res://assets/slime.svg" if is_slime else "res://assets/goblin.svg")
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	enemy.add_child(sprite)
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(24, 25) if is_slime else Vector2(23, 38)
+	collision.shape = shape
+	enemy.add_child(collision)
+	enemy.defeated.connect(func(): _enemy_defeated(enemy))
+	add_child(enemy)
+	enemies.append(enemy)
+
+func _build_interface() -> void:
+	ui = CanvasLayer.new()
+	ui.layer = 2
+	add_child(ui)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui.add_child(root)
+	hud = _label(root, Vector2(12, 8), 11, Color("#f2e5c4"))
+	health_hud = _label(root, Vector2(12, 23), 10, Color("#eaa19a"))
+	_make_controls(root)
+	_make_dialogue(root)
+	_make_menu(root)
+	_make_results(root)
+	_refresh_hud()
+
+func _label(parent: Control, at: Vector2, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.position = at
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	parent.add_child(label)
+	return label
+
+func _button(parent: Control, text_value: String, at: Vector2, dimensions: Vector2, font_size: int) -> Button:
+	var button := Button.new()
+	button.text = text_value
+	button.position = at
+	button.size = dimensions
+	button.add_theme_font_size_override("font_size", font_size)
+	button.add_theme_color_override("font_color", Color("#f0e4c9"))
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0.055, 0.09, 0.14, 0.88)
+	normal.border_color = Color("#9b8152")
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(5)
+	button.add_theme_stylebox_override("normal", normal)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(0.13, 0.18, 0.23, 0.96)
+	hover.border_color = Color("#e4c47c")
+	button.add_theme_stylebox_override("hover", hover)
+	parent.add_child(button)
+	return button
+
+func _make_controls(root: Control) -> void:
+	_button(root, "Ⅱ", Vector2(440, 8), Vector2(30, 25), 12).pressed.connect(_pause)
+	var left := _button(root, "◀", Vector2(16, 204), Vector2(38, 38), 17)
+	left.button_down.connect(func(): player.touch_left = true)
+	left.button_up.connect(func(): player.touch_left = false)
+	var right := _button(root, "▶", Vector2(59, 204), Vector2(38, 38), 17)
+	right.button_down.connect(func(): player.touch_right = true)
+	right.button_up.connect(func(): player.touch_right = false)
+	_button(root, "↑", Vector2(365, 202), Vector2(42, 42), 18).button_down.connect(func(): player.touch_jump = true)
+	_button(root, "✧", Vector2(414, 192), Vector2(54, 54), 18).button_down.connect(func(): player.touch_attack = true)
+	dash_control = _button(root, "✦", Vector2(326, 218), Vector2(32, 32), 14)
+	dash_control.button_down.connect(func(): player.touch_dash = true)
+	dash_control.visible = false
+
+func _make_dialogue(root: Control) -> void:
+	dialogue = PanelContainer.new()
+	dialogue.position = Vector2(62, 151)
+	dialogue.size = Vector2(356, 104)
+	dialogue.visible = false
+	root.add_child(dialogue)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 5)
+	dialogue.add_child(box)
+	speaker = _label(box, Vector2.ZERO, 12, Color("#e8c978"))
+	line_text = _label(box, Vector2.ZERO, 11, Color("#f2eadb"))
+	line_text.custom_minimum_size = Vector2(330, 54)
+	line_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialogue_action = Button.new()
+	dialogue_action.text = "LANJUT  ›"
+	dialogue_action.custom_minimum_size = Vector2(90, 23)
+	dialogue_action.size_flags_horizontal = Control.SIZE_SHRINK_END
+	dialogue_action.pressed.connect(_advance_dialogue)
+	box.add_child(dialogue_action)
+
+func _make_menu(root: Control) -> void:
+	menu = PanelContainer.new()
+	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	menu.position = Vector2(-140, -82)
+	menu.size = Vector2(280, 164)
+	root.add_child(menu)
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 8)
+	menu.add_child(box)
+	var logo := TextureRect.new()
+	logo.texture = load("res://assets/aurelia_logo.svg")
+	logo.custom_minimum_size = Vector2(260, 60)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	box.add_child(logo)
+	var tagline := _label(box, Vector2.ZERO, 9, Color("#c9c0a9"))
+	tagline.text = "Fajar tidak diwariskan. Ia dibangun."
+	tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var start := Button.new()
+	start.text = "MULAI PETUALANGAN"
+	start.custom_minimum_size = Vector2(190, 32)
+	start.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	start.pressed.connect(_begin_story)
+	box.add_child(start)
+	var subtitle := _label(box, Vector2.ZERO, 8, Color("#b5a27c"))
+	subtitle.text = "BAB I  ·  GERBANG KOTA AURELIA"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+func _make_results(root: Control) -> void:
+	results = PanelContainer.new()
+	results.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	results.position = Vector2(-145, -70)
+	results.size = Vector2(290, 140)
+	results.visible = false
+	root.add_child(results)
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 8)
+	results.add_child(box)
+	var title := _label(box, Vector2.ZERO, 17, Color("#e8c978"))
+	title.text = "EPISODE SELESAI"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var summary := _label(box, Vector2.ZERO, 10, Color("#f2eadb"))
+	summary.name = "Summary"
+	summary.text = "Jalan ke timur telah terbuka."
+	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var back := Button.new()
+	back.text = "KEMBALI KE MENU"
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(_show_menu)
+	box.add_child(back)
+
+func _show_menu() -> void:
+	game_state = "menu"
+	menu.visible = true
+	results.visible = false
+	dialogue.visible = false
+	player.set_physics_process(false)
+	_set_gameplay_controls(false)
+	for enemy in enemies:
+		if is_instance_valid(enemy):
+			enemy.set_physics_process(false)
+
+func _begin_story() -> void:
+	menu.visible = false
+	results.visible = false
+	player.position = Vector2(90, 170)
+	player.health = 100
+	coins = 0
+	checkpoint = 90.0
+	for item in items:
+		item["taken"] = false
+	game_state = "dialogue"
+	dialogue_lines = STORY.INTRO.duplicate(true)
+	dialogue_index = 0
+	_show_dialogue_line()
+
+func _show_dialogue_line() -> void:
+	if dialogue_index >= dialogue_lines.size():
+		_finish_dialogue()
+		return
+	var entry: Array = dialogue_lines[dialogue_index]
+	speaker.text = str(entry[0]).to_upper()
+	line_text.text = str(entry[1])
+	dialogue.visible = true
+
+func _advance_dialogue() -> void:
+	if game_state == "defeat":
+		player.health = 100
+		player.position = Vector2(checkpoint, 170)
+		player.health_changed.emit(player.health)
+		dialogue.visible = false
+		_finish_play()
+		return
+	if game_state == "paused":
+		dialogue.visible = false
+		_finish_play()
+		return
+	dialogue_index += 1
+	_show_dialogue_line()
+
+func _finish_dialogue() -> void:
+	dialogue.visible = false
+	_finish_play()
+
+func _finish_play() -> void:
+	game_state = "playing"
+	player.set_physics_process(true)
+	for enemy in enemies:
+		if is_instance_valid(enemy):
+			enemy.set_physics_process(true)
+	_set_gameplay_controls(true)
+
+func _set_gameplay_controls(visible_value: bool) -> void:
+	for child in ui.get_child(0).get_children():
+		if child is Button:
+			child.visible = visible_value
+	dash_control.visible = visible_value and player.dash_unlocked
+
+func _pause() -> void:
+	if game_state == "playing":
+		game_state = "paused"
+		player.set_physics_process(false)
+		for enemy in enemies:
+			if is_instance_valid(enemy):
+				enemy.set_physics_process(false)
+		speaker.text = "JEDA"
+		line_text.text = "Petualangan dihentikan sementara."
+		dialogue_action.text = "LANJUTKAN"
+		dialogue.visible = true
+
+func _on_player_attacked() -> void:
+	slash_time = 0.14
+	var strike_x := player.global_position.x + player.facing * 39.0
+	for enemy in enemies:
+		if is_instance_valid(enemy) and absf(enemy.global_position.x - strike_x) < 42.0 and absf(enemy.global_position.y - player.global_position.y) < 48.0:
+			enemy.receive_hit(18)
+
+func _enemy_defeated(_enemy: SlimeEnemy) -> void:
+	coins += 4
+	_refresh_hud()
+
+func _on_health_changed(_value: int) -> void:
+	_refresh_hud()
+	if player.health <= 0:
+		game_state = "defeat"
+		player.set_physics_process(false)
+		for enemy in enemies:
+			if is_instance_valid(enemy):
+				enemy.set_physics_process(false)
+		speaker.text = "TERKALAHKAN"
+		line_text.text = "Arven terjatuh. Coba lagi dari pos pemeriksaan terakhir."
+		dialogue_action.text = "ULANGI"
+		dialogue.visible = true
+
+func _refresh_hud() -> void:
+	if not is_instance_valid(player):
+		return
+	hud.text = "ARVEN  ·  BAB I / EP 01     ◈ %d" % coins
+	health_hud.text = "HP  %d / 100" % player.health
+
+func _physics_process(_delta: float) -> void:
+	if game_state != "playing":
+		return
+	for item in items:
+		if not item["taken"] and player.global_position.distance_to(Vector2(item["x"], item["y"])) < 24.0:
+			item["taken"] = true
+			coins += 1
+			_refresh_hud()
+	if player.global_position.x > checkpoint + 500.0:
+		checkpoint = 820.0 if checkpoint < 500.0 else 1450.0
+	if player.global_position.x > 2230.0:
+		_complete_episode()
+	queue_redraw()
+
+func _complete_episode() -> void:
+	game_state = "clear"
+	player.set_physics_process(false)
+	for enemy in enemies:
+		if is_instance_valid(enemy):
+			enemy.set_physics_process(false)
+	save_manager.data["coins"] = coins
+	save_manager.clear_episode(1, 1)
+	results.get_node("VBoxContainer/Summary").text = "Arven melewati gerbang luar. Koin terkumpul: %d.\nJalan menuju Hutan Goblin terbuka." % coins
+	results.visible = true
+	_set_gameplay_controls(false)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_pause()
+
+func _draw() -> void:
+	_draw_city()
+	_draw_ground()
+	_draw_gate()
+	_draw_collectibles()
+	if slash_time > 0.0 and is_instance_valid(player):
+		var origin := player.global_position + Vector2(player.facing * 23.0, -6.0)
+		draw_arc(origin, 29.0, -0.85 if player.facing > 0 else 2.1, 0.85 if player.facing > 0 else 4.2, 18, Color("#86dcff"), 3.0, true)
+
+func _draw_city() -> void:
+	for index in range(14):
+		var x := float(index * 175 - 40)
+		var base := 184.0 + float((index % 3) * 9)
+		var width := 92.0 + float((index % 4) * 12)
+		draw_rect(Rect2(x, base - 52.0, width, 72.0), Color("#253d50"))
+		draw_rect(Rect2(x + 10, base - 65.0, 15, 85), Color("#304b5c"))
+		draw_rect(Rect2(x + width - 24, base - 72.0, 16, 92), Color("#304b5c"))
+		for window in range(3):
+			draw_rect(Rect2(x + 15 + window * 22, base - 32.0, 7, 12), Color("#d9b777", 0.65))
+	for x in [250.0, 590.0, 880.0, 1360.0, 1810.0]:
+		_draw_tree(x)
+	for x in [120.0, 1040.0, 1740.0]:
+		_draw_house(x)
+
+func _draw_ground() -> void:
+	draw_rect(Rect2(0, GROUND_Y, WORLD_WIDTH, 40), Color("#342d31"))
+	draw_rect(Rect2(0, GROUND_Y, WORLD_WIDTH, 7), Color("#6f7850"))
+	for x in range(0, int(WORLD_WIDTH), 32):
+		draw_rect(Rect2(x, GROUND_Y + 8, 30, 22), Color("#51413a" if (x / 32) % 2 == 0 else "#493a35"))
+		draw_line(Vector2(x, GROUND_Y + 8), Vector2(x + 30, GROUND_Y + 8), Color("#80664d"), 1.0)
+	for platform in [[380.0, 190.0, 130.0], [620.0, 158.0, 110.0], [950.0, 184.0, 170.0], [1240.0, 150.0, 120.0], [1570.0, 182.0, 180.0], [1860.0, 150.0, 140.0]]:
+		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 14), Color("#493a39"))
+		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 4), Color("#b18b5b"))
+	for x in [330.0, 760.0, 1170.0, 1510.0, 1930.0]:
+		draw_rect(Rect2(x, 166, 5, 63), Color("#5d483b"))
+		draw_rect(Rect2(x - 7, 160, 19, 7), Color("#9a784c"))
+		draw_rect(Rect2(x - 3, 143, 11, 17), Color("#e4b85f"))
+		draw_rect(Rect2(x, 146, 5, 11), Color("#fff0b2"))
+
+func _draw_tree(x: float) -> void:
+	draw_rect(Rect2(x - 3, 207, 8, 23), Color("#493a32"))
+	draw_colored_polygon(PackedVector2Array([Vector2(x - 23, 207), Vector2(x - 15, 159), Vector2(x - 4, 150), Vector2(x + 14, 160), Vector2(x + 22, 207)]), Color("#294b42"))
+	draw_colored_polygon(PackedVector2Array([Vector2(x - 16, 203), Vector2(x - 7, 170), Vector2(x + 9, 165), Vector2(x + 17, 203)]), Color("#3e6850"))
+	draw_rect(Rect2(x - 8, 169, 4, 4), Color("#7e9b5e"))
+
+func _draw_house(x: float) -> void:
+	draw_rect(Rect2(x, 155, 82, 75), Color("#66564a"))
+	draw_rect(Rect2(x + 8, 166, 66, 64), Color("#8a7159"))
+	draw_colored_polygon(PackedVector2Array([Vector2(x - 8, 158), Vector2(x + 40, 116), Vector2(x + 91, 158)]), Color("#563b3d"))
+	draw_rect(Rect2(x + 34, 189, 18, 41), Color("#302f38"))
+	for window_x in [x + 14, x + 60]:
+		draw_rect(Rect2(window_x, 174, 13, 16), Color("#e0b96e"))
+		draw_rect(Rect2(window_x + 3, 177, 7, 10), Color("#334b59"))
+
+func _draw_gate() -> void:
+	var x := 2150.0
+	draw_rect(Rect2(x - 22, 111, 136, 119), Color("#293b4b"))
+	draw_rect(Rect2(x - 14, 120, 120, 110), Color("#78644e"))
+	for tower_x in [x - 30, x + 82]:
+		draw_rect(Rect2(tower_x, 103, 38, 127), Color("#9b805e"))
+		draw_rect(Rect2(tower_x - 5, 97, 48, 8), Color("#c3a36c"))
+		draw_colored_polygon(PackedVector2Array([Vector2(tower_x - 4, 98), Vector2(tower_x + 19, 67), Vector2(tower_x + 42, 98)]), Color("#573d3c"))
+	draw_rect(Rect2(x + 27, 163, 38, 67), Color("#302e38"))
+	for offset in range(0, 38, 6):
+		draw_line(Vector2(x + 29 + offset, 164), Vector2(x + 29 + offset, 229), Color("#765c47"), 2.0)
+	draw_rect(Rect2(x + 40, 132, 12, 19), Color("#e0b96e"))
+	draw_rect(Rect2(x + 43, 135, 6, 13), Color("#395365"))
+
+func _draw_collectibles() -> void:
+	for item in items:
+		if item["taken"]:
+			continue
+		var point := Vector2(item["x"], item["y"] + sin(Time.get_ticks_msec() * 0.004) * 2.0)
+		draw_colored_polygon(PackedVector2Array([point + Vector2(0, -7), point + Vector2(6, 0), point + Vector2(0, 7), point + Vector2(-6, 0)]), Color("#f3d26f"))
+		draw_rect(Rect2(point.x - 1, point.y - 4, 2, 8), Color("#fff0b0"))

@@ -1,0 +1,20 @@
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+project = (ROOT / "project.godot").read_text(encoding="utf-8")
+scene = (ROOT / "scenes/main.tscn").read_text(encoding="utf-8")
+game = (ROOT / "scripts/game.gd").read_text(encoding="utf-8")
+
+assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
+assert 'run/main_scene="res://scenes/main.tscn"' in project
+assert 'path="res://scripts/game.gd"' in scene
+assert 'res://assets/' in game
+assert not re.search(r'ATLAS_PNG|BG_SKY|BG_TOWN|lsa_world|house-a\.png|house-b\.png|house-c\.png', game)
+for svg in (ROOT / "assets").glob("*.svg"):
+    ET.parse(svg)
+for script in (ROOT / "scripts").glob("*.gd"):
+    text = script.read_text(encoding="utf-8")
+    assert "TODO" not in text
+print("PASS: project entry, scene references, no legacy asset references, and SVG XML are valid")
