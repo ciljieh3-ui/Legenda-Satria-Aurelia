@@ -111,6 +111,22 @@
       "source": "Original project code authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
       "status": "implemented; Godot runtime animation review pending"
+    },
+    {
+      "path": "scripts/parallax_backdrop.gd",
+      "role": "three-depth dusk parallax with horizon haze and slow cloud drift",
+      "format": "Godot GDScript drawing layer",
+      "source": "Original project code authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "implemented; static CI passed; Godot runtime visual review pending"
+    },
+    {
+      "path": "scripts/game.gd",
+      "role": "two distinct market stalls with striped canopies and street goods",
+      "format": "Godot GDScript pixel geometry",
+      "source": "Original project code authored for this repository",
+      "license": "Project-original; no third-party asset incorporated",
+      "status": "implemented; static CI pending; Godot runtime visual review pending"
     }
   ],
   "external_candidates": [
