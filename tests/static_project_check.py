@@ -106,5 +106,6 @@ for contract in (
     "func _build_stream()", "func _build_mist()", "Line2D.new()",
     "Polygon2D.new()", "stream_ripples.append(ripple)",
     "mist_bands.append(mist)", "canopy.rotation = sin",
+    "ripple.set_meta(\"origin\", ripple.position)", "ripple.get_meta(\"origin\")",
 ):
     assert contract in living_forest, f"Missing forest environment contract: {contract}"
