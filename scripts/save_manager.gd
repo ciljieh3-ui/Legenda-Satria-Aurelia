@@ -14,6 +14,7 @@ var data: Dictionary = {
 	"ending": "",
 	"progression": {"level": 1, "experience": 0},
 	"fragments": [],
+	"discoveries": [],
 	"checkpoint_x": 90.0
 }
 
@@ -34,6 +35,8 @@ func load_save() -> void:
 			data[key] = parsed[key]
 	if not data["fragments"] is Array:
 		data["fragments"] = []
+	if not data["discoveries"] is Array:
+		data["discoveries"] = []
 	if not data["cleared"] is Dictionary:
 		data["cleared"] = {}
 	data["checkpoint_x"] = clampf(float(data.get("checkpoint_x", 90.0)), 90.0, 2200.0)
@@ -80,3 +83,15 @@ func collect_letter(letter_id: int) -> void:
 		data["letters"].append(letter_id)
 		data["letters"].sort()
 		write_save()
+
+
+func has_discovery(discovery_id: String) -> bool:
+	return discovery_id in data["discoveries"]
+
+func discover_landmark(discovery_id: String) -> bool:
+	if discovery_id.is_empty() or has_discovery(discovery_id):
+		return false
+	data["discoveries"].append(discovery_id)
+	data["discoveries"].sort()
+	write_save()
+	return true
