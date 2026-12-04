@@ -33,7 +33,7 @@
 | Melompat | Tombol atas | Spasi / W |
 | Pulse | Tombol ✧ | J |
 | Dash | Tombol ✦ setelah terbuka | K |
-| Interaksi mekanisme akar | Tombol AKSI saat dekat tuas | — |
+| Interaksi mekanisme akar | Tombol AKSI saat dekat batu rune | — |
 | Jeda | Tombol Ⅱ | Esc |
 
 ## Kisah dan cakupan dunia
