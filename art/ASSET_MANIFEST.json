@@ -127,6 +127,14 @@
       "source": "Original project code authored for this repository",
       "license": "Project-original; no third-party asset incorporated",
       "status": "implemented; static CI pending; Godot runtime visual review pending"
+    },
+    {
+      "path": "scripts/player.gd",
+      "role": "Arven idle breathing, run bob and squash/stretch, airborne and action pose transforms",
+      "format": "Godot GDScript Sprite2D animation",
+      "source": "Original project implementation",
+      "license": "Project-original; uses existing project character SVGs",
+      "status": "implemented; CI verification pending; runtime visual review pending"
     }
   ],
   "external_candidates": [
