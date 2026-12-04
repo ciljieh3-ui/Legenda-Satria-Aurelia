@@ -46,7 +46,7 @@ for contract in (
     "enum BrainState", "PATROL", "CHASE", "WINDUP", "RECOVER", "STAGGER",
     "VERTICAL_TOLERANCE", "func _patrol(", "func _chase(",
     "func _perform_attack(", "func _update_visual(", "phase_two",
-    "SLIME_MOVE_TEXTURE", "SLIME_MOVE_THIRD", "SLIME_ATTACK_TEXTURE", "GOBLIN_MOVE_TEXTURE", "GOBLIN_MOVE_THIRD", "GOBLIN_ATTACK_TEXTURE", "GORGUL_ATTACK_TEXTURE", "GORGUL_MOVE_TEXTURE", "GORGUL_MOVE_THIRD",
+    "SLIME_MOVE_TEXTURE", "SLIME_MOVE_THIRD", "SLIME_ATTACK_TEXTURE", "SLIME_HIT_TEXTURE", "GOBLIN_MOVE_TEXTURE", "GOBLIN_MOVE_THIRD", "GOBLIN_ATTACK_TEXTURE", "GOBLIN_HIT_TEXTURE", "GORGUL_ATTACK_TEXTURE", "GORGUL_HIT_TEXTURE", "GORGUL_MOVE_TEXTURE", "GORGUL_MOVE_THIRD",
     "frame_step", "locomotion_frame", "idle_breath", "windup_duration", '8.4 if creature_kind == "slime" else (7.2 if creature_kind == "goblin" else 6.5)', "stagger_duration", "chase_multiplier",
 ):
     assert contract in enemy, f"Missing enemy AI/animation contract: {contract}"
@@ -55,6 +55,7 @@ assert 'sprite.texture = GORGUL_MOVE_TEXTURE' in enemy
 assert 'sprite.texture = GORGUL_MOVE_THIRD' in enemy
 assert "sprite.texture = SLIME_ATTACK_TEXTURE" in enemy
 assert "sprite.texture = GOBLIN_ATTACK_TEXTURE" in enemy
+assert "sprite.texture = SLIME_HIT_TEXTURE if creature_kind == \"slime\"" in enemy
 assert "target.take_damage(damage, global_position.x)" in enemy
 assert "defeated.emit()" in enemy
 assert "0.34 if creature_kind == \"slime\" else 0.18" in enemy
@@ -66,7 +67,7 @@ for asset in (
     "aurelia_environment.svg", "goblin_forest_environment.svg",
     "arven_run_3.svg", "goblin_run_3.svg", "slime_move_3.svg", "gorgul_move_2.svg", "gorgul_move_3.svg",
     "goblin_forest_props.svg", "aurelia_foreground.svg",
-    "goblin_forest_foreground.svg", "arven_run_alt.svg", "arven_jump.svg", "arven_fall.svg", "arven_land.svg", "arven_attack_ready.svg", "arven_attack_follow.svg", "goblin_attack.svg", "slime_attack.svg",
+    "goblin_forest_foreground.svg", "arven_run_alt.svg", "arven_jump.svg", "arven_fall.svg", "arven_land.svg", "arven_attack_ready.svg", "arven_attack_follow.svg", "goblin_attack.svg", "slime_attack.svg", "slime_hit.svg", "goblin_hit.svg", "gorgul_hit.svg",
     "slime_move.svg", "goblin_run.svg", "gorgul_attack.svg",
 ):
     assert (ROOT / "assets" / asset).is_file(), f"Missing asset: {asset}"
