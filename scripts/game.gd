@@ -47,6 +47,7 @@ var coins := 0
 var fragments_collected := 0
 var checkpoint := 90.0
 var items: Array[Dictionary] = []
+var landmarks: Array[Dictionary] = []
 var slash_time := 0.0
 var level_notice := ""
 var level_notice_time := 0.0
@@ -96,6 +97,11 @@ func _build_world() -> void:
 		{"id": 7, "x": 1900.0, "y": 118.0, "taken": save_manager.has_fragment(7)}
 	]
 	fragments_collected = _count_collected_fragments()
+	landmarks = [
+		{"id": "old_root_gate", "x": 1390.0, "y": 204.0, "title": "Gerbang Akar Tua", "discovered": save_manager.has_discovery("old_root_gate")},
+		{"id": "moss_archive", "x": 1740.0, "y": 204.0, "title": "Arsip Lumut", "discovered": save_manager.has_discovery("moss_archive")},
+		{"id": "moonwell", "x": 2110.0, "y": 204.0, "title": "Sumur Bulan", "discovered": save_manager.has_discovery("moonwell")}
+	]
 
 	player = PLAYER_SCRIPT.new()
 	player.position = Vector2(90, 170)
@@ -596,6 +602,13 @@ func _count_collected_fragments() -> int:
 			total += 1
 	return total
 
+func _count_discovered_landmarks() -> int:
+	var total := 0
+	for landmark in landmarks:
+		if bool(landmark["discovered"]):
+			total += 1
+	return total
+
 func _on_health_changed(_value: int) -> void:
 	_refresh_hud()
 	if player.health <= 0:
@@ -614,7 +627,7 @@ func _refresh_hud() -> void:
 		return
 	hud.text = "ARVEN  ·  BAB I / EP 01     ◈ %d" % coins
 	health_hud.text = "HP  %d / %d" % [player.health, player.max_health]
-	objective_hud.text = "FRAGMEN SEGEL  %d / 8" % fragments_collected
+	objective_hud.text = "SEGEL %d/8  ·  TEMUAN %d/3" % [fragments_collected, _count_discovered_landmarks()]
 	if level_notice_time > 0.0:
 		progress_hud.text = level_notice
 	else:
@@ -643,6 +656,15 @@ func _physics_process(_delta: float) -> void:
 			progression.grant_experience(10)
 			_save_progression()
 			_refresh_hud()
+	for landmark in landmarks:
+		if not bool(landmark["discovered"]) and player.global_position.distance_to(Vector2(float(landmark["x"]), float(landmark["y"]))) < 34.0:
+			landmark["discovered"] = true
+			if save_manager.discover_landmark(str(landmark["id"])):
+				progression.grant_experience(18)
+				_save_progression()
+				level_notice = "LOKASI DITEMUKAN  ·  " + str(landmark["title"]).to_upper()
+				level_notice_time = 3.0
+				_refresh_hud()
 	for checkpoint_position in CHECKPOINTS:
 		if player.global_position.x >= float(checkpoint_position) and checkpoint < float(checkpoint_position):
 			checkpoint = float(checkpoint_position)
@@ -678,6 +700,7 @@ func _draw() -> void:
 	_draw_city()
 	_draw_ground()
 	_draw_collectibles()
+	_draw_landmark_signals()
 	_draw_checkpoint_markers()
 	_draw_boss_health()
 	if slash_time > 0.0 and is_instance_valid(player):
@@ -754,3 +777,13 @@ func _draw_collectibles() -> void:
 		var point := Vector2(item["x"], item["y"] + sin(Time.get_ticks_msec() * 0.004) * 2.0)
 		draw_colored_polygon(PackedVector2Array([point + Vector2(0, -7), point + Vector2(6, 0), point + Vector2(0, 7), point + Vector2(-6, 0)]), Color("#f3d26f"))
 		draw_rect(Rect2(point.x - 1, point.y - 4, 2, 8), Color("#fff0b0"))
+
+func _draw_landmark_signals() -> void:
+	var clock := float(Time.get_ticks_msec()) * 0.002
+	for landmark in landmarks:
+		if bool(landmark["discovered"]):
+			continue
+		var point := Vector2(float(landmark["x"]), float(landmark["y"]) - 27.0)
+		var pulse := 1.0 + sin(clock + float(landmark["x"]) * 0.01) * 0.18
+		draw_arc(point, 8.0 * pulse, 0.0, TAU, 16, Color(0.91, 0.78, 0.46, 0.52), 1.2, true)
+		draw_circle(point, 2.2, Color(0.96, 0.84, 0.58, 0.82))
