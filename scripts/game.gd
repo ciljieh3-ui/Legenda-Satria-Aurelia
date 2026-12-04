@@ -676,8 +676,9 @@ func _draw_boss_health() -> void:
 	draw_rect(Rect2(bar_position + Vector2(2.0, 2.0), Vector2(fill_width, 2.0)), Color("#d66e63"))
 
 func _draw_city() -> void:
-	draw_texture_rect(AURELIA_ENVIRONMENT, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
-	draw_texture_rect(AURELIA_FOREGROUND, Rect2(0.0, 0.0, WORLD_WIDTH, 230.0), false)
+	var city_region := Rect2(0.0, 0.0, 1260.0, 230.0)
+	draw_texture_rect_region(AURELIA_ENVIRONMENT, city_region, city_region, false)
+	draw_texture_rect_region(AURELIA_FOREGROUND, city_region, city_region, false)
 
 func _draw_eastern_woods_transition() -> void:
 	# Keep the authored woodland behind the player, but in front of the city foreground at the eastern edge.
@@ -687,11 +688,16 @@ func _draw_eastern_woods_transition() -> void:
 		draw_texture_rect(WOODS_FOREGROUND, Rect2(offset, -8.0, 512.0, 288.0), false, Color("#172b32"))
 
 func _draw_ground() -> void:
-	draw_rect(Rect2(0, GROUND_Y, WORLD_WIDTH, 40), Color("#342d31"))
-	draw_rect(Rect2(0, GROUND_Y, WORLD_WIDTH, 7), Color("#6f7850"))
+	draw_rect(Rect2(0, GROUND_Y, 1260, 40), Color("#342d31"))
+	draw_rect(Rect2(1260, GROUND_Y, WORLD_WIDTH - 1260, 40), Color("#29392d"))
+	draw_rect(Rect2(0, GROUND_Y, 1260, 7), Color("#6f7850"))
+	draw_rect(Rect2(1260, GROUND_Y, WORLD_WIDTH - 1260, 7), Color("#72834f"))
 	for x in range(0, int(WORLD_WIDTH), 32):
-		draw_rect(Rect2(x, GROUND_Y + 8, 30, 22), Color("#51413a" if (x / 32) % 2 == 0 else "#493a35"))
-		draw_line(Vector2(x, GROUND_Y + 8), Vector2(x + 30, GROUND_Y + 8), Color("#80664d"), 1.0)
+		var forest_floor := x >= 1260
+		var tile_color := Color("#405039") if forest_floor and (x / 32) % 2 == 0 else Color("#35452f") if forest_floor else Color("#51413a") if (x / 32) % 2 == 0 else Color("#493a35")
+		var seam_color := Color("#84915a") if forest_floor else Color("#80664d")
+		draw_rect(Rect2(x, GROUND_Y + 8, 30, 22), tile_color)
+		draw_line(Vector2(x, GROUND_Y + 8), Vector2(x + 30, GROUND_Y + 8), seam_color, 1.0)
 	for platform in _route_platforms():
 		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 14), Color("#493a39"))
 		draw_rect(Rect2(platform[0] - platform[2] * 0.5, platform[1] - 7.0, platform[2], 4), Color("#b18b5b"))
