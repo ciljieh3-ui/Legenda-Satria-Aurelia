@@ -17,7 +17,8 @@ const GOBLIN_BASE_TEXTURE = preload("res://assets/goblin.svg")
 const GOBLIN_MOVE_TEXTURE = preload("res://assets/goblin_run.svg")
 const GOBLIN_MOVE_THIRD = preload("res://assets/goblin_run_3.svg")
 const GORGUL_BASE_TEXTURE = preload("res://assets/gorgul.svg")
-const GORGUL_MOVE_TEXTURE = preload("res://assets/gorgul_attack.svg")
+const GORGUL_ATTACK_TEXTURE = preload("res://assets/gorgul_attack.svg")
+const GORGUL_MOVE_TEXTURE = preload("res://assets/gorgul_move_2.svg")
 const GORGUL_MOVE_THIRD = preload("res://assets/gorgul_move_3.svg")
 
 var health := 32
@@ -160,7 +161,7 @@ func _update_visual() -> void:
 		"boss":
 			var boss_frame := int(animation_clock * 6.5) % 3
 			if state == BrainState.WINDUP:
-				sprite.texture = GORGUL_MOVE_TEXTURE
+				sprite.texture = GORGUL_ATTACK_TEXTURE
 			elif moving and boss_frame == 1:
 				sprite.texture = GORGUL_MOVE_TEXTURE
 			elif moving and boss_frame == 2:
