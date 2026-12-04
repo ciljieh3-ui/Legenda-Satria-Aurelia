@@ -118,3 +118,9 @@ assert "for index in range(swaying_trees.size()):" in forest
 assert 'tree.rotation = breeze * amplitude' in forest
 assert '"sway": true' in forest
 assert "pivot.add_child(sprite)" in forest
+
+assert "var canopy_wind_strength := 0.0" in game
+assert "canopy_wind_strength = sin(gust_phase) * 42.0" in game
+assert "player.environmental_wind.x = canopy_wind_strength" in game
+assert "var direction := signf(canopy_wind_strength)" in game
+assert "end_x + direction * 6.0" in game
