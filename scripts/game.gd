@@ -933,12 +933,10 @@ func _physics_process(_delta: float) -> void:
 	canopy_lift.position.y = 150.0 + sin(canopy_lift_elapsed) * 27.0
 	_update_falling_root_shelf(_delta)
 	player.environmental_wind = Vector2.ZERO
-	canopy_wind_strength = 0.0
-	if player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0:
-		var gust_phase := float(Time.get_ticks_msec()) * 0.00125
-		canopy_wind_strength = sin(gust_phase) * 42.0
-		if not player.is_on_floor():
-			player.environmental_wind.x = canopy_wind_strength
+	var gust_phase := float(Time.get_ticks_msec()) * 0.00125
+	canopy_wind_strength = sin(gust_phase) * 42.0
+	if player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
+		player.environmental_wind.x = canopy_wind_strength
 	if is_instance_valid(interact_control):
 		interact_control.visible = not root_gate_open and player.global_position.distance_to(root_switch_position) <= 58.0
 	for item in items:
