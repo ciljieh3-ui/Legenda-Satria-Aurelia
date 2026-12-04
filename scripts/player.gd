@@ -72,19 +72,31 @@ func _update_visual() -> void:
 		return
 	var grounded := is_on_floor()
 	var moving := absf(velocity.x) > 12.0 and grounded
+	var phase := animation_clock * 12.0
+	var bob := sin(phase)
 	if attack_active:
 		sprite.texture = ATTACK_TEXTURE
 		sprite.position.y = -7.0
+		sprite.scale = Vector2(1.035, 0.965)
+		sprite.rotation = 0.025 * float(facing)
 	elif not grounded:
 		sprite.texture = RUN_TEXTURE
 		sprite.position.y = -8.0
+		sprite.scale = Vector2(1.045, 0.955)
+		sprite.rotation = -0.035 * float(facing)
 	elif moving:
 		var run_frame := int(animation_clock * 10.0) % 2
 		sprite.texture = RUN_TEXTURE if run_frame == 0 else IDLE_TEXTURE
-		sprite.position.y = -8.0 if run_frame == 0 else -6.0
+		sprite.position.y = -7.0 + bob * 1.15
+		var stride := absf(sin(phase))
+		sprite.scale = Vector2(1.0 + stride * 0.018, 1.0 - stride * 0.022)
+		sprite.rotation = sin(phase * 0.5) * 0.018 * float(facing)
 	else:
 		sprite.texture = IDLE_TEXTURE
-		sprite.position.y = -7.0 if int(animation_clock * 2.0) % 4 != 0 else -6.0
+		var breath := sin(animation_clock * 2.4)
+		sprite.position.y = -7.0 + breath * 0.65
+		sprite.scale = Vector2(1.0, 1.0 + breath * 0.018)
+		sprite.rotation = sin(animation_clock * 1.2) * 0.008
 	sprite.position.x = float(facing * 2) if attack_active else 0.0
 	sprite.modulate = Color(1.0, 1.0, 1.0, 0.62) if invulnerable > 0.0 and int(animation_clock * 18.0) % 2 == 0 else Color.WHITE
 
