@@ -61,6 +61,12 @@ var root_switch_position := Vector2(1780.0, 170.0)
 var root_gate_open := false
 var canopy_lift: AnimatableBody2D
 var canopy_lift_elapsed := 0.0
+var falling_shelf_body: StaticBody2D
+var falling_shelf_collision: CollisionShape2D
+var falling_shelf_visual: Node2D
+var falling_shelf_state := "ready"
+var falling_shelf_timer := 0.0
+var falling_shelf_home := Vector2(1475.0, 150.0)
 
 func _ready() -> void:
 	save_manager = Node.new()
@@ -152,6 +158,7 @@ func _build_world() -> void:
 	_build_secret_canopy_route()
 	_build_spring_mushrooms()
 	_build_canopy_lift()
+	_build_falling_root_shelf()
 
 	var parallax_backdrop := Node2D.new()
 	parallax_backdrop.set_script(BACKDROP_SCRIPT)
@@ -304,6 +311,94 @@ func _build_canopy_lift() -> void:
 	root_mark.color = Color("#d8c28d")
 	canopy_lift.add_child(root_mark)
 	add_child(canopy_lift)
+
+func _build_falling_root_shelf() -> void:
+	falling_shelf_body = StaticBody2D.new()
+	falling_shelf_body.name = "CrackingRootShelf"
+	falling_shelf_body.position = falling_shelf_home
+	falling_shelf_collision = CollisionShape2D.new()
+	var shelf_shape := RectangleShape2D.new()
+	shelf_shape.size = Vector2(64.0, 10.0)
+	falling_shelf_collision.shape = shelf_shape
+	falling_shelf_body.add_child(falling_shelf_collision)
+	add_child(falling_shelf_body)
+
+	falling_shelf_visual = Node2D.new()
+	falling_shelf_visual.name = "CrackingRootShelfVisual"
+	falling_shelf_visual.position = falling_shelf_home
+	var stone := Polygon2D.new()
+	stone.polygon = PackedVector2Array([
+		Vector2(-32.0, -5.0), Vector2(32.0, -5.0),
+		Vector2(27.0, 7.0), Vector2(-27.0, 7.0)
+	])
+	stone.color = Color("#3e4938")
+	falling_shelf_visual.add_child(stone)
+	var moss := Polygon2D.new()
+	moss.polygon = PackedVector2Array([
+		Vector2(-32.0, -6.0), Vector2(32.0, -6.0),
+		Vector2(25.0, -1.0), Vector2(-27.0, -1.0)
+	])
+	moss.color = Color("#82935b")
+	falling_shelf_visual.add_child(moss)
+	var crack := Line2D.new()
+	crack.points = PackedVector2Array([
+		Vector2(-7.0, -5.0), Vector2(-2.0, 0.0),
+		Vector2(-6.0, 4.0), Vector2(1.0, 7.0)
+	])
+	crack.width = 1.5
+	crack.default_color = Color("#c0a477")
+	falling_shelf_visual.add_child(crack)
+	falling_shelf_visual.z_index = 2
+	add_child(falling_shelf_visual)
+
+	var trigger := Area2D.new()
+	trigger.name = "RootShelfTrigger"
+	trigger.position = falling_shelf_home + Vector2(0.0, -8.0)
+	trigger.collision_layer = 0
+	trigger.collision_mask = 1
+	var trigger_shape := CollisionShape2D.new()
+	var trigger_rectangle := RectangleShape2D.new()
+	trigger_rectangle.size = Vector2(58.0, 8.0)
+	trigger_shape.shape = trigger_rectangle
+	trigger.add_child(trigger_shape)
+	trigger.body_entered.connect(_on_falling_shelf_body_entered)
+	add_child(trigger)
+
+func _on_falling_shelf_body_entered(body: Node2D) -> void:
+	if body != player or game_state != "playing" or falling_shelf_state != "ready":
+		return
+	if player.velocity.y < 0.0:
+		return
+	falling_shelf_state = "warning"
+	falling_shelf_timer = 0.0
+	level_notice = "AKAR RAPUH  ·  PIJAKAN AKAN RUNTUH"
+	level_notice_time = 1.4
+	_refresh_hud()
+
+func _update_falling_root_shelf(delta: float) -> void:
+	if falling_shelf_state == "ready":
+		return
+	falling_shelf_timer += delta
+	if falling_shelf_state == "warning":
+		falling_shelf_visual.position = falling_shelf_home + Vector2(sin(falling_shelf_timer * 52.0) * 1.8, 0.0)
+		if falling_shelf_timer >= 0.55:
+			falling_shelf_collision.set_deferred("disabled", true)
+			falling_shelf_state = "falling"
+			falling_shelf_timer = 0.0
+	elif falling_shelf_state == "falling":
+		falling_shelf_visual.position.y += 175.0 * delta
+		falling_shelf_visual.modulate.a = clampf(1.0 - falling_shelf_timer / 0.38, 0.0, 1.0)
+		if falling_shelf_timer >= 0.38:
+			falling_shelf_visual.visible = false
+			falling_shelf_state = "reset"
+			falling_shelf_timer = 0.0
+	elif falling_shelf_state == "reset" and falling_shelf_timer >= 2.4:
+		falling_shelf_collision.set_deferred("disabled", false)
+		falling_shelf_visual.position = falling_shelf_home
+		falling_shelf_visual.modulate.a = 1.0
+		falling_shelf_visual.visible = true
+		falling_shelf_state = "ready"
+		falling_shelf_timer = 0.0
 
 func _build_secret_canopy_route() -> void:
 	var altar_texture := AtlasTexture.new()
@@ -824,6 +919,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	canopy_lift_elapsed += _delta * 1.1
 	canopy_lift.position.y = 150.0 + sin(canopy_lift_elapsed) * 27.0
+	_update_falling_root_shelf(_delta)
 	player.environmental_wind = Vector2.ZERO
 	if player.global_position.x >= 1510.0 and player.global_position.x <= 1810.0 and player.global_position.y >= 70.0 and player.global_position.y <= 205.0 and not player.is_on_floor():
 		var gust_phase := float(Time.get_ticks_msec()) * 0.0018
