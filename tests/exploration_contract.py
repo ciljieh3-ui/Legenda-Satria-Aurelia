@@ -138,7 +138,7 @@ assert 'living_forest.set("wind_strength", canopy_wind_strength)' in game
 assert "var wind_strength := 0.0" in forest
 assert "wind_strength * 0.12" in forest
 assert "wind_strength * 0.2" in forest
-assert "wind_strength / 42.0 * 0.42" in forest
+assert "wind_strength / 42.0 * 0.35" in forest
 
 assert "res://assets/aurelia_" not in game
 assert "AURELIA_ENVIRONMENT" not in game
