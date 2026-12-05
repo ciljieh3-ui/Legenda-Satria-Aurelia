@@ -39,7 +39,7 @@
 - Pengganti visual kota, langit, logo, mekanisme akar, jamur, altar, serta aksen tanaman menggunakan geometri atau node bawaan Godot; bukan gambar generatif.
 - Aset gambar pihak ketiga yang terverifikasi: Pixel Art Woods oleh Karisori Studio, CC0 1.0, pada `assets/source/karsiori/`; detail sumber dan lisensi ada di `docs/ART_ASSET_SOURCES.md`.
 - Sprite karakter Arven, Slime, Goblin, dan Gorgul masih memakai SVG lama yang telah dikonfirmasi pemilik sebagai AI. Migrasi karakter ke aset sumber berlisensi masih terbuka; proyek belum dapat disebut bebas aset AI.
-- Inventaris mesin-baca ada di `docs/ASSET_PROVENANCE_MANIFEST.json`. Tes `tests/art_asset_audit.py` ditambahkan ke workflow untuk mengaudit seluruh isi folder `assets/`, referensi runtime, dan klasifikasi sumber setiap file.
+- Inventaris mesin-baca ada di `docs/ASSET_PROVENANCE_MANIFEST.json`. Tes `tests/art_asset_audit.py` mengaudit seluruh isi folder `assets/`, referensi runtime, dan klasifikasi sumber setiap file. Mode `--release` menolak distribusi selama masih ada satu pun aset AI yang dikonfirmasi pemilik.
 
 ## Kontrol
 
@@ -75,6 +75,6 @@ Validasi ini memeriksa struktur dan pemuatan proyek. Validasi belum menggantikan
 
 ## Build Android
 
-Preset ekspor Android disimpan di `export_presets.cfg`. Workflow memiliki job ekspor APK dan publikasi release untuk push non-PR ke cabang rilis atau tag versi. Belum ada APK terverifikasi untuk commit PR ini.
+Preset ekspor Android disimpan di `export_presets.cfg`. Job distribusi menjalankan audit aset mode ketat sebelum ekspor; selama sprite karakter AI lama belum dimigrasikan, APK dan publikasi release akan sengaja diblokir. Build pengembangan dan pemeriksaan kontrak tetap dapat berjalan agar pekerjaan gameplay tidak terhenti. Workflow memiliki job ekspor APK dan publikasi release untuk push non-PR ke cabang rilis atau tag versi. Belum ada APK terverifikasi untuk commit PR ini.
 
 Sebelum rilis Android, proyek perlu melewati pengujian runtime pada resolusi asli, pemeriksaan kontrol sentuh, pengujian penyimpanan, dan verifikasi hasil ekspor pada perangkat sasaran.
