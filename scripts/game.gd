@@ -7,8 +7,6 @@ const SAVE_SCRIPT = preload("res://scripts/save_manager.gd")
 const PROGRESSION_SCRIPT = preload("res://scripts/progression.gd")
 const BACKDROP_SCRIPT = preload("res://scripts/parallax_backdrop.gd")
 const LIVING_FOREST_SCRIPT = preload("res://scripts/living_forest.gd")
-const AURELIA_ENVIRONMENT = preload("res://assets/aurelia_environment.svg")
-const AURELIA_FOREGROUND = preload("res://assets/aurelia_foreground.svg")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
 const CHECKPOINTS := [820.0, 1450.0]
@@ -91,7 +89,13 @@ func _build_world() -> void:
 	background_layer.layer = -1
 	add_child(background_layer)
 	var sky := TextureRect.new()
-	sky.texture = load("res://assets/aurelia_sky.svg")
+	var sky_gradient := Gradient.new()
+	sky_gradient.colors = PackedColorArray([Color("#17283c"), Color("#b17a69")])
+	var sky_texture := GradientTexture2D.new()
+	sky_texture.gradient = sky_gradient
+	sky_texture.width = 2
+	sky_texture.height = 270
+	sky.texture = sky_texture
 	sky.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sky.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	sky.stretch_mode = TextureRect.STRETCH_SCALE
@@ -738,11 +742,16 @@ func _make_menu(root: Control) -> void:
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 8)
 	menu.add_child(box)
-	var logo := TextureRect.new()
-	logo.texture = load("res://assets/aurelia_logo.svg")
+	var logo := Label.new()
+	logo.text = "AURELIA"
 	logo.custom_minimum_size = Vector2(260, 60)
-	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	logo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	logo.add_theme_font_size_override("font_size", 30)
+	logo.add_theme_color_override("font_color", Color("#f0d49a"))
+	logo.add_theme_color_override("font_shadow_color", Color("#17232d"))
+	logo.add_theme_constant_override("shadow_offset_x", 2)
+	logo.add_theme_constant_override("shadow_offset_y", 3)
 	box.add_child(logo)
 	var tagline := _label(box, Vector2.ZERO, 9, Color("#c9c0a9"))
 	tagline.text = "Fajar tidak diwariskan. Ia dibangun."
@@ -1138,9 +1147,33 @@ func _draw_boss_health() -> void:
 	draw_rect(Rect2(bar_position + Vector2(2.0, 2.0), Vector2(fill_width, 2.0)), Color("#d66e63"))
 
 func _draw_city() -> void:
-	var city_region := Rect2(0.0, 0.0, 1260.0, 230.0)
-	draw_texture_rect_region(AURELIA_ENVIRONMENT, city_region, city_region, false)
-	draw_texture_rect_region(AURELIA_FOREGROUND, city_region, city_region, false)
+	var skyline := [
+		[0.0, 126.0, 104.0], [122.0, 98.0, 86.0], [228.0, 138.0, 112.0],
+		[365.0, 82.0, 104.0], [492.0, 116.0, 94.0], [612.0, 91.0, 126.0],
+		[765.0, 132.0, 100.0], [890.0, 88.0, 112.0], [1028.0, 119.0, 98.0],
+		[1150.0, 103.0, 110.0]
+	]
+	var wall_colors := [Color("#35404b"), Color("#41424a"), Color("#4b4140"), Color("#3c4a50")]
+	for index in range(skyline.size()):
+		var building: Array = skyline[index]
+		var x := float(building[0])
+		var top := float(building[1])
+		var width := float(building[2])
+		var shade: Color = wall_colors[index % wall_colors.size()]
+		draw_rect(Rect2(x, top, width, 230.0 - top), shade)
+		draw_rect(Rect2(x - 3.0, top - 4.0, width + 6.0, 4.0), Color("#697078"))
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(x - 5.0, top), Vector2(x + width * 0.5, top - 17.0),
+			Vector2(x + width + 5.0, top)
+		]), Color("#68564f"))
+		for row in range(2, int((230.0 - top) / 18.0)):
+			for column in range(1, int(width / 22.0)):
+				var window_x := x + float(column) * 18.0
+				var window_y := top + float(row) * 15.0
+				draw_rect(Rect2(window_x, window_y, 5.0, 7.0), Color("#d5b27b", 0.48))
+	for x in [74.0, 318.0, 548.0, 836.0, 1084.0]:
+		draw_rect(Rect2(x, 170.0, 4.0, 60.0), Color("#292f38"))
+		draw_circle(Vector2(x + 2.0, 166.0), 5.0, Color("#d4a875", 0.72))
 
 func _draw_ground() -> void:
 	draw_rect(Rect2(0, GROUND_Y, 1260, 40), Color("#342d31"))
