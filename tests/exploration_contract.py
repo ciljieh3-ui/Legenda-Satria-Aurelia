@@ -147,4 +147,15 @@ assert "GradientTexture2D.new()" in game
 assert 'logo.text = "AURELIA"' in game
 assert "var skyline := [" in game
 
+assert "func _update_wind_hud() -> void:" in game
+assert "wind_hud.text = \"ANGIN %s\" % arrow" in game
+assert "wind_meter.value = absf(canopy_wind_strength) / 42.0 * 100.0" in game
+assert "wind_hud.visible = in_canopy" in game
+assert "_update_wind_hud()" in game
+
+assert "var forest_layers: Array[Sprite2D] = []" in forest
+assert "forest_layers.append(layer)" in forest
+assert "layer.position = origin + Vector2(" in forest
+assert "wind_strength * wind_factor" in forest
+
 print("PASS: persistent exploration, checkpoint restore, root gate, canopy route, spring mushrooms, moving root lift, and collapsing root shelf")
