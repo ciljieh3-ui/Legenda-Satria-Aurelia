@@ -10,6 +10,7 @@ const GRAVITY := 820.0
 const GROUND_ACCELERATION := 1050.0
 const GROUND_FRICTION := 1350.0
 const AIR_ACCELERATION := 620.0
+const DASH_ACCELERATION := 2500.0
 const IDLE_TEXTURE = preload("res://assets/arven_idle.svg")
 const RUN_TEXTURE = preload("res://assets/arven_run.svg")
 const RUN_TEXTURE_ALT = preload("res://assets/arven_run_alt.svg")
@@ -70,7 +71,7 @@ func _physics_process(delta: float) -> void:
 		facing = 1 if axis > 0.0 else -1
 
 	if dash_time > 0.0:
-		velocity.x = facing * 340.0
+		velocity.x = move_toward(velocity.x, facing * 340.0, DASH_ACCELERATION * delta)
 	else:
 		var acceleration := GROUND_ACCELERATION if is_on_floor() else AIR_ACCELERATION
 		var target_speed := clampf(axis * run_speed + environmental_wind.x, -run_speed * 1.5, run_speed * 1.5)
@@ -109,9 +110,9 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and not was_on_floor:
 		landing_time = 0.15
 	was_on_floor = is_on_floor()
-	_update_visual(axis)
+	_update_visual(axis, delta)
 
-func _update_visual(axis: float) -> void:
+func _update_visual(axis: float, delta: float) -> void:
 	if sprite == null:
 		return
 	sprite.flip_h = facing < 0
@@ -183,9 +184,10 @@ func _update_visual(axis: float) -> void:
 		stretch = Vector2(1.0, 1.0 + breath * 0.018)
 		tilt = sin(animation_clock * 1.2) * 0.008
 
-	sprite.position = Vector2(offset_x, offset_y)
-	sprite.scale = stretch
-	sprite.rotation = tilt
+	var visual_blend := minf(1.0, delta * 20.0)
+	sprite.position = sprite.position.lerp(Vector2(offset_x, offset_y), visual_blend)
+	sprite.scale = sprite.scale.lerp(stretch, visual_blend)
+	sprite.rotation = lerp_angle(sprite.rotation, tilt, visual_blend)
 	sprite.modulate = Color(1.0, 1.0, 1.0, 0.62) if invulnerable > 0.0 and int(animation_clock * 18.0) % 2 == 0 else Color.WHITE
 
 func attack() -> void:
