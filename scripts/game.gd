@@ -1293,8 +1293,32 @@ func _draw_route_obstacle(obstacle: Array) -> void:
 		body_color = Color("#515b70")
 		cap_color = Color("#bdc8d5")
 		seam_color = Color("#303d55")
-	draw_rect(bounds, body_color)
-	draw_rect(Rect2(bounds.position.x + 2.0, bounds.position.y, width - 4.0, 4.0), cap_color)
+	if center_x < 560.0:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(bounds.position.x, bounds.end.y), Vector2(bounds.position.x, top_y + 8.0),
+			Vector2(center_x - width * 0.22, top_y), Vector2(center_x + width * 0.24, top_y + 4.0),
+			Vector2(bounds.end.x, top_y + 10.0), Vector2(bounds.end.x, bounds.end.y)
+		]), body_color)
+	elif center_x < 1120.0:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(bounds.position.x, bounds.end.y), Vector2(bounds.position.x + 3.0, top_y + 9.0),
+			Vector2(center_x - 5.0, top_y), Vector2(center_x + 4.0, top_y + 8.0),
+			Vector2(bounds.end.x, top_y + 5.0), Vector2(bounds.end.x - 2.0, bounds.end.y)
+		]), body_color)
+		draw_line(Vector2(center_x, top_y + 8.0), Vector2(center_x + 10.0, top_y - 4.0), cap_color, 2.0)
+	elif center_x < 1680.0:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(center_x, top_y), Vector2(bounds.end.x - 5.0, top_y + height * 0.45),
+			Vector2(center_x + 3.0, bounds.end.y), Vector2(bounds.position.x + 4.0, top_y + height * 0.55)
+		]), body_color)
+		draw_line(Vector2(center_x, top_y + 4.0), Vector2(center_x, bounds.end.y - 5.0), cap_color, 2.0)
+	else:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(center_x, top_y), Vector2(bounds.end.x, top_y + height * 0.38),
+			Vector2(center_x + width * 0.25, bounds.end.y), Vector2(bounds.position.x, top_y + height * 0.62)
+		]), body_color)
+		draw_line(Vector2(center_x, top_y + 7.0), Vector2(center_x, bounds.end.y - 7.0), cap_color, 1.5)
+	draw_rect(Rect2(bounds.position.x + 2.0, bounds.position.y + height - 4.0, width - 4.0, 4.0), seam_color)
 	draw_line(bounds.position + Vector2(4.0, 10.0), bounds.position + Vector2(width * 0.42, height * 0.42), seam_color, 2.0)
 	draw_line(bounds.position + Vector2(width * 0.42, height * 0.42), bounds.position + Vector2(width - 5.0, height - 7.0), seam_color, 1.5)
 	if center_x >= 1120.0 and center_x < 1680.0:
