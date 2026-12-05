@@ -94,7 +94,6 @@ assert "player.global_position.x >= 1320.0 and player.global_position.x <= 1810.
 assert "var environmental_wind := Vector2.ZERO" in (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 assert "axis * run_speed + environmental_wind.x" in (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 
-print("PASS: persistent exploration, checkpoint restore, root gate, canopy route, spring mushrooms, moving root lift, and collapsing root shelf")
 
 assert "_build_falling_root_shelf()" in game
 assert 'falling_shelf_body.name = "CrackingRootShelf"' in game
@@ -147,3 +146,5 @@ assert "AURELIA_FOREGROUND" not in game
 assert "GradientTexture2D.new()" in game
 assert 'logo.text = "AURELIA"' in game
 assert "var skyline := [" in game
+
+print("PASS: persistent exploration, checkpoint restore, root gate, canopy route, spring mushrooms, moving root lift, and collapsing root shelf")
