@@ -10,6 +10,8 @@ player = (ROOT / "scripts/player.gd").read_text(encoding="utf-8")
 enemy = (ROOT / "scripts/enemy.gd").read_text(encoding="utf-8")
 
 assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
+assert 'window/handheld/orientation=0' in project
+assert 'window/stretch/aspect="keep"' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
 assert 'path="res://scripts/game.gd"' in scene
 assert "func _route_platforms() -> Array:" in game
