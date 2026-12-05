@@ -63,10 +63,25 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  release-art-gate:
+    name: Block release while unverified AI artwork remains
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require source-verified artwork for distributable builds
+        run: python tests/art_asset_audit.py --release
+
   android-apk:
     name: Export Android APK
     if: github.event_name != 'pull_request'
-    needs: validate
+    needs: [validate, release-art-gate]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
