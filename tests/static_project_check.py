@@ -24,7 +24,7 @@ assert "for obstacle in _route_obstacles():" in game
 assert "[755.0, 174.0, 42.0, 56.0]" in game
 assert "[1980.0, 176.0, 46.0, 54.0]" in game
 assert "[2160.0, 178.0, 48.0, 52.0]" in game
-assert "_spawn_enemy(300.0, true)" in game and "_spawn_enemy(430.0, false)" in game
+assert game.count("_spawn_enemy(300.0, true)") == 2 and game.count("_spawn_enemy(430.0, false)") == 2
 assert "[612.0, 91.0, 126.0]" not in game
 assert "for x in [74.0, 318.0, 492.0]:" in game
 assert 'Rect2(1260, GROUND_Y, WORLD_WIDTH - 1260, 40)' in game
