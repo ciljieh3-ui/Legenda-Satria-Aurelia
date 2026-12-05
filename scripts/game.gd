@@ -61,6 +61,8 @@ var canopy_lift: AnimatableBody2D
 var canopy_swing_platform: AnimatableBody2D
 var canopy_wind_strength := 0.0
 var living_forest: Node2D
+var wind_hud: Label
+var wind_meter: ProgressBar
 var falling_shelf_body: StaticBody2D
 var falling_shelf_collision: CollisionShape2D
 var falling_shelf_visual: Node2D
@@ -619,7 +621,26 @@ func _build_interface() -> void:
 	xp_bar.add_theme_stylebox_override("background", xp_background)
 	xp_bar.add_theme_stylebox_override("fill", xp_fill)
 	root.add_child(xp_bar)
-	objective_hud = _label(root, Vector2(12, 62), 8, Color("#c9c0a9"))
+	 objective_hud = _label(root, Vector2(12, 62), 8, Color("#c9c0a9"))
+	wind_hud = _label(root, Vector2(178, 8), 8, Color("#c7d6a0"))
+	wind_hud.size = Vector2(48, 14)
+	wind_hud.visible = false
+	wind_meter = ProgressBar.new()
+	wind_meter.position = Vector2(228, 12)
+	wind_meter.size = Vector2(58, 5)
+	wind_meter.min_value = 0.0
+	wind_meter.max_value = 100.0
+	wind_meter.show_percentage = false
+	wind_meter.visible = false
+	var wind_track := StyleBoxFlat.new()
+	wind_track.bg_color = Color("#1c2a2b")
+	wind_track.set_corner_radius_all(2)
+	var wind_fill := StyleBoxFlat.new()
+	wind_fill.bg_color = Color("#9fb879")
+	wind_fill.set_corner_radius_all(2)
+	wind_meter.add_theme_stylebox_override("background", wind_track)
+	wind_meter.add_theme_stylebox_override("fill", wind_fill)
+	root.add_child(wind_meter)
 	boss_hud = _label(root, Vector2(165, 8), 9, Color("#e8c978"))
 	boss_hud.size = Vector2(150, 16)
 	boss_hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1024,6 +1045,16 @@ func _on_health_changed(_value: int) -> void:
 		dialogue_action.text = "ULANGI"
 		dialogue.visible = true
 
+func _update_wind_hud() -> void:
+	var in_canopy := player.global_position.x >= 1260.0 and player.global_position.x <= 1810.0
+	wind_hud.visible = in_canopy
+	wind_meter.visible = in_canopy
+	if not in_canopy:
+		return
+	var arrow := "→" if canopy_wind_strength > 2.0 else ("←" if canopy_wind_strength < -2.0 else "·")
+	wind_hud.text = "ANGIN %s" % arrow
+	wind_meter.value = absf(canopy_wind_strength) / 42.0 * 100.0
+
 func _refresh_hud() -> void:
 	if not is_instance_valid(player):
 		return
@@ -1047,10 +1078,14 @@ func _physics_process(_delta: float) -> void:
 			_refresh_hud()
 	boss_hud.visible = game_state == "playing" and is_instance_valid(region_boss) and player.global_position.distance_to(region_boss.global_position) < 480.0
 	if game_state != "playing":
+		if is_instance_valid(wind_hud):
+			wind_hud.visible = false
+			wind_meter.visible = false
 		return
 	player.environmental_wind = Vector2.ZERO
 	var gust_phase := float(Time.get_ticks_msec()) * 0.00125
 	canopy_wind_strength = sin(gust_phase) * 42.0
+	_update_wind_hud()
 	living_forest.set("wind_strength", canopy_wind_strength)
 	canopy_lift.position.y = 150.0 - (canopy_wind_strength / 42.0) * 27.0
 	var branch_phase := sin(gust_phase - 0.95)
