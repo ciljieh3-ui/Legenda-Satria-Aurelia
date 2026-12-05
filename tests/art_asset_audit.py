@@ -19,7 +19,7 @@ runtime_sources = (
 runtime_refs = set()
 for source_path in runtime_sources:
     source = source_path.read_text(encoding="utf-8")
-    runtime_refs.update("assets/" + match for match in re.findall(r"res://assets/([^\\\"')]+)", source))
+    runtime_refs.update("assets/" + match for match in re.findall(r"res://assets/([A-Za-z0-9_./-]+)", source))
 
 unclassified = runtime_refs - known
 assert not unclassified, f"Runtime assets lack provenance classification: {sorted(unclassified)}"
