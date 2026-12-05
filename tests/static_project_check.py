@@ -46,8 +46,6 @@ for contract in (
 assert 'const IDLE_TEXTURE = preload("res://assets/procedural/arven.svg")' in player
 assert "const RUN_TEXTURE = IDLE_TEXTURE" in player
 assert "const JUMP_TEXTURE = IDLE_TEXTURE" in player
-assert "const RUN_TEXTURE = IDLE_TEXTURE" in player
-assert "const JUMP_TEXTURE = IDLE_TEXTURE" in player
 assert "move_and_slide()" in player
 assert "health_changed.emit(health)" in player
 assert "sprite.texture = JUMP_TEXTURE" in player
@@ -65,6 +63,16 @@ for contract in (
     "frame_step", "locomotion_frame", "idle_breath", "windup_duration", '8.4 if creature_kind == "slime" else (7.2 if creature_kind == "goblin" else 6.5)', "stagger_duration", "chase_multiplier",
 ):
     assert contract in enemy, f"Missing enemy AI/animation contract: {contract}"
+assert 'const SLIME_BASE_TEXTURE = preload("res://assets/procedural/slime.svg")' in enemy
+assert 'const GOBLIN_BASE_TEXTURE = preload("res://assets/procedural/goblin.svg")' in enemy
+assert 'const GORGUL_BASE_TEXTURE = preload("res://assets/procedural/gorgul.svg")' in enemy
+assert "const SLIME_MOVE_TEXTURE = SLIME_BASE_TEXTURE" in enemy
+assert "const GOBLIN_MOVE_TEXTURE = GOBLIN_BASE_TEXTURE" in enemy
+assert "const GORGUL_MOVE_TEXTURE = GORGUL_BASE_TEXTURE" in enemy
+assert 'res://assets/procedural/arven.svg' in game
+assert 'res://assets/procedural/gorgul.svg' in game
+assert 'res://assets/procedural/slime.svg' in game
+assert 'res://assets/procedural/goblin.svg' in game
 assert 'sprite.texture = GORGUL_ATTACK_TEXTURE' in enemy
 assert 'sprite.texture = GORGUL_MOVE_TEXTURE' in enemy
 assert 'sprite.texture = GORGUL_MOVE_THIRD' in enemy
