@@ -36,7 +36,9 @@ assert 'queue_redraw()' in backdrop
 assert 'fposmod(elapsed * 2.2' in backdrop
 
 for contract in (
-    "GROUND_ACCELERATION", "GROUND_FRICTION", "AIR_ACCELERATION",
+    "GROUND_ACCELERATION", "GROUND_FRICTION", "AIR_ACCELERATION", "DASH_ACCELERATION",
+    "move_toward(velocity.x, facing * 340.0, DASH_ACCELERATION * delta)",
+    "_update_visual(axis, delta)", "sprite.position.lerp(", "sprite.scale.lerp(", "lerp_angle(sprite.rotation, tilt,",
     "jump_buffer", "coyote_time", "landing_time", "attack_time",
     "func _update_visual(", "RUN_TEXTURE_ALT", "RUN_TEXTURE_THIRD", "JUMP_TEXTURE", "FALL_TEXTURE", "LAND_TEXTURE", "run_step", "run_frame", "ATTACK_READY_TEXTURE", "ATTACK_TEXTURE", "ATTACK_FOLLOW_TEXTURE",
 ):
