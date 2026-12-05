@@ -12,7 +12,6 @@ enemy = (ROOT / "scripts/enemy.gd").read_text(encoding="utf-8")
 assert 'config/features=PackedStringArray("4.7", "GL Compatibility")' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
 assert 'path="res://scripts/game.gd"' in scene
-assert 'preload("res://assets/aurelia_environment.svg")' in game
 assert "func _route_platforms() -> Array:" in game
 assert "func _route_obstacles() -> Array:" in game
 assert "const CHECKPOINTS := [820.0, 1450.0]" in game
@@ -22,9 +21,6 @@ assert "func _draw_checkpoint_markers() -> void:" in game
 assert "for obstacle in _route_obstacles():" in game
 assert "[755.0, 174.0, 42.0, 56.0]" in game
 assert "[1980.0, 176.0, 46.0, 54.0]" in game
-assert 'var city_region := Rect2(0.0, 0.0, 1260.0, 230.0)' in game
-assert 'draw_texture_rect_region(AURELIA_ENVIRONMENT, city_region, city_region, false)' in game
-assert 'draw_texture_rect_region(AURELIA_FOREGROUND, city_region, city_region, false)' in game
 assert 'Rect2(1260, GROUND_Y, WORLD_WIDTH - 1260, 40)' in game
 assert 'hero_sprite.name = "Sprite2D"' in game
 assert 'sprite.name = "Sprite2D"' in game
@@ -76,13 +72,34 @@ assert "var flicker_clock :=" in game
 assert "draw_colored_polygon(flame" in game
 
 for asset in (
-    "aurelia_environment.svg", "goblin_forest_environment.svg",
-    "arven_run_3.svg", "goblin_run_3.svg", "slime_move_3.svg", "gorgul_move_2.svg", "gorgul_move_3.svg",
-    "goblin_forest_props.svg", "aurelia_foreground.svg",
-    "goblin_forest_foreground.svg", "arven_run_alt.svg", "arven_jump.svg", "arven_fall.svg", "arven_land.svg", "arven_attack_ready.svg", "arven_attack_follow.svg", "goblin_attack.svg", "slime_attack.svg", "slime_hit.svg", "goblin_hit.svg", "gorgul_hit.svg",
-    "slime_move.svg", "goblin_run.svg", "gorgul_attack.svg",
+    "arven_idle.svg", "arven_run.svg", "arven_run_alt.svg", "arven_run_3.svg",
+    "arven_jump.svg", "arven_fall.svg", "arven_land.svg", "arven_attack_ready.svg",
+    "arven_attack.svg", "arven_attack_follow.svg",
+    "slime.svg", "slime_move.svg", "slime_move_3.svg", "slime_attack.svg", "slime_hit.svg",
+    "goblin.svg", "goblin_run.svg", "goblin_run_3.svg", "goblin_attack.svg", "goblin_hit.svg",
+    "gorgul.svg", "gorgul_attack.svg", "gorgul_move_2.svg", "gorgul_move_3.svg", "gorgul_hit.svg",
 ):
-    assert (ROOT / "assets" / asset).is_file(), f"Missing asset: {asset}"
+    assert (ROOT / "assets" / asset).is_file(), f"Missing legacy character asset pending source migration: {asset}"
+
+for source_asset in (
+    "woods_background_layer_1.png",
+    "woods_background_layer_3.png",
+    "woods_foreground_layer_6.png",
+):
+    assert (ROOT / "assets" / "source" / "karsiori" / source_asset).is_file(), f"Missing licensed source asset: {source_asset}"
+
+for retired_ai_asset in (
+    "aurelia_environment.svg", "aurelia_foreground.svg", "aurelia_sky.svg", "aurelia_logo.svg",
+    "goblin_forest_environment.svg", "goblin_forest_foreground.svg", "goblin_forest_props.svg",
+):
+    assert not (ROOT / "assets" / retired_ai_asset).exists(), f"Confirmed AI artwork must stay removed: {retired_ai_asset}"
+
+assert "res://assets/aurelia_" not in game
+assert "AURELIA_ENVIRONMENT" not in game
+assert "AURELIA_FOREGROUND" not in game
+assert "GradientTexture2D.new()" in game
+assert 'logo.text = "AURELIA"' in game
+assert "var skyline := [" in game
 
 for svg in (ROOT / "assets").glob("*.svg"):
     ET.parse(svg)
@@ -90,7 +107,6 @@ for script in (ROOT / "scripts").glob("*.gd"):
     source = script.read_text(encoding="utf-8")
     assert "TODO" not in source
 
-print("PASS: project entry, SVG assets, environment integration, player movement/animation, enemy AI/animation contracts")
 
 assert 'preload("res://scripts/living_forest.gd")' in game
 assert "living_forest.set_script(LIVING_FOREST_SCRIPT)" in game
@@ -121,3 +137,5 @@ for contract in (
     "Polygon2D.new()", "mist_bands.append(mist)",
 ):
     assert contract in living_forest, f"Missing forest environment contract: {contract}"
+
+print("PASS: project entry, SVG assets, environment integration, player movement/animation, enemy AI/animation contracts")
