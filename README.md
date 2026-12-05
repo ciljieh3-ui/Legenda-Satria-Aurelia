@@ -35,9 +35,11 @@
 
 ## Kebijakan dan sumber aset
 
-- Tidak ada gambar AI baru yang dibuat. Atlas hutan AI telah dihapus dari branch. Empat ilustrasi presentasi Aurelia yang dikonfirmasi sebagai AI tidak lagi dirujuk runtime: langit memakai gradien Godot, siluet kota memakai geometri runtime, dan logo memakai teks.
+- Tidak ada gambar AI baru yang dibuat. Tujuh SVG lingkungan/presentasi yang dikonfirmasi pemilik sebagai AI sudah dihapus dari repository: atlas properti hutan, dua ilustrasi lingkungan hutan, dan empat ilustrasi presentasi Aurelia.
+- Pengganti visual kota, langit, logo, mekanisme akar, jamur, altar, serta aksen tanaman menggunakan geometri atau node bawaan Godot; bukan gambar generatif.
 - Aset gambar pihak ketiga yang terverifikasi: Pixel Art Woods oleh Karisori Studio, CC0 1.0, pada `assets/source/karsiori/`; detail sumber dan lisensi ada di `docs/ART_ASSET_SOURCES.md`.
-- Mekanisme akar, jamur, altar, dan aksen tanaman menggunakan geometri runtime Godot. Sprite karakter Arven, Slime, Goblin, dan Gorgul masih memakai SVG lama yang telah dikonfirmasi pemilik sebagai AI; migrasi karakter ke aset sumber berlisensi masih menjadi pekerjaan terbuka. Proyek belum dapat disebut bebas aset AI.
+- Sprite karakter Arven, Slime, Goblin, dan Gorgul masih memakai SVG lama yang telah dikonfirmasi pemilik sebagai AI. Migrasi karakter ke aset sumber berlisensi masih terbuka; proyek belum dapat disebut bebas aset AI.
+- Inventaris mesin-baca ada di `docs/ASSET_PROVENANCE_MANIFEST.json`. Tes `tests/art_asset_audit.py` ditambahkan ke workflow untuk mengaudit referensi runtime, file yang tersedia, dan klasifikasi sumber aset.
 
 ## Kontrol
 
@@ -62,6 +64,7 @@ Sepuluh wilayah dan tiga akhir merupakan arah cerita keseluruhan. Build saat ini
 GitHub Actions pada cabang `development/godot-rebuild` menjalankan:
 
 - `tests/static_project_check.py`
+- `tests/art_asset_audit.py` untuk pemeriksaan provenance aset runtime.
 - `tests/story_contract.py`
 - `tests/progression_contract.py`
 - `tests/exploration_contract.py`
