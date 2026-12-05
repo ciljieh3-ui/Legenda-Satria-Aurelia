@@ -9,6 +9,7 @@ const BACKDROP_SCRIPT = preload("res://scripts/parallax_backdrop.gd")
 const LIVING_FOREST_SCRIPT = preload("res://scripts/living_forest.gd")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
+const CHECKPOINT_RESPAWN_Y := GROUND_Y - 25.0
 const CHECKPOINTS := [820.0, 1450.0]
 
 var player: ArvenPlayer
@@ -912,7 +913,7 @@ func _begin_story() -> void:
 	player.attack_damage = 18 + (progression.level - 1)
 	player.health = player.max_health
 	checkpoint = float(save_manager.data.get("checkpoint_x", 90.0))
-	player.position = Vector2(checkpoint, 170.0)
+	player.position = Vector2(checkpoint, CHECKPOINT_RESPAWN_Y)
 	coins = int(save_manager.data.get("coins", 0))
 	fragments_collected = _count_collected_fragments()
 	for item in items:
@@ -944,7 +945,7 @@ func _advance_dialogue() -> void:
 	if game_state == "defeat":
 		player.health = player.max_health
 		checkpoint = float(save_manager.data.get("checkpoint_x", checkpoint))
-		player.position = Vector2(checkpoint, 170)
+		player.position = Vector2(checkpoint, CHECKPOINT_RESPAWN_Y)
 		player.health_changed.emit(player.health)
 		dialogue.visible = false
 		_finish_play()
