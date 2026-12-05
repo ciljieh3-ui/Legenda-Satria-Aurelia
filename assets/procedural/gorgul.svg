@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="112" viewBox="0 0 128 112" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="80" viewBox="0 0 128 112" shape-rendering="crispEdges">
 <defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#9e9c82"/><stop offset=".55" stop-color="#666d61"/><stop offset="1" stop-color="#3b4b47"/></linearGradient><linearGradient id="moss" x2="0" y2="1"><stop stop-color="#9db477"/><stop offset="1" stop-color="#526e51"/></linearGradient></defs>
 <ellipse cx="64" cy="105" rx="39" ry="4" fill="#0b1717" opacity=".42"/>
 <path d="M25 36 34 21 48 16 80 16 95 24 105 43 101 82 89 98 38 98 25 82Z" fill="url(#stone)" stroke="#263a38" stroke-width="3"/>
