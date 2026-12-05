@@ -22,6 +22,7 @@ jobs:
   validate:
     name: Validate Godot project
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -45,8 +46,8 @@ jobs:
           python tests/progression_contract.py
           python tests/exploration_contract.py
           python tests/level_environment_contract.py
-          godot --headless --path . -s res://tests/progression_runtime.gd
-          godot --headless --path . -s res://tests/exploration_runtime.gd
+          timeout 90s godot --headless --path . -s res://tests/progression_runtime.gd
+          timeout 90s godot --headless --path . -s res://tests/exploration_runtime.gd
       - name: Parse and import project with Godot
         run: godot --headless --editor --path . --quit
       - name: Capture native 480x270 gameplay viewport
