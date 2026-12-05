@@ -32,7 +32,7 @@ checks = {
     "vitality upgrades max health": "vitality_rank * 15" in progression and "get_max_health()" in progression,
     "agility upgrades movement speed": "agility_rank * 3.0" in progression and "get_run_speed()" in progression and "axis * run_speed" in player,
     "skill ranks persist in save data": '"vitality_rank": vitality_rank' in progression and '"agility_rank": agility_rank' in progression,
-    "progression has a visible XP bar": "xp_bar = ProgressBar.new()" in game and "xp_bar.value = progression.experience" in game,
+    "progression has a visible XP bar": "xp_bar = ColorRect.new()" in game and "xp_bar_fill.size.x = 132.0 * clampf(xp_ratio, 0.0, 1.0)" in game,
     "player can open a skill allocation panel": "_open_progression" in game and "_spend_progression_point" in game,
     "exploration fragments grant persistent XP": "progression.grant_experience(10)" in game and "fragments_collected += 1" in game and "_save_progression()" in game,
     "exploration objective is visible": '"SEGEL %d/9  ·  TEMUAN %d/4"' in game and "objective_hud" in game,
