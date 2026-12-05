@@ -15,11 +15,10 @@
 
 ## Removed generated artwork
 
-- `assets/goblin_forest_props.svg` was identified by the project owner as AI-generated and has been removed from the playable branch.
-- Its former tree, mushroom, gate, rune, and altar regions are no longer loaded or referenced by runtime scripts.
-- Tree and canopy imagery uses only the documented, unmodified Karisori Studio CC0 source layers. Small spring mushrooms, gate mechanisms, rune markings, altar details, and understory accents are native Godot geometry; they are not presented as third-party source artwork.
-- The former atlas is intentionally not retained as a fallback or hidden dependency.
-- `aurelia_environment.svg`, `aurelia_foreground.svg`, `aurelia_sky.svg`, and `aurelia_logo.svg` were also confirmed by the project owner as AI-generated. Their runtime references have been replaced: the sky uses a Godot gradient, the city silhouette uses native drawing primitives, and the title uses a text label. The original files remain in the repository temporarily, but are no longer referenced by `scripts/game.gd`.
+- The project owner confirmed the following unprovenanced artwork was AI-generated. All are now deleted from the playable branch: `goblin_forest_props.svg`, `goblin_forest_environment.svg`, `goblin_forest_foreground.svg`, `aurelia_environment.svg`, `aurelia_foreground.svg`, `aurelia_sky.svg`, and `aurelia_logo.svg`.
+- Their runtime references are absent. The forest uses the documented, unmodified Karisori Studio CC0 source layers for source imagery; spring mushrooms, gate mechanisms, rune markings, altar details, city silhouette, sky gradient, title, and understory accents are rendered with native Godot nodes or drawing primitives.
+- The retired files are not kept as fallbacks or hidden dependencies.
+- The machine-readable inventory is `docs/ASSET_PROVENANCE_MANIFEST.json`; `tests/art_asset_audit.py` checks runtime references, file presence, and classification. The audit deliberately reports temporary character AI assets rather than claiming the project is fully source-art-only.
 
 ## Legacy character artwork still awaiting replacement
 
@@ -29,7 +28,7 @@ The following SVGs are still referenced by gameplay code. The project owner has 
 - Slime: `slime.svg`, `slime_move.svg`, `slime_move_3.svg`, `slime_attack.svg`, `slime_hit.svg`.
 - Goblin: `goblin.svg`, `goblin_run.svg`, `goblin_run_3.svg`, `goblin_attack.svg`, `goblin_hit.svg`.
 - Gorgul: `gorgul.svg`, `gorgul_attack.svg`, `gorgul_move_2.svg`, `gorgul_move_3.svg`, `gorgul_hit.svg`.
-The four Aurelia presentation SVG files are no longer referenced at runtime, but remain on disk pending repository cleanup. The character SVGs above remain in use until compatible source-pack animations and mappings are integrated; do not silently substitute unrelated sprites.
+The character SVGs above remain temporarily referenced until compatible, provenance-verified replacements and animation mappings are integrated. Do not silently substitute unrelated sprites or remove the current files before the replacement is connected and checked.
 
 ## Policy
 
