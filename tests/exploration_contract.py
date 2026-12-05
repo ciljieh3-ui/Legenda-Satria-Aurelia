@@ -140,3 +140,10 @@ assert "var wind_strength := 0.0" in forest
 assert "wind_strength * 0.12" in forest
 assert "wind_strength * 0.2" in forest
 assert "wind_strength / 42.0 * 0.42" in forest
+
+assert "res://assets/aurelia_" not in game
+assert "AURELIA_ENVIRONMENT" not in game
+assert "AURELIA_FOREGROUND" not in game
+assert "GradientTexture2D.new()" in game
+assert 'logo.text = "AURELIA"' in game
+assert "var skyline := [" in game
