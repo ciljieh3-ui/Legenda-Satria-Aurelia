@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="80" viewBox="0 0 64 80" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="64" viewBox="0 0 64 80" shape-rendering="crispEdges">
 <defs><linearGradient id="coat" x2="0" y2="1"><stop stop-color="#e5c88a"/><stop offset="1" stop-color="#9b754c"/></linearGradient><linearGradient id="cape" x2="0" y2="1"><stop stop-color="#5d9c91"/><stop offset="1" stop-color="#244d52"/></linearGradient></defs>
 <ellipse cx="32" cy="74" rx="17" ry="3" fill="#101b22" opacity=".34"/>
 <path d="M17 29 8 38 11 61 21 67 28 52 36 52 43 68 55 61 57 38 46 28Z" fill="url(#cape)" stroke="#183a42" stroke-width="2"/>
