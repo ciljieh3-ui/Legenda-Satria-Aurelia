@@ -32,6 +32,7 @@ var agility_button: Button
 var boss_hud: Label
 var ui: CanvasLayer
 var hud: Label
+var hud_panel: Panel
 var health_hud: Label
 var dialogue: PanelContainer
 var speaker: Label
@@ -615,12 +616,31 @@ func _build_interface() -> void:
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui.add_child(root)
-	hud = _label(root, Vector2(12, 8), 11, Color("#f2e5c4"))
-	health_hud = _label(root, Vector2(12, 23), 10, Color("#eaa19a"))
-	progress_hud = _label(root, Vector2(12, 37), 9, Color("#d8c28d"))
+	hud_panel = Panel.new()
+	hud_panel.position = Vector2(7, 7)
+	hud_panel.size = Vector2(150, 86)
+	hud_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hud_panel_style := StyleBoxFlat.new()
+	hud_panel_style.bg_color = Color(0.035, 0.065, 0.095, 0.88)
+	hud_panel_style.border_color = Color("#88734e")
+	hud_panel_style.set_border_width_all(1)
+	hud_panel_style.set_corner_radius_all(5)
+	hud_panel_style.content_margin_left = 5.0
+	hud_panel_style.content_margin_right = 5.0
+	hud_panel.add_theme_stylebox_override("panel", hud_panel_style)
+	root.add_child(hud_panel)
+	hud = _label(root, Vector2(14, 10), 9, Color("#f2e5c4"))
+	hud.size = Vector2(136, 13)
+	health_hud = _label(root, Vector2(14, 24), 9, Color("#eaa19a"))
+	health_hud.size = Vector2(136, 13)
+	progress_hud = _label(root, Vector2(14, 38), 8, Color("#d8c28d"))
+	progress_hud.size = Vector2(136, 22)
+	progress_hud.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	objective_hud = _label(root, Vector2(14, 61), 8, Color("#c9c0a9"))
+	objective_hud.size = Vector2(136, 13)
 	xp_bar = ProgressBar.new()
-	xp_bar.position = Vector2(12, 51)
-	xp_bar.size = Vector2(132, 5)
+	xp_bar.position = Vector2(14, 77)
+	xp_bar.size = Vector2(132, 4)
 	xp_bar.min_value = 0
 	xp_bar.max_value = progression.experience_to_next()
 	xp_bar.value = progression.experience
@@ -634,13 +654,12 @@ func _build_interface() -> void:
 	xp_bar.add_theme_stylebox_override("background", xp_background)
 	xp_bar.add_theme_stylebox_override("fill", xp_fill)
 	root.add_child(xp_bar)
-	objective_hud = _label(root, Vector2(12, 62), 8, Color("#c9c0a9"))
-	wind_hud = _label(root, Vector2(178, 8), 8, Color("#c7d6a0"))
-	wind_hud.size = Vector2(48, 14)
+	wind_hud = _label(root, Vector2(166, 29), 8, Color("#c7d6a0"))
+	wind_hud.size = Vector2(72, 14)
 	wind_hud.visible = false
 	wind_meter = ProgressBar.new()
-	wind_meter.position = Vector2(228, 12)
-	wind_meter.size = Vector2(58, 5)
+	wind_meter.position = Vector2(239, 33)
+	wind_meter.size = Vector2(82, 5)
 	wind_meter.min_value = 0.0
 	wind_meter.max_value = 100.0
 	wind_meter.show_percentage = false
@@ -654,8 +673,8 @@ func _build_interface() -> void:
 	wind_meter.add_theme_stylebox_override("background", wind_track)
 	wind_meter.add_theme_stylebox_override("fill", wind_fill)
 	root.add_child(wind_meter)
-	boss_hud = _label(root, Vector2(165, 8), 9, Color("#e8c978"))
-	boss_hud.size = Vector2(150, 16)
+	boss_hud = _label(root, Vector2(164, 8), 8, Color("#e8c978"))
+	boss_hud.size = Vector2(196, 15)
 	boss_hud.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	boss_hud.text = "GORGUL  ·  PENJAGA GERBANG"
 	boss_hud.visible = false
@@ -1073,13 +1092,13 @@ func _update_wind_hud() -> void:
 func _refresh_hud() -> void:
 	if not is_instance_valid(player):
 		return
-	hud.text = "ARVEN  ·  BAB I / EP 01     ◈ %d" % coins
-	health_hud.text = "HP  %d / %d" % [player.health, player.max_health]
+	hud.text = "ARVEN  ·  BAB I / EP 01"
+	health_hud.text = "HP %d/%d  ·  KOIN %d" % [player.health, player.max_health, coins]
 	objective_hud.text = "SEGEL %d/9  ·  TEMUAN %d/4" % [fragments_collected, _count_discovered_landmarks()]
 	if level_notice_time > 0.0:
 		progress_hud.text = level_notice
 	else:
-		progress_hud.text = "LEVEL %d  ·  XP %d / %d  ·  POIN %d" % [progression.level, progression.experience, progression.experience_to_next(), progression.skill_points]
+		progress_hud.text = "LVL %d  ·  XP %d/%d  ·  POIN %d" % [progression.level, progression.experience, progression.experience_to_next(), progression.skill_points]
 	if is_instance_valid(xp_bar):
 		xp_bar.max_value = progression.experience_to_next()
 		xp_bar.value = progression.experience
