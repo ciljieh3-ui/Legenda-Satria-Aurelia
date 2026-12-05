@@ -42,6 +42,8 @@ var hit_flash := 0.0
 var attack_pose_time := 0.0
 var windup_duration := 0.22
 var stagger_duration := 0.16
+var landing_time := 0.0
+var was_on_floor := false
 var patrol_half_width := 52.0
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -57,6 +59,7 @@ func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	hit_flash = maxf(0.0, hit_flash - delta)
 	attack_pose_time = maxf(0.0, attack_pose_time - delta)
+	landing_time = maxf(0.0, landing_time - delta)
 	state_time = maxf(0.0, state_time - delta)
 
 	var offset := target.global_position - global_position
@@ -97,6 +100,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+	if is_on_floor() and not was_on_floor:
+		landing_time = 0.12
+	was_on_floor = is_on_floor()
 	_update_visual()
 
 func _patrol(delta: float) -> void:
@@ -222,6 +228,12 @@ func _update_visual() -> void:
 		squash.y -= impact * (0.12 if creature_kind == "slime" else 0.045)
 		offset_y -= impact * 1.5
 		tilt += direction * impact * 0.035
+
+	if landing_time > 0.0 and state != BrainState.WINDUP and state != BrainState.STAGGER and attack_pose_time <= 0.0:
+		var landing_impact := 1.0 - landing_time / 0.12
+		squash.x *= 1.0 + landing_impact * 0.06
+		squash.y *= 1.0 - landing_impact * 0.10
+		offset_y += landing_impact * 1.2
 
 	sprite.position = Vector2(offset_x, offset_y)
 	sprite.scale = squash
