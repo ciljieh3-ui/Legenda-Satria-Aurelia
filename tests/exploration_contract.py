@@ -71,7 +71,7 @@ assert 'spot.color = Color("#ead7a3")' in game
 assert "func _on_spring_mushroom_body_entered(body: Node2D) -> void:" in game
 assert "player.velocity.y = -390.0" in game
 assert "bounce_zone.body_entered.connect(_on_spring_mushroom_body_entered)" in game
-assert 'bounce_zone.position = Vector2(placement["position"].x, 222.0)' in game
+assert "bounce_zone.position = Vector2(placements[index].x, 222.0)" in game
 
 assert "_build_canopy_lift()" in game
 assert "func _build_canopy_lift() -> void:" in game
