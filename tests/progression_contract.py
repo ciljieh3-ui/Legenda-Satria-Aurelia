@@ -35,7 +35,7 @@ checks = {
     "progression has a visible XP bar": "xp_bar = ProgressBar.new()" in game and "xp_bar.value = progression.experience" in game,
     "player can open a skill allocation panel": "_open_progression" in game and "_spend_progression_point" in game,
     "exploration fragments grant persistent XP": "progression.grant_experience(10)" in game and "fragments_collected += 1" in game and "_save_progression()" in game,
-    "exploration objective is visible": '"SEGEL %d/8  ·  TEMUAN %d/3"' in game and "objective_hud" in game,
+    "exploration objective is visible": '"SEGEL %d/9  ·  TEMUAN %d/4"' in game and "objective_hud" in game,
     "fragments restore from persistent IDs": '"id": 7' in game and "save_manager.has_fragment(int(item[\"id\"]))" in game,
     "collected fragments are persisted once": "save_manager.collect_fragment(int(item[\"id\"]))" in game and "func collect_fragment(fragment_id: int)" in save_manager,
     "checkpoint is persisted and restored": "save_manager.save_checkpoint(checkpoint)" in game and 'data.get("checkpoint_x", 90.0)' in game,
