@@ -187,8 +187,6 @@ func _build_world() -> void:
 
 	_spawn_enemy(300.0, true)
 	_spawn_enemy(430.0, false)
-	_spawn_enemy(300.0, true)
-	_spawn_enemy(430.0, false)
 	for index in range(7):
 		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
 	_spawn_enemy(2050.0, false, true)
@@ -938,6 +936,8 @@ func _begin_story() -> void:
 	enemies.clear()
 	region_boss = null
 	boss_defeated = false
+	_spawn_enemy(300.0, true)
+	_spawn_enemy(430.0, false)
 	for index in range(7):
 		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
 	_spawn_enemy(2050.0, false, true)
