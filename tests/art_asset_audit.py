@@ -3,9 +3,12 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-manifest = json.loads((ROOT / "docs/ASSET_PROVENANCE_MANIFEST.json").read_text(encoding="utf-8"))
+manifest = json.loads(
+    (ROOT / "docs/ASSET_PROVENANCE_MANIFEST.json").read_text(encoding="utf-8")
+)
 
-verified = {entry["path"] for entry in manifest["verified_source_assets"]}
+verified_entries = manifest["verified_source_assets"]
+verified = {entry["path"] for entry in verified_entries}
 confirmed_ai_runtime = set(manifest["confirmed_ai_runtime_assets"])
 retired_ai = set(manifest["retired_confirmed_ai_assets"])
 known = verified | confirmed_ai_runtime
@@ -19,17 +22,24 @@ runtime_sources = (
 runtime_refs = set()
 for source_path in runtime_sources:
     source = source_path.read_text(encoding="utf-8")
-    runtime_refs.update("assets/" + match for match in re.findall(r"res://assets/([A-Za-z0-9_./-]+)", source))
+    matches = re.findall(r"res://assets/([A-Za-z0-9_./-]+)", source)
+    runtime_refs.update("assets/" + match for match in matches)
 
 unclassified = runtime_refs - known
-assert not unclassified, f"Runtime assets lack provenance classification: {sorted(unclassified)}"
-assert runtime_refs & retired_ai == set(), f"Retired AI assets are still referenced: {sorted(runtime_refs & retired_ai)}"
+assert not unclassified, (
+    f"Runtime assets lack provenance classification: {sorted(unclassified)}"
+)
+assert not (runtime_refs & retired_ai), (
+    f"Retired AI assets are still referenced: {sorted(runtime_refs & retired_ai)}"
+)
 
-for entry in manifest["verified_source_assets"]:
+for entry in verified_entries:
     assert all(entry.get(field) for field in ("creator", "source_url", "license", "use")), entry
     assert entry["source_url"].startswith("https://"), entry
     relative_path = entry["path"]
-    assert (ROOT / relative_path).is_file(), f"Missing verified source asset: {relative_path}
+    assert (ROOT / relative_path).is_file(), (
+        f"Missing verified source asset: {relative_path}"
+    )
 
 on_disk_svg = {
     path.relative_to(ROOT).as_posix()
@@ -40,10 +50,15 @@ assert on_disk_svg == confirmed_ai_runtime, (
     f"unclassified={sorted(on_disk_svg - confirmed_ai_runtime)}, "
     f"missing={sorted(confirmed_ai_runtime - on_disk_svg)}"
 )
+
 for relative_path in confirmed_ai_runtime:
-    assert (ROOT / relative_path).is_file(), f"Missing temporary legacy character asset: {relative_path}"
+    assert (ROOT / relative_path).is_file(), (
+        f"Missing temporary legacy character asset: {relative_path}"
+    )
 for relative_path in retired_ai:
-    assert not (ROOT / relative_path).exists(), f"Retired AI asset still exists: {relative_path}"
+    assert not (ROOT / relative_path).exists(), (
+        f"Retired AI asset still exists: {relative_path}"
+    )
 
 assert manifest["policy"]["no_ai_generated_images"] is True
 assert manifest["policy"]["source_required"] == ["creator", "source_url", "license"]
