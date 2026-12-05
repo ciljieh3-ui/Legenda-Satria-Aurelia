@@ -7,6 +7,7 @@ const SAVE_SCRIPT = preload("res://scripts/save_manager.gd")
 const PROGRESSION_SCRIPT = preload("res://scripts/progression.gd")
 const BACKDROP_SCRIPT = preload("res://scripts/parallax_backdrop.gd")
 const LIVING_FOREST_SCRIPT = preload("res://scripts/living_forest.gd")
+const LEVEL_ENVIRONMENT_SCRIPT = preload("res://scripts/level_environment.gd")
 const WORLD_WIDTH := 2280.0
 const GROUND_Y := 230.0
 const CHECKPOINT_RESPAWN_Y := GROUND_Y - 25.0
@@ -177,6 +178,12 @@ func _build_world() -> void:
 	parallax_backdrop.z_index = -2
 	parallax_backdrop.set("follow_camera", camera)
 	add_child(parallax_backdrop)
+
+	var level_environment := Node2D.new()
+	level_environment.name = "LevelEnvironmentZones"
+	level_environment.set_script(LEVEL_ENVIRONMENT_SCRIPT)
+	level_environment.z_index = -3
+	add_child(level_environment)
 
 	for index in range(7):
 		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
@@ -1239,10 +1246,7 @@ func _draw_ground() -> void:
 		draw_line(Vector2(left_edge + 5.0, top_edge + 2.0), Vector2(left_edge + platform[2] - 5.0, top_edge + 2.0), Color("#a0a66b"), 2.0)
 		draw_line(Vector2(left_edge + platform[2] * 0.5 - 4.0, top_edge + 5.0), Vector2(left_edge + platform[2] * 0.5 + 2.0, top_edge + 10.0), Color("#776b4c"), 1.0)
 	for obstacle in _route_obstacles():
-		var block := Rect2(obstacle[0] - obstacle[2] * 0.5, obstacle[1], obstacle[2], obstacle[3])
-		draw_rect(block, Color("#3c3935"))
-		draw_rect(Rect2(block.position.x, block.position.y, block.size.x, 5.0), Color("#8c7958"))
-		draw_line(block.position + Vector2(4.0, 9.0), block.position + Vector2(block.size.x - 4.0, 9.0), Color("#635541"), 2.0)
+		_draw_route_obstacle(obstacle)
 	var flicker_clock := float(Time.get_ticks_msec()) * 0.012
 	for x in [330.0, 760.0, 1170.0, 1510.0, 1930.0]:
 		draw_rect(Rect2(x, 166, 5, 63), Color("#5d483b"))
@@ -1257,6 +1261,44 @@ func _draw_ground() -> void:
 		])
 		draw_colored_polygon(flame, Color("#e4a94f"))
 		draw_circle(Vector2(x + 2.0, 154.0 - flicker * 0.35), 2.6, Color("#fff0b2"))
+
+
+func _draw_route_obstacle(obstacle: Array) -> void:
+	var center_x := float(obstacle[0])
+	var top_y := float(obstacle[1])
+	var width := float(obstacle[2])
+	var height := float(obstacle[3])
+	var bounds := Rect2(center_x - width * 0.5, top_y, width, height)
+	var body_color := Color("#4c5155")
+	var cap_color := Color("#8d9a9b")
+	var seam_color := Color("#303a40")
+	if center_x < 560.0:
+		body_color = Color("#55505a")
+		cap_color = Color("#b0a0a0")
+		seam_color = Color("#383744")
+	elif center_x < 1120.0:
+		body_color = Color("#514638")
+		cap_color = Color("#8b9a61")
+		seam_color = Color("#342f2b")
+	elif center_x < 1680.0:
+		body_color = Color("#365b58")
+		cap_color = Color("#8bc4ad")
+		seam_color = Color("#203c40")
+	else:
+		body_color = Color("#515b70")
+		cap_color = Color("#bdc8d5")
+		seam_color = Color("#303d55")
+	draw_rect(bounds, body_color)
+	draw_rect(Rect2(bounds.position.x + 2.0, bounds.position.y, width - 4.0, 4.0), cap_color)
+	draw_line(bounds.position + Vector2(4.0, 10.0), bounds.position + Vector2(width * 0.42, height * 0.42), seam_color, 2.0)
+	draw_line(bounds.position + Vector2(width * 0.42, height * 0.42), bounds.position + Vector2(width - 5.0, height - 7.0), seam_color, 1.5)
+	if center_x >= 1120.0 and center_x < 1680.0:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(center_x, top_y - 7.0), Vector2(center_x + 5.0, top_y),
+			Vector2(center_x, top_y + 4.0), Vector2(center_x - 5.0, top_y)
+		]), Color("#b1e4cb", 0.82))
+	elif center_x >= 1680.0:
+		draw_line(Vector2(center_x, top_y + 8.0), Vector2(center_x, top_y + height - 8.0), Color("#d8e2e9", 0.8), 1.0)
 
 
 func _draw_canopy_wind() -> void:
