@@ -22,7 +22,8 @@ var save_manager: Node
 var progression: CharacterProgression
 var progress_hud: Label
 var objective_hud: Label
-var xp_bar: ProgressBar
+var xp_bar: ColorRect
+var xp_bar_fill: ColorRect
 var status_button: Button
 var progression_panel: PanelContainer
 var progression_level_label: Label
@@ -65,7 +66,8 @@ var canopy_swing_platform: AnimatableBody2D
 var canopy_wind_strength := 0.0
 var living_forest: Node2D
 var wind_hud: Label
-var wind_meter: ProgressBar
+var wind_meter: ColorRect
+var wind_meter_fill: ColorRect
 var falling_shelf_body: StaticBody2D
 var falling_shelf_collision: CollisionShape2D
 var falling_shelf_visual: Node2D
@@ -638,40 +640,27 @@ func _build_interface() -> void:
 	progress_hud.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_hud = _label(root, Vector2(14, 61), 8, Color("#c9c0a9"))
 	objective_hud.size = Vector2(136, 13)
-	xp_bar = ProgressBar.new()
+	xp_bar = ColorRect.new()
 	xp_bar.position = Vector2(14, 77)
 	xp_bar.size = Vector2(132, 4)
-	xp_bar.min_value = 0
-	xp_bar.max_value = progression.experience_to_next()
-	xp_bar.value = progression.experience
-	xp_bar.show_percentage = false
-	var xp_background := StyleBoxFlat.new()
-	xp_background.bg_color = Color("#29394a")
-	xp_background.set_corner_radius_all(2)
-	var xp_fill := StyleBoxFlat.new()
-	xp_fill.bg_color = Color("#d8b86a")
-	xp_fill.set_corner_radius_all(2)
-	xp_bar.add_theme_stylebox_override("background", xp_background)
-	xp_bar.add_theme_stylebox_override("fill", xp_fill)
+	xp_bar.color = Color("#29394a")
+	xp_bar_fill = ColorRect.new()
+	xp_bar_fill.size = Vector2(0, 4)
+	xp_bar_fill.color = Color("#d8b86a")
+	xp_bar.add_child(xp_bar_fill)
 	root.add_child(xp_bar)
 	wind_hud = _label(root, Vector2(166, 29), 8, Color("#c7d6a0"))
 	wind_hud.size = Vector2(72, 14)
 	wind_hud.visible = false
-	wind_meter = ProgressBar.new()
+	wind_meter = ColorRect.new()
 	wind_meter.position = Vector2(239, 33)
 	wind_meter.size = Vector2(82, 5)
-	wind_meter.min_value = 0.0
-	wind_meter.max_value = 100.0
-	wind_meter.show_percentage = false
+	wind_meter.color = Color("#1c2a2b")
 	wind_meter.visible = false
-	var wind_track := StyleBoxFlat.new()
-	wind_track.bg_color = Color("#1c2a2b")
-	wind_track.set_corner_radius_all(2)
-	var wind_fill := StyleBoxFlat.new()
-	wind_fill.bg_color = Color("#9fb879")
-	wind_fill.set_corner_radius_all(2)
-	wind_meter.add_theme_stylebox_override("background", wind_track)
-	wind_meter.add_theme_stylebox_override("fill", wind_fill)
+	wind_meter_fill = ColorRect.new()
+	wind_meter_fill.size = Vector2(0, 5)
+	wind_meter_fill.color = Color("#9fb879")
+	wind_meter.add_child(wind_meter_fill)
 	root.add_child(wind_meter)
 	boss_hud = _label(root, Vector2(164, 8), 8, Color("#e8c978"))
 	boss_hud.size = Vector2(196, 15)
@@ -1087,7 +1076,7 @@ func _update_wind_hud() -> void:
 		return
 	var arrow := "→" if canopy_wind_strength > 2.0 else ("←" if canopy_wind_strength < -2.0 else "·")
 	wind_hud.text = "ANGIN %s" % arrow
-	wind_meter.value = absf(canopy_wind_strength) / 42.0 * 100.0
+	wind_meter_fill.size.x = 82.0 * clampf(absf(canopy_wind_strength) / 42.0, 0.0, 1.0)
 
 func _refresh_hud() -> void:
 	if not is_instance_valid(player):
@@ -1099,9 +1088,9 @@ func _refresh_hud() -> void:
 		progress_hud.text = level_notice
 	else:
 		progress_hud.text = "LVL %d  ·  XP %d/%d  ·  POIN %d" % [progression.level, progression.experience, progression.experience_to_next(), progression.skill_points]
-	if is_instance_valid(xp_bar):
-		xp_bar.max_value = progression.experience_to_next()
-		xp_bar.value = progression.experience
+	if is_instance_valid(xp_bar_fill):
+		var xp_ratio := float(progression.experience) / maxf(1.0, float(progression.experience_to_next()))
+		xp_bar_fill.size.x = 132.0 * clampf(xp_ratio, 0.0, 1.0)
 	_refresh_progression_panel()
 
 func _physics_process(_delta: float) -> void:
