@@ -39,6 +39,7 @@ jobs:
       - name: Validate project contracts
         run: |
           python tests/static_project_check.py
+          python tests/art_asset_audit.py
           python tests/story_contract.py
           python tests/progression_contract.py
           python tests/exploration_contract.py
