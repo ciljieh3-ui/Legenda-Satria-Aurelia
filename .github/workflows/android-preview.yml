@@ -20,6 +20,7 @@ jobs:
   preview-apk:
     name: Validate and export Android preview APK
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -73,8 +74,8 @@ jobs:
           python tests/progression_contract.py
           python tests/exploration_contract.py
           python tests/level_environment_contract.py
-          godot --headless --path . -s res://tests/progression_runtime.gd
-          godot --headless --path . -s res://tests/exploration_runtime.gd
+          timeout 90s godot --headless --path . -s res://tests/progression_runtime.gd
+          timeout 90s godot --headless --path . -s res://tests/exploration_runtime.gd
 
       - name: Import project with Godot
         run: godot --headless --editor --path . --quit
