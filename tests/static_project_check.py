@@ -46,6 +46,8 @@ for contract in (
 assert 'const IDLE_TEXTURE = preload("res://assets/procedural/arven.svg")' in player
 assert "const RUN_TEXTURE = IDLE_TEXTURE" in player
 assert "const JUMP_TEXTURE = IDLE_TEXTURE" in player
+assert "const RUN_TEXTURE = IDLE_TEXTURE" in player
+assert "const JUMP_TEXTURE = IDLE_TEXTURE" in player
 assert "move_and_slide()" in player
 assert "health_changed.emit(health)" in player
 assert "sprite.texture = JUMP_TEXTURE" in player
