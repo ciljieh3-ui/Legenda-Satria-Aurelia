@@ -31,7 +31,8 @@ assert "if next_checkpoint <= float(data[\"checkpoint_x\"]):" in save
 assert "func collect_fragment(fragment_id: int) -> void:" in save
 assert "if fragment_id < 0 or has_fragment(fragment_id):" in save
 assert "checkpoint = float(save_manager.data.get(\"checkpoint_x\", 90.0))" in game
-assert "player.position = Vector2(checkpoint, 170.0)" in game
+assert "const CHECKPOINT_RESPAWN_Y := GROUND_Y - 25.0" in game
+assert game.count("player.position = Vector2(checkpoint, CHECKPOINT_RESPAWN_Y)") == 2
 assert '"root_gate_open": false' in save
 assert "func is_root_gate_open() -> bool:" in save
 assert "func unlock_root_gate() -> bool:" in save
