@@ -139,4 +139,11 @@ for contract in (
 ):
     assert contract in living_forest, f"Missing forest environment contract: {contract}"
 
+assert "landing_time = maxf(0.0, landing_time - delta)" in enemy
+assert "if is_on_floor() and not was_on_floor:" in enemy
+assert "landing_time = 0.12" in enemy
+assert "landing_impact := 1.0 - landing_time / 0.12" in enemy
+assert "squash.y *= 1.0 - landing_impact * 0.10" in enemy
+assert "state != BrainState.WINDUP and state != BrainState.STAGGER" in enemy
+
 print("PASS: project entry, SVG assets, environment integration, player movement/animation, enemy AI/animation contracts")
