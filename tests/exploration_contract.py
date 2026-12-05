@@ -150,7 +150,7 @@ assert "var skyline := [" in game
 
 assert "func _update_wind_hud() -> void:" in game
 assert "wind_hud.text = \"ANGIN %s\" % arrow" in game
-assert "wind_meter.value = absf(canopy_wind_strength) / 42.0 * 100.0" in game
+assert "wind_meter_fill.size.x = 82.0 * clampf(absf(canopy_wind_strength) / 42.0, 0.0, 1.0)" in game
 assert "wind_hud.visible = in_canopy" in game
 assert "_update_wind_hud()" in game
 
