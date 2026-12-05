@@ -44,6 +44,7 @@ jobs:
           python tests/story_contract.py
           python tests/progression_contract.py
           python tests/exploration_contract.py
+          python tests/level_environment_contract.py
           godot --headless --path . -s res://tests/progression_runtime.gd
           godot --headless --path . -s res://tests/exploration_runtime.gd
       - name: Parse and import project with Godot
