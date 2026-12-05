@@ -1,5 +1,7 @@
 extends SceneTree
 
+var failures := 0
+
 func _initialize() -> void:
 	var progression = load("res://scripts/progression.gd").new()
 	_check(progression.experience_to_next() == 60, "level 1 XP threshold")
@@ -47,12 +49,16 @@ func _initialize() -> void:
 	_check(restored_save.data["discoveries"] == ["ancient_oak"], "valid discoveries survive reload and malformed IDs are discarded")
 	_check(restored_save.data["checkpoint_x"] == 820.0, "checkpoint survives save reload")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://lsa_test_save_v2.json"))
-	print("PASS: progression and save runtime suite")
-	quit(0)
+	if failures > 0:
+		push_error("FAIL: %d progression runtime checks" % failures)
+		quit(1)
+	else:
+		print("PASS: progression and save runtime suite")
+		quit(0)
 
 func _check(condition: bool, description: String) -> void:
 	if not condition:
+		failures += 1
 		push_error("FAIL: " + description)
-		quit(1)
 	else:
 		print("PASS: " + description)
