@@ -39,8 +39,13 @@ func load_save() -> void:
 	else:
 		var valid_fragments: Array[int] = []
 		for fragment_id in data["fragments"]:
-			if typeof(fragment_id) == TYPE_INT and fragment_id >= 0 and fragment_id not in valid_fragments:
-				valid_fragments.append(fragment_id)
+			var normalized_id := -1
+			if typeof(fragment_id) == TYPE_INT:
+				normalized_id = int(fragment_id)
+			elif typeof(fragment_id) == TYPE_FLOAT and is_finite(float(fragment_id)) and is_equal_approx(float(fragment_id), roundf(float(fragment_id))):
+				normalized_id = int(fragment_id)
+			if normalized_id >= 0 and normalized_id not in valid_fragments:
+				valid_fragments.append(normalized_id)
 		valid_fragments.sort()
 		data["fragments"] = valid_fragments
 	if not data["discoveries"] is Array:
