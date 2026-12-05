@@ -86,7 +86,7 @@ for entry in manifest["procedural_code_assets"]:
 
 assert manifest["policy"]["no_ai_generated_images"] is True
 assert manifest["policy"]["source_required"] == ["creator", "source_url", "license"]
-assert "not yet free of AI-generated art" in manifest["policy"]["note"]
+assert "Nine legacy AI-origin" in manifest["policy"]["note"]
 
 parser = argparse.ArgumentParser(description="Audit asset provenance and release eligibility.")
 parser.add_argument(
