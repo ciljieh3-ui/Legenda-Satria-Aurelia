@@ -50,7 +50,7 @@ The development branch may temporarily keep the legacy character files so gamepl
 - `python tests/art_asset_audit.py` checks that every asset is classified, all declared files exist, retired artwork is absent, and runtime references do not point to retired files.
 - `python tests/art_asset_audit.py --release` additionally fails while any owner-confirmed AI-generated asset remains in the runtime inventory.
 
-The Android APK workflow runs the strict mode before export and publication. This is intentional: a successful development contract run is not permission to distribute a build containing the temporary character artwork. The release gate can only pass after each character replacement is imported from an identifiable source with a verified license, runtime animation references are migrated, and the old files are removed from the repository.
+The Android APK workflow runs the strict mode before export and publication. This is intentional: a successful development contract run is not permission to distribute a build containing the temporary character artwork. The release gate can pass only after every confirmed AI-origin runtime reference is replaced by either hand-authored procedural artwork recorded in `procedural_code_assets` or third-party artwork with a verified creator, source URL, and license; all runtime references must be migrated and obsolete AI files removed or explicitly retained outside the runtime inventory.
 
 ## Character migration acceptance checklist
 
