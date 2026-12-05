@@ -8,7 +8,7 @@
       "license"
     ],
     "classification_basis": "AI classifications below reflect the project owner's explicit confirmation, not visual inference.",
-    "note": "The project is not yet free of AI-generated art because the character sprite set remains temporarily referenced while a compatible, provenance-verified replacement is prepared."
+    "note": "Neutral player and enemy visuals now use hand-authored procedural SVG artwork. Nine legacy AI-origin attack/reaction textures remain in runtime and block release eligibility."
   },
   "verified_source_assets": [
     {
@@ -34,30 +34,14 @@
     }
   ],
   "confirmed_ai_runtime_assets": [
-    "assets/arven_idle.svg",
-    "assets/arven_run.svg",
-    "assets/arven_run_alt.svg",
-    "assets/arven_run_3.svg",
-    "assets/arven_jump.svg",
-    "assets/arven_fall.svg",
-    "assets/arven_land.svg",
     "assets/arven_attack_ready.svg",
     "assets/arven_attack.svg",
     "assets/arven_attack_follow.svg",
-    "assets/slime.svg",
-    "assets/slime_move.svg",
-    "assets/slime_move_3.svg",
     "assets/slime_attack.svg",
     "assets/slime_hit.svg",
-    "assets/goblin.svg",
-    "assets/goblin_run.svg",
-    "assets/goblin_run_3.svg",
     "assets/goblin_attack.svg",
     "assets/goblin_hit.svg",
-    "assets/gorgul.svg",
     "assets/gorgul_attack.svg",
-    "assets/gorgul_move_2.svg",
-    "assets/gorgul_move_3.svg",
     "assets/gorgul_hit.svg"
   ],
   "retired_confirmed_ai_assets": [
@@ -71,5 +55,45 @@
   ],
   "source_records": [
     "assets/source/karsiori/ASSET_SOURCE.md"
+  ],
+  "retained_ai_nonruntime_assets": [
+    "assets/arven_idle.svg",
+    "assets/arven_run.svg",
+    "assets/arven_run_alt.svg",
+    "assets/arven_run_3.svg",
+    "assets/arven_jump.svg",
+    "assets/arven_fall.svg",
+    "assets/arven_land.svg",
+    "assets/slime.svg",
+    "assets/slime_move.svg",
+    "assets/slime_move_3.svg",
+    "assets/goblin.svg",
+    "assets/goblin_run.svg",
+    "assets/goblin_run_3.svg",
+    "assets/gorgul.svg",
+    "assets/gorgul_move_2.svg",
+    "assets/gorgul_move_3.svg"
+  ],
+  "procedural_code_assets": [
+    {
+      "path": "assets/procedural/arven.svg",
+      "authoring": "Hand-authored SVG vector geometry in repository source",
+      "use": "Arven neutral appearance and non-attack locomotion poses"
+    },
+    {
+      "path": "assets/procedural/slime.svg",
+      "authoring": "Hand-authored SVG vector geometry in repository source",
+      "use": "Slime neutral appearance and locomotion"
+    },
+    {
+      "path": "assets/procedural/goblin.svg",
+      "authoring": "Hand-authored SVG vector geometry in repository source",
+      "use": "Goblin neutral appearance and locomotion"
+    },
+    {
+      "path": "assets/procedural/gorgul.svg",
+      "authoring": "Hand-authored SVG vector geometry in repository source",
+      "use": "Gorgul neutral appearance and locomotion"
+    }
   ]
 }
