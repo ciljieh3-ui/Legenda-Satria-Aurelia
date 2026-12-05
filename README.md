@@ -35,9 +35,9 @@
 
 ## Kebijakan dan sumber aset
 
-- Perubahan ini tidak menambahkan gambar AI. Atlas hutan yang telah diidentifikasi sebagai hasil AI sudah dihapus; audit terhadap seluruh aset lama lain masih harus diselesaikan sebelum proyek dapat diklaim sepenuhnya bebas aset AI.
-- Aset gambar pihak ketiga yang tercatat: Pixel Art Woods oleh Karisori Studio, CC0 1.0, pada `assets/source/karsiori/`; detail sumber dan lisensi ada di `docs/ART_ASSET_SOURCES.md`.
-- Atlas `assets/goblin_forest_props.svg` yang diidentifikasi pemilik proyek sebagai hasil AI telah dihapus. Pengganti mekanisme, jamur, altar, dan aksen tanaman dibuat sebagai geometri runtime Godot, bukan diklaim sebagai aset gambar pihak ketiga.
+- Tidak ada gambar AI baru yang dibuat. Atlas hutan AI telah dihapus dari branch. Empat ilustrasi presentasi Aurelia yang dikonfirmasi sebagai AI tidak lagi dirujuk runtime: langit memakai gradien Godot, siluet kota memakai geometri runtime, dan logo memakai teks.
+- Aset gambar pihak ketiga yang terverifikasi: Pixel Art Woods oleh Karisori Studio, CC0 1.0, pada `assets/source/karsiori/`; detail sumber dan lisensi ada di `docs/ART_ASSET_SOURCES.md`.
+- Mekanisme akar, jamur, altar, dan aksen tanaman menggunakan geometri runtime Godot. Sprite karakter Arven, Slime, Goblin, dan Gorgul masih memakai SVG lama yang telah dikonfirmasi pemilik sebagai AI; migrasi karakter ke aset sumber berlisensi masih menjadi pekerjaan terbuka. Proyek belum dapat disebut bebas aset AI.
 
 ## Kontrol
 
