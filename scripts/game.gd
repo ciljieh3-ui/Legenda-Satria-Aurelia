@@ -185,6 +185,10 @@ func _build_world() -> void:
 	level_environment.z_index = -3
 	add_child(level_environment)
 
+	_spawn_enemy(300.0, true)
+	_spawn_enemy(430.0, false)
+	_spawn_enemy(300.0, true)
+	_spawn_enemy(430.0, false)
 	for index in range(7):
 		_spawn_enemy(520.0 + index * 225.0, index % 2 == 0)
 	_spawn_enemy(2050.0, false, true)
@@ -565,7 +569,10 @@ func _route_obstacles() -> Array:
 		[505.0, 196.0, 38.0, 34.0], [755.0, 174.0, 42.0, 56.0],
 		[1000.0, 194.0, 48.0, 36.0], [1230.0, 174.0, 44.0, 56.0],
 		[1490.0, 190.0, 52.0, 40.0], [1735.0, 180.0, 42.0, 50.0],
-		[1980.0, 176.0, 46.0, 54.0]
+		[1980.0, 176.0, 46.0, 54.0],
+		[330.0, 198.0, 36.0, 32.0], [880.0, 190.0, 44.0, 40.0],
+		[1390.0, 186.0, 48.0, 44.0], [1845.0, 184.0, 46.0, 46.0],
+		[2160.0, 178.0, 48.0, 52.0]
 	]
 
 func _add_static_box(at: Vector2, dimensions: Vector2) -> void:
@@ -1192,9 +1199,7 @@ func _draw_boss_health() -> void:
 func _draw_city() -> void:
 	var skyline := [
 		[0.0, 126.0, 104.0], [122.0, 98.0, 86.0], [228.0, 138.0, 112.0],
-		[365.0, 82.0, 104.0], [492.0, 116.0, 94.0], [612.0, 91.0, 126.0],
-		[765.0, 132.0, 100.0], [890.0, 88.0, 112.0], [1028.0, 119.0, 98.0],
-		[1150.0, 103.0, 110.0]
+		[365.0, 82.0, 104.0], [492.0, 116.0, 94.0]
 	]
 	var wall_colors := [Color("#35404b"), Color("#41424a"), Color("#4b4140"), Color("#3c4a50")]
 	for index in range(skyline.size()):
@@ -1214,7 +1219,7 @@ func _draw_city() -> void:
 				var window_x := x + float(column) * 18.0
 				var window_y := top + float(row) * 15.0
 				draw_rect(Rect2(window_x, window_y, 5.0, 7.0), Color("#d5b27b", 0.48))
-	for x in [74.0, 318.0, 548.0, 836.0, 1084.0]:
+	for x in [74.0, 318.0, 492.0]:
 		draw_rect(Rect2(x, 170.0, 4.0, 60.0), Color("#292f38"))
 		draw_circle(Vector2(x + 2.0, 166.0), 5.0, Color("#d4a875", 0.72))
 
