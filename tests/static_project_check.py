@@ -83,6 +83,9 @@ for asset in (
 ):
     assert (ROOT / "assets" / asset).is_file(), f"Missing legacy character asset pending source migration: {asset}"
 
+for procedural_asset in ("arven.svg", "slime.svg", "goblin.svg", "gorgul.svg"):
+    assert (ROOT / "assets" / "procedural" / procedural_asset).is_file(), f"Missing procedural character art: {procedural_asset}"
+
 for source_asset in (
     "woods_background_layer_1.png",
     "woods_background_layer_3.png",
