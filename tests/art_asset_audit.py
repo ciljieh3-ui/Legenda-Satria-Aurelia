@@ -1,4 +1,5 @@
 from pathlib import Path
+import argparse
 import json
 import re
 
@@ -81,9 +82,26 @@ assert manifest["policy"]["no_ai_generated_images"] is True
 assert manifest["policy"]["source_required"] == ["creator", "source_url", "license"]
 assert "not yet free of AI-generated art" in manifest["policy"]["note"]
 
+parser = argparse.ArgumentParser(description="Audit asset provenance and release eligibility.")
+parser.add_argument(
+    "--release",
+    action="store_true",
+    help="Fail unless every runtime image is source-verified and no confirmed AI artwork remains.",
+)
+args = parser.parse_args()
+
+if args.release and confirmed_ai_runtime:
+    remaining = "\\n".join(f"  - {path}" for path in sorted(confirmed_ai_runtime))
+    raise SystemExit(
+        "BLOCKED: distributable builds may not contain confirmed AI-generated artwork. "
+        f"Replace and verify all {len(confirmed_ai_runtime)} remaining character files first:\\n{remaining}"
+    )
+
 print(
     "PASS: runtime asset provenance audit "
     f"({len(verified)} verified source files, "
     f"{len(confirmed_ai_runtime)} temporary AI character files, "
     f"{len(retired_ai)} retired AI files)"
 )
+if args.release:
+    print("PASS: release artwork gate — all runtime images have verified provenance")
