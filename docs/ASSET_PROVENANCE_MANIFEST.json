@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "no_ai_generated_images": true,
+    "source_required": [
+      "creator",
+      "source_url",
+      "license"
+    ],
+    "classification_basis": "AI classifications below reflect the project owner's explicit confirmation, not visual inference.",
+    "note": "Neutral player and enemy visuals now use hand-authored procedural SVG artwork. Nine legacy AI-origin attack/reaction textures remain in runtime and block release eligibility."
+  },
+  "verified_source_assets": [
+    {
+      "path": "assets/source/karsiori/woods_background_layer_1.png",
+      "creator": "Karisori Studio",
+      "source_url": "https://karsiori.itch.io/woods-tileset-and-background",
+      "license": "CC0-1.0",
+      "use": "Distant forest silhouettes"
+    },
+    {
+      "path": "assets/source/karsiori/woods_background_layer_3.png",
+      "creator": "Karisori Studio",
+      "source_url": "https://karsiori.itch.io/woods-tileset-and-background",
+      "license": "CC0-1.0",
+      "use": "Dense canopy silhouettes"
+    },
+    {
+      "path": "assets/source/karsiori/woods_foreground_layer_6.png",
+      "creator": "Karisori Studio",
+      "source_url": "https://karsiori.itch.io/woods-tileset-and-background",
+      "license": "CC0-1.0",
+      "use": "Foreground trunks and foliage"
+    }
+  ],
+  "confirmed_ai_runtime_assets": [
+    "assets/arven_attack_ready.svg",
+    "assets/arven_attack.svg",
+    "assets/arven_attack_follow.svg",
+    "assets/slime_attack.svg",
+    "assets/slime_hit.svg",
+    "assets/goblin_attack.svg",
+    "assets/goblin_hit.svg",
+    "assets/gorgul_attack.svg",
+    "assets/gorgul_hit.svg"
+  ],
+  "retired_confirmed_ai_assets": [
+    "assets/aurelia_environment.svg",
+    "assets/aurelia_foreground.svg",
+    "assets/aurelia_sky.svg",
+    "assets/aurelia_logo.svg",
+    "assets/goblin_forest_environment.svg",
+    "assets/goblin_forest_foreground.svg",
+    "assets/goblin_forest_props.svg"
+  ],
+  "source_records": [
+    "assets/source/karsiori/ASSET_SOURCE.md"
+  ],
+  "retained_ai_nonruntime_assets": [
+    "assets/arven_idle.svg",
+    "assets/arven_run.svg",
+    "assets/arven_run_alt.svg",
+    "assets/arven_run_3.svg",
+    "assets/arven_jump.svg",
+    "assets/arven_fall.svg",
+    "assets/arven_land.svg",
+    "assets/slime.svg",
+    "assets/slime_move.svg",
+    "assets/slime_move_3.svg",
+    "assets/goblin.svg",
+    "assets/goblin_run.svg",
+    "assets/goblin_run_3.svg",
+    "assets/gorgul.svg",
+    "assets/gorgul_move_2.svg",
+    "assets/gorgul_move_3.svg"
+  ],
+  "procedural_code_assets": [
+    {
+      "path": "assets/procedural/arven.svg",
+      "authoring": "Hand-authored SVG vector geometry in repository source",
+      "use": "Arven neutral appearance and non-attack locomotion poses"
+    },
+    {
+      "path": "assets/procedural/slime.svg",
+      "authoring": "Hand-authored SVG vector geometry in repository source",
+      "use": "Slime neutral appearance and locomotion"
+    },
+    {
+      "path": "assets/procedural/goblin.svg",
+      "authoring": "Hand-authored SVG vector geometry in repository source",
+      "use": "Goblin neutral appearance and locomotion"
+    },
+    {
+      "path": "assets/procedural/gorgul.svg",
+      "authoring": "Hand-authored SVG vector geometry in repository source",
+      "use": "Gorgul neutral appearance and locomotion"
+    }
+  ]
+}

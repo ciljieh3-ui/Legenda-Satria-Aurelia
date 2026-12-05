@@ -22,6 +22,7 @@ jobs:
   validate:
     name: Validate Godot project
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,9 +40,14 @@ jobs:
       - name: Validate project contracts
         run: |
           python tests/static_project_check.py
+          python tests/art_asset_audit.py
+          python tests/release_art_gate_contract.py
           python tests/story_contract.py
           python tests/progression_contract.py
-          godot --headless --path . -s res://tests/progression_runtime.gd
+          python tests/exploration_contract.py
+          python tests/level_environment_contract.py
+          timeout 90s godot --headless --path . -s res://tests/progression_runtime.gd
+          timeout 90s godot --headless --path . -s res://tests/exploration_runtime.gd
       - name: Parse and import project with Godot
         run: godot --headless --editor --path . --quit
       - name: Capture native 480x270 gameplay viewport
@@ -60,10 +66,25 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  release-art-gate:
+    name: Block release while unverified AI artwork remains
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require source-verified artwork for distributable builds
+        run: python tests/art_asset_audit.py --release
+
   android-apk:
     name: Export Android APK
     if: github.event_name != 'pull_request'
-    needs: validate
+    needs: [validate, release-art-gate]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

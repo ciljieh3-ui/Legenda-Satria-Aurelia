@@ -13,6 +13,5 @@ required = [
 missing = [item for item in required if item.lower() not in story.lower()]
 assert not missing, f"Story contract missing: {missing}"
 assert 'run/main_scene="res://scenes/main.tscn"' in project
-for asset in ["arven_idle.svg", "arven_run.svg", "arven_attack.svg", "slime.svg", "goblin.svg", "gorgul.svg", "aurelia_sky.svg"]:
-    assert (ROOT / "assets" / asset).is_file(), f"Missing original asset: {asset}"
-print(f"PASS: {len(required)} story anchors and project assets verified")
+assert (ROOT / "docs" / "ASSET_PROVENANCE_MANIFEST.json").is_file()
+print(f"PASS: {len(required)} story anchors, project entry, and provenance manifest verified")

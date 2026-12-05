@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="32" viewBox="0 0 48 36" shape-rendering="crispEdges">
+<defs><linearGradient id="gel" x2=".2" y2="1"><stop stop-color="#d8f0a1"/><stop offset=".52" stop-color="#86c77c"/><stop offset="1" stop-color="#3c876d"/></linearGradient></defs>
+<ellipse cx="24" cy="32" rx="17" ry="2.5" fill="#10241f" opacity=".35"/>
+<path d="M5 27 7 19 12 12 18 8 25 6 32 9 39 15 43 25 41 30 7 30Z" fill="url(#gel)" stroke="#2e684f" stroke-width="2"/>
+<path d="M12 18 17 11 23 9 19 18Z" fill="#f1ffd0" opacity=".8"/><path d="M30 11 37 17 39 23 34 19Z" fill="#c5e9a0"/>
+<path d="M15 21h5v6h-5zM29 21h5v6h-5z" fill="#244a45"/><path d="M16 21h2v2h-2zM30 21h2v2h-2z" fill="#f6f5d8"/>
+<path d="M20 28h8" stroke="#2b5d4d" stroke-width="2" stroke-linecap="square"/><path d="M7 28 10 31h28l3-3" fill="none" stroke="#b7df8c" stroke-width="2"/>
+<path d="M10 16 7 21M39 17l3 5" stroke="#e9ffd0" stroke-width="2" opacity=".8"/>
+</svg>

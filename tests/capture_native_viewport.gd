@@ -13,6 +13,8 @@ func _capture_native_scene() -> void:
 	scene.menu.visible = false
 	scene.dialogue.visible = false
 	scene.results.visible = false
+	scene.camera.position_smoothing_enabled = false
+	scene.player.position = Vector2(1780.0, 170.0)
 	scene.call("_finish_play")
 	await process_frame
 	await process_frame
