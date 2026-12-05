@@ -621,7 +621,7 @@ func _build_interface() -> void:
 	xp_bar.add_theme_stylebox_override("background", xp_background)
 	xp_bar.add_theme_stylebox_override("fill", xp_fill)
 	root.add_child(xp_bar)
-	 objective_hud = _label(root, Vector2(12, 62), 8, Color("#c9c0a9"))
+	objective_hud = _label(root, Vector2(12, 62), 8, Color("#c9c0a9"))
 	wind_hud = _label(root, Vector2(178, 8), 8, Color("#c7d6a0"))
 	wind_hud.size = Vector2(48, 14)
 	wind_hud.visible = false
