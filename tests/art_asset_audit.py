@@ -11,9 +11,11 @@ manifest = json.loads(
 verified_entries = manifest["verified_source_assets"]
 verified = {entry["path"] for entry in verified_entries}
 confirmed_ai_runtime = set(manifest["confirmed_ai_runtime_assets"])
+retained_ai_nonruntime = set(manifest["retained_ai_nonruntime_assets"])
+procedural_code = {entry["path"] for entry in manifest["procedural_code_assets"]}
 retired_ai = set(manifest["retired_confirmed_ai_assets"])
 source_records = set(manifest["source_records"])
-known = verified | confirmed_ai_runtime
+known = verified | confirmed_ai_runtime | retained_ai_nonruntime | procedural_code
 
 runtime_sources = (
     list((ROOT / "scripts").rglob("*.gd"))
@@ -47,7 +49,7 @@ on_disk_svg = {
     path.relative_to(ROOT).as_posix()
     for path in (ROOT / "assets").glob("*.svg")
 }
-assert on_disk_svg == confirmed_ai_runtime, (
+assert on_disk_svg == confirmed_ai_runtime | retained_ai_nonruntime, (
     "Every root-level SVG must be explicitly classified; "
     f"unclassified={sorted(on_disk_svg - confirmed_ai_runtime)}, "
     f"missing={sorted(confirmed_ai_runtime - on_disk_svg)}"
@@ -71,12 +73,16 @@ asset_files = {
     for path in (ROOT / "assets").rglob("*")
     if path.is_file()
 }
-expected_asset_files = verified | confirmed_ai_runtime | source_records
+expected_asset_files = verified | confirmed_ai_runtime | retained_ai_nonruntime | procedural_code | source_records
 assert asset_files == expected_asset_files, (
     "Every file under assets/ must be classified; "
     f"unclassified={sorted(asset_files - expected_asset_files)}, "
     f"missing={sorted(expected_asset_files - asset_files)}"
 )
+
+for entry in manifest["procedural_code_assets"]:
+    assert entry.get("authoring") and entry.get("use"), entry
+    assert (ROOT / entry["path"]).is_file(), f"Missing procedural code asset: {entry['path']}"
 
 assert manifest["policy"]["no_ai_generated_images"] is True
 assert manifest["policy"]["source_required"] == ["creator", "source_url", "license"]
@@ -100,7 +106,9 @@ if args.release and confirmed_ai_runtime:
 print(
     "PASS: runtime asset provenance audit "
     f"({len(verified)} verified source files, "
-    f"{len(confirmed_ai_runtime)} temporary AI character files, "
+    f"{len(procedural_code)} procedural code assets, "
+    f"{len(confirmed_ai_runtime)} AI-origin runtime files, "
+    f"{len(retained_ai_nonruntime)} retained non-runtime legacy files, "
     f"{len(retired_ai)} retired AI files)"
 )
 if args.release:
