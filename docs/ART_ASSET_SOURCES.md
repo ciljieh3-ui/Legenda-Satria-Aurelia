@@ -18,7 +18,7 @@
 - The project owner confirmed the following unprovenanced artwork was AI-generated. All are now deleted from the playable branch: `goblin_forest_props.svg`, `goblin_forest_environment.svg`, `goblin_forest_foreground.svg`, `aurelia_environment.svg`, `aurelia_foreground.svg`, `aurelia_sky.svg`, and `aurelia_logo.svg`.
 - Their runtime references are absent. The forest uses the documented, unmodified Karisori Studio CC0 source layers for source imagery; spring mushrooms, gate mechanisms, rune markings, altar details, city silhouette, sky gradient, title, and understory accents are rendered with native Godot nodes or drawing primitives.
 - The retired files are not kept as fallbacks or hidden dependencies.
-- The machine-readable inventory is `docs/ASSET_PROVENANCE_MANIFEST.json`; `tests/art_asset_audit.py` checks runtime references, file presence, and classification. The audit deliberately reports temporary character AI assets rather than claiming the project is fully source-art-only.
+- The machine-readable inventory is `docs/ASSET_PROVENANCE_MANIFEST.json`; `tests/art_asset_audit.py` checks every file under `assets/`, all runtime references, file presence, and classification. The audit deliberately reports temporary character AI assets rather than claiming the project is fully source-art-only.
 
 ## Legacy character artwork still awaiting replacement
 
