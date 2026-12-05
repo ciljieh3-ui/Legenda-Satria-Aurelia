@@ -39,7 +39,7 @@
 - Pengganti visual kota, langit, logo, mekanisme akar, jamur, altar, serta aksen tanaman menggunakan geometri atau node bawaan Godot; bukan gambar generatif.
 - Aset gambar pihak ketiga yang terverifikasi: Pixel Art Woods oleh Karisori Studio, CC0 1.0, pada `assets/source/karsiori/`; detail sumber dan lisensi ada di `docs/ART_ASSET_SOURCES.md`.
 - Sprite karakter Arven, Slime, Goblin, dan Gorgul masih memakai SVG lama yang telah dikonfirmasi pemilik sebagai AI. Migrasi karakter ke aset sumber berlisensi masih terbuka; proyek belum dapat disebut bebas aset AI.
-- Inventaris mesin-baca ada di `docs/ASSET_PROVENANCE_MANIFEST.json`. Tes `tests/art_asset_audit.py` ditambahkan ke workflow untuk mengaudit referensi runtime, file yang tersedia, dan klasifikasi sumber aset.
+- Inventaris mesin-baca ada di `docs/ASSET_PROVENANCE_MANIFEST.json`. Tes `tests/art_asset_audit.py` ditambahkan ke workflow untuk mengaudit seluruh isi folder `assets/`, referensi runtime, dan klasifikasi sumber setiap file.
 
 ## Kontrol
 
