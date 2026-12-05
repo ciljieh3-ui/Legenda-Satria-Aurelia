@@ -59,9 +59,9 @@ assert 'secret_altar_visual.name = "CanopyArchiveAltar"' in game
 assert 'altar_crystal.color = Color("#a9c58b")' in game
 assert "secret_altar_visual.visible = not save_manager.has_discovery(\"canopy_archive\")" in game
 assert 'str(landmark["id"]) == "canopy_archive"' in game
-assert "[1565.0, 160.0, 60.0]" in game
-assert "[1605.0, 130.0, 58.0]" in game
-assert "[1650.0, 108.0, 92.0]" in game
+assert "secret_altar_visual.position = Vector2(1650.0, 90.0)" in game
+assert "Vector2(0, -43)" in game
+assert "altar_crystal.color = Color(\"#a9c58b\")" in game
 
 assert "_build_spring_mushrooms()" in game
 assert "func _build_spring_mushrooms() -> void:" in game
