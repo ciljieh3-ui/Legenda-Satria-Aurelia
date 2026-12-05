@@ -10,6 +10,7 @@ var fireflies: Array[Polygon2D] = []
 var motes: Array[Polygon2D] = []
 var mist_bands: Array[Polygon2D] = []
 var swaying_plants: Array[Node2D] = []
+var forest_layers: Array[Sprite2D] = []
 var wind_strength := 0.0
 
 func _ready() -> void:
@@ -20,6 +21,15 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	elapsed += delta
+	for index in range(forest_layers.size()):
+		var layer := forest_layers[index]
+		var origin: Vector2 = layer.get_meta("origin")
+		var phase: float = layer.get_meta("phase")
+		var wind_factor: float = layer.get_meta("wind_factor")
+		layer.position = origin + Vector2(
+			sin(elapsed * 0.48 + phase) * 0.65 + wind_strength * wind_factor,
+			sin(elapsed * 0.31 + phase) * 0.28
+		)
 	for index in range(fireflies.size()):
 		var fly := fireflies[index]
 		var origin: Vector2 = fly.get_meta("origin")
@@ -59,7 +69,11 @@ func _add_layer(texture: Texture2D, at: Vector2, depth: int, tint: Color) -> Spr
 	layer.z_index = depth
 	layer.modulate = tint
 	layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	layer.set_meta("origin", at)
+	layer.set_meta("phase", float(depth + 5) * 0.73)
+	layer.set_meta("wind_factor", 0.052 if depth >= 2 else 0.014)
 	add_child(layer)
+	forest_layers.append(layer)
 	return layer
 
 func _build_mist() -> void:
