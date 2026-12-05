@@ -41,6 +41,10 @@
 - Sprite karakter Arven, Slime, Goblin, dan Gorgul masih memakai SVG lama yang telah dikonfirmasi pemilik sebagai AI. Migrasi karakter ke aset sumber berlisensi masih terbuka; proyek belum dapat disebut bebas aset AI.
 - Inventaris mesin-baca ada di `docs/ASSET_PROVENANCE_MANIFEST.json`. Tes `tests/art_asset_audit.py` mengaudit seluruh isi folder `assets/`, referensi runtime, dan klasifikasi sumber setiap file. Mode `--release` menolak distribusi selama masih ada satu pun aset AI yang dikonfirmasi pemilik.
 
+## Panduan playtest
+
+Langkah menjalankan Bab I, kontrol, jalur uji eksplorasi, tes otomatis, dan batasan build dijelaskan di [Panduan Playtest](docs/PLAYTEST_GUIDE.md).
+
 ## Kontrol
 
 | Aksi | Android | Keyboard |
