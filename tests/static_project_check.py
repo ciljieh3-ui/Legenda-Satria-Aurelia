@@ -21,6 +21,12 @@ assert "progress_hud.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART" in game
 assert 'hud.text = "ARVEN  ·  BAB I / EP 01"' in game
 assert 'health_hud.text = "HP %d/%d  ·  KOIN %d"' in game
 assert "wind_meter.position = Vector2(239, 33)" in game
+assert "var xp_bar: ColorRect" in game and "var xp_bar_fill: ColorRect" in game
+assert "var wind_meter: ColorRect" in game and "var wind_meter_fill: ColorRect" in game
+assert "xp_bar_fill.size.x = 132.0 * clampf(xp_ratio, 0.0, 1.0)" in game
+assert "wind_meter_fill.size.x = 82.0 * clampf(absf(canopy_wind_strength) / 42.0, 0.0, 1.0)" in game
+assert "xp_bar = ProgressBar.new()" not in game
+assert "wind_meter = ProgressBar.new()" not in game
 assert "boss_hud.size = Vector2(196, 15)" in game
 assert "func _route_platforms() -> Array:" in game
 assert "func _route_obstacles() -> Array:" in game
