@@ -91,10 +91,10 @@ parser.add_argument(
 args = parser.parse_args()
 
 if args.release and confirmed_ai_runtime:
-    remaining = "\\n".join(f"  - {path}" for path in sorted(confirmed_ai_runtime))
+    remaining = "\n".join(f"  - {path}" for path in sorted(confirmed_ai_runtime))
     raise SystemExit(
         "BLOCKED: distributable builds may not contain confirmed AI-generated artwork. "
-        f"Replace and verify all {len(confirmed_ai_runtime)} remaining character files first:\\n{remaining}"
+        f"Replace and verify all {len(confirmed_ai_runtime)} remaining character files first:\n{remaining}"
     )
 
 print(
