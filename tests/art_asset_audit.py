@@ -10,24 +10,36 @@ confirmed_ai_runtime = set(manifest["confirmed_ai_runtime_assets"])
 retired_ai = set(manifest["retired_confirmed_ai_assets"])
 known = verified | confirmed_ai_runtime
 
-runtime_scripts = [
-    ROOT / "scripts/game.gd",
-    ROOT / "scripts/player.gd",
-    ROOT / "scripts/enemy.gd",
-    ROOT / "scripts/living_forest.gd",
-    ROOT / "scripts/parallax_backdrop.gd",
-]
+runtime_sources = (
+    list((ROOT / "scripts").rglob("*.gd"))
+    + list((ROOT / "scenes").rglob("*.tscn"))
+    + list((ROOT / "scenes").rglob("*.tres"))
+    + [ROOT / "project.godot"]
+)
 runtime_refs = set()
-for script in runtime_scripts:
-    source = script.read_text(encoding="utf-8")
+for source_path in runtime_sources:
+    source = source_path.read_text(encoding="utf-8")
     runtime_refs.update("assets/" + match for match in re.findall(r"res://assets/([^\\\"')]+)", source))
 
 unclassified = runtime_refs - known
 assert not unclassified, f"Runtime assets lack provenance classification: {sorted(unclassified)}"
 assert runtime_refs & retired_ai == set(), f"Retired AI assets are still referenced: {sorted(runtime_refs & retired_ai)}"
 
-for relative_path in verified:
-    assert (ROOT / relative_path).is_file(), f"Missing verified source asset: {relative_path}"
+for entry in manifest["verified_source_assets"]:
+    assert all(entry.get(field) for field in ("creator", "source_url", "license", "use")), entry
+    assert entry["source_url"].startswith("https://"), entry
+    relative_path = entry["path"]
+    assert (ROOT / relative_path).is_file(), f"Missing verified source asset: {relative_path}
+
+on_disk_svg = {
+    path.relative_to(ROOT).as_posix()
+    for path in (ROOT / "assets").glob("*.svg")
+}
+assert on_disk_svg == confirmed_ai_runtime, (
+    "Every root-level SVG must be explicitly classified; "
+    f"unclassified={sorted(on_disk_svg - confirmed_ai_runtime)}, "
+    f"missing={sorted(confirmed_ai_runtime - on_disk_svg)}"
+)
 for relative_path in confirmed_ai_runtime:
     assert (ROOT / relative_path).is_file(), f"Missing temporary legacy character asset: {relative_path}"
 for relative_path in retired_ai:
