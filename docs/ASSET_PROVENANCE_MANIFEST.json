@@ -68,5 +68,8 @@
     "assets/goblin_forest_environment.svg",
     "assets/goblin_forest_foreground.svg",
     "assets/goblin_forest_props.svg"
+  ],
+  "source_records": [
+    "assets/source/karsiori/ASSET_SOURCE.md"
   ]
 }
