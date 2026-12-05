@@ -11,6 +11,7 @@ verified_entries = manifest["verified_source_assets"]
 verified = {entry["path"] for entry in verified_entries}
 confirmed_ai_runtime = set(manifest["confirmed_ai_runtime_assets"])
 retired_ai = set(manifest["retired_confirmed_ai_assets"])
+source_records = set(manifest["source_records"])
 known = verified | confirmed_ai_runtime
 
 runtime_sources = (
@@ -59,6 +60,22 @@ for relative_path in retired_ai:
     assert not (ROOT / relative_path).exists(), (
         f"Retired AI asset still exists: {relative_path}"
     )
+for relative_path in source_records:
+    assert (ROOT / relative_path).is_file(), (
+        f"Missing source provenance record: {relative_path}"
+    )
+
+asset_files = {
+    path.relative_to(ROOT).as_posix()
+    for path in (ROOT / "assets").rglob("*")
+    if path.is_file()
+}
+expected_asset_files = verified | confirmed_ai_runtime | source_records
+assert asset_files == expected_asset_files, (
+    "Every file under assets/ must be classified; "
+    f"unclassified={sorted(asset_files - expected_asset_files)}, "
+    f"missing={sorted(expected_asset_files - asset_files)}"
+)
 
 assert manifest["policy"]["no_ai_generated_images"] is True
 assert manifest["policy"]["source_required"] == ["creator", "source_url", "license"]
