@@ -37,3 +37,28 @@ The character SVGs above remain temporarily referenced until compatible, provena
 - Preserve source license text or an authoritative source record in the repository.
 - Do not claim the entire project is AI-free until every existing asset is audited.
 - Validate all new art in the actual Godot viewport at native gameplay scale before calling it finished.
+
+
+## Release eligibility gate
+
+The development branch may temporarily keep the legacy character files so gameplay work can continue, but they are not approved for distribution. The audit has two modes:
+
+- `python tests/art_asset_audit.py` checks that every asset is classified, all declared files exist, retired artwork is absent, and runtime references do not point to retired files.
+- `python tests/art_asset_audit.py --release` additionally fails while any owner-confirmed AI-generated asset remains in the runtime inventory.
+
+The Android APK workflow runs the strict mode before export and publication. This is intentional: a successful development contract run is not permission to distribute a build containing the temporary character artwork. The release gate can only pass after each character replacement is imported from an identifiable source with a verified license, runtime animation references are migrated, and the old files are removed from the repository.
+
+## Character migration acceptance checklist
+
+A replacement is not accepted merely because it looks similar. Each character family must meet all of these conditions:
+
+1. The source page identifies the human creator or studio and the exact asset pack.
+2. The pack's license is recorded locally and permits the intended use.
+3. The source explicitly discloses that the artwork was not generated with AI; an unclear disclosure is not treated as proof.
+4. The original downloaded files are retained without destructive edits; any derived crops or atlas metadata are reproducible.
+5. Idle, locomotion, airborne, attack/wind-up, and hit/reaction states are mapped only where the source pack actually supplies them. Missing states must not be fabricated or falsely attributed.
+6. Frame dimensions, transparency, pivot/foot alignment, and nearest-neighbour rendering are checked at the game's native 480×270 viewport.
+7. Gameplay code and tests are migrated before the confirmed-AI files are deleted.
+8. The normal provenance audit and strict release audit both pass.
+
+No character file is considered migrated until its exact repository path appears under `verified_source_assets` with creator, source URL, license, and intended use.
