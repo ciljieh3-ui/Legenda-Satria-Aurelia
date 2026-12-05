@@ -14,6 +14,14 @@ assert 'window/handheld/orientation=0' in project
 assert 'window/stretch/aspect="keep"' in project
 assert 'run/main_scene="res://scenes/main.tscn"' in project
 assert 'path="res://scripts/game.gd"' in scene
+assert "var hud_panel: Panel" in game
+assert "hud_panel.size = Vector2(150, 86)" in game
+assert "hud_panel_style.bg_color = Color(0.035, 0.065, 0.095, 0.88)" in game
+assert "progress_hud.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART" in game
+assert 'hud.text = "ARVEN  ·  BAB I / EP 01"' in game
+assert 'health_hud.text = "HP %d/%d  ·  KOIN %d"' in game
+assert "wind_meter.position = Vector2(239, 33)" in game
+assert "boss_hud.size = Vector2(196, 15)" in game
 assert "func _route_platforms() -> Array:" in game
 assert "func _route_obstacles() -> Array:" in game
 assert "const CHECKPOINTS := [820.0, 1450.0]" in game
